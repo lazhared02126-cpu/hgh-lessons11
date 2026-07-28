@@ -27,16 +27,18 @@
   }
 
   function programSummary(program) {
-    let totalLessons = 0;
-    (program.modules || []).forEach(m => {
-      (m.lessons || []).forEach(l => {
-        totalLessons++;
-        if (l.parts) totalLessons += l.parts.length;
-      });
+  let totalLessons = 0;
+  (program.modules || []).forEach(m => {
+    (m.lessons || []).forEach(l => {
+      totalLessons++;
+      if (l.parts) totalLessons += l.parts.length;
     });
-    const mods = (program.modules || []).length;
-    return `${mods} modules · ${totalLessons} lessons`;  // you can translate these too if you like
-  }
+  });
+  const mods = (program.modules || []).length;
+  const modText = t('programs.modules', 'modules');
+  const lesText = t('programs.lessons', 'lessons');
+  return `${mods} ${modText} · ${totalLessons} ${lesText}`;
+}
 
   function generateUrls(yearKey, sectionKey, type, mIdx, lIdx, pIdx = null) {
     const mNum = mIdx + 1;
