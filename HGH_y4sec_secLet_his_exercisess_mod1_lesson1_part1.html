@@ -8,6 +8,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="ED-general-common.css">
   <style>
+    /* (root variables and general styles identical to index) */
     :root {
       --ED-General-color-bg: #f5f1eb;
       --ED-General-color-bg-secondary: #ede7df;
@@ -79,13 +80,51 @@
       max-width: 32px;
       max-height: 32px;
     }
-    .exercise-content {
-      max-width: 800px;
+    .exercise-container {
+      max-width: 900px;
       margin: 2rem auto;
       padding: 2rem;
       background: var(--ED-General-color-surface);
       border-radius: 16px;
       border: 1px solid var(--ED-General-color-border);
+    }
+    .exercise-section {
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: var(--ED-General-color-bg-secondary);
+      border-radius: 12px;
+    }
+    .question {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .answer {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 0.8rem;
+      background: var(--ED-General-color-surface);
+      border-radius: 8px;
+      border: 1px solid var(--ED-General-color-accent-light);
+    }
+    .answer.visible {
+      display: block;
+    }
+    .btn-show-answer, .print-button {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--ED-General-color-accent-default);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .print-button {
+      display: block;
+      width: fit-content;
+      margin: 2rem auto 0;
+      padding: 0.6rem 1.2rem;
     }
   </style>
 </head>
@@ -93,22 +132,87 @@
   <header id="header-container"></header>
 
   <main>
-    <h2 data-i18n="exercisePageTitle">Exercise</h2>
-    <div class="exercise-content">
-      <!-- ========== INSERT YOUR EXERCISE CONTENT HERE ========== -->
-      <p data-i18n="exercisePlaceholder">Exercise content will go here.</p>
-      <!-- ====================================================== -->
-    </div>
-    <div style="text-align:center; margin: 1.5rem;">
-      <a href="HGH_y04sec_secLet_his_lessons_mod1_lesson1_part1.html" class="ED-General-header-btn" style="text-decoration:none; display:inline-block;">
-        📖 <span data-i18n="goToLesson">Go to Lesson</span>
-      </a>
+    <div class="exercise-container">
+      <h1 data-i18n="exerciseTitle">Exercises – The Cold War: Origins and Crises</h1>
+
+      <!-- 1. Definitions -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex1Q">Define the following terms: Cold War, Iron Curtain.</div>
+        <button class="btn-show-answer" onclick="toggleAnswer('ex1answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex1answer" class="answer" data-i18n="ex1A">Cold War: state of political hostility between the USA and USSR without direct military conflict. Iron Curtain: the ideological and physical division of Europe after WWII.</div>
+      </div>
+
+      <!-- 2. Represent a document (image) -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex2Q">Look at the map below and represent the division of Europe after 1945.</div>
+        <img src="https://placehold.co/300x200?text=Postwar+Europe+Map" alt="Postwar Europe Map" style="max-width:100%; border-radius:8px;">
+        <button class="btn-show-answer" onclick="toggleAnswer('ex2answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex2answer" class="answer" data-i18n="ex2A">The map shows a divided Europe: Western countries under American influence (Marshall Plan, NATO) and Eastern countries under Soviet control (Warsaw Pact).</div>
+      </div>
+
+      <!-- 3. Convert table data to a diagram -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex3Q">Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.</div>
+        <table style="border-collapse:collapse; width:100%; margin-bottom:0.5rem;">
+          <tr><th>Country</th><th>Spending (bn $)</th></tr>
+          <tr><td>USA</td><td>50</td></tr>
+          <tr><td>USSR</td><td>40</td></tr>
+          <tr><td>UK</td><td>10</td></tr>
+          <tr><td>France</td><td>8</td></tr>
+        </table>
+        <button class="btn-show-answer" onclick="toggleAnswer('ex3answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex3answer" class="answer" data-i18n="ex3A">
+          <p>Here’s a bar chart representation (text): USA ██████████ 50, USSR ████████ 40, UK ██ 10, France ██ 8.</p>
+          <!-- In a real page, you might embed a generated chart image -->
+        </div>
+      </div>
+
+      <!-- 4. Analyse / write a paragraph -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex4Q">Analyse the causes of the Berlin Blockade (1948-1949) in one paragraph.</div>
+        <button class="btn-show-answer" onclick="toggleAnswer('ex4answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex4answer" class="answer" data-i18n="ex4A">The Berlin Blockade was triggered by the introduction of a new currency in West Germany and the Western Allies’ refusal to allow the Soviets to control all of Berlin. The USSR hoped to force the West out, but the Western Allies responded with the Berlin Airlift, a successful display of resolve.</div>
+      </div>
+
+      <!-- 5. Write an article -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex5Q">Write a short article (150 words) on the impact of the Cuban Missile Crisis on US-Soviet relations.</div>
+        <button class="btn-show-answer" onclick="toggleAnswer('ex5answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex5answer" class="answer" data-i18n="ex5A">
+          <p>The Cuban Missile Crisis (1962) marked a turning point in the Cold War. Both superpowers realized the catastrophic potential of nuclear war. As a result, a direct communication line (the “hotline”) was established between Washington and Moscow, and the Limited Test Ban Treaty was signed in 1963. The crisis led to a period of détente, easing tensions temporarily.</p>
+        </div>
+      </div>
+
+      <!-- 6. Create a timeline -->
+      <div class="exercise-section">
+        <div class="question" data-i18n="ex6Q">Create a timeline of the following events: Yalta Conference (Feb 1945), Truman Doctrine (Mar 1947), Berlin Blockade (Jun 1948), NATO founded (Apr 1949), Warsaw Pact (May 1955), Cuban Missile Crisis (Oct 1962).</div>
+        <button class="btn-show-answer" onclick="toggleAnswer('ex6answer', this)" data-i18n="showAnswer">Show Answer</button>
+        <div id="ex6answer" class="answer" data-i18n="ex6A">
+          <p>Timeline:<br>
+          1945: Yalta Conference<br>
+          1947: Truman Doctrine<br>
+          1948: Berlin Blockade begins<br>
+          1949: NATO founded<br>
+          1955: Warsaw Pact formed<br>
+          1962: Cuban Missile Crisis</p>
+        </div>
+      </div>
+
+      <!-- Print button -->
+      <button class="print-button" onclick="handlePrint()" data-i18n="printButton">🖨️ Print / Save as PDF</button>
+
+      <!-- Link to Lesson -->
+      <div style="text-align:center; margin-top: 1.5rem;">
+        <a href="HGH_y04sec_secLet_his_lessons_mod1_lesson1_part1.html" class="ED-General-header-btn" style="text-decoration:none; display:inline-block;">
+          📖 <span data-i18n="goToLesson">Go to Lesson</span>
+        </a>
+      </div>
     </div>
   </main>
 
   <footer id="footer-container"></footer>
 
-  <!-- ══════════ SCRIPTS ══════════ -->
+  <!-- ══════════ SCRIPTS (same as index) ══════════ -->
   <script src="ED-general-translations-data.js"></script>
   <script src="ED-general-translation.js"></script>
   <script src="ED-general-auth.js"></script>
@@ -118,17 +222,15 @@
   <script src="hgh-analytics.js"></script>
   <script src="hgh-init.js"></script>
 
-  <!-- HGH UI text -->
+  <!-- 1. Shared translations (would normally be loaded from a separate file) -->
   <script>
-    const HGH_UI_TEXT = {
+    const HGH_UI_TEXT_SHARED = {
       en: {
         appTitle: "History & Geography Hub",
         lessonPageTitle: "Lesson",
         exercisePageTitle: "Exercise",
         goToExercise: "Go to Exercise",
         goToLesson: "Go to Lesson",
-        lessonPlaceholder: "Lesson content will go here.",
-        exercisePlaceholder: "Exercise content will go here.",
         welcomeMessage: "Welcome to History & Geography Hub",
         onlineStatus: "Online",
         offlineStatus: "Offline",
@@ -224,8 +326,6 @@
         exercisePageTitle: "Exercice",
         goToExercise: "Aller à l'exercice",
         goToLesson: "Aller à la leçon",
-        lessonPlaceholder: "Le contenu de la leçon sera ici.",
-        exercisePlaceholder: "Le contenu de l'exercice sera ici.",
         welcomeMessage: "Bienvenue sur History & Geography Hub",
         onlineStatus: "En ligne",
         offlineStatus: "Hors ligne",
@@ -318,8 +418,6 @@
         exercisePageTitle: "تمرين",
         goToExercise: "الذهاب إلى التمرين",
         goToLesson: "الذهاب إلى الدرس",
-        lessonPlaceholder: "محتوى الدرس سيذهب هنا.",
-        exercisePlaceholder: "محتوى التمرين سيذهب هنا.",
         welcomeMessage: "مرحبًا بك في مركز التاريخ والجغرافيا",
         onlineStatus: "متصل",
         offlineStatus: "غير متصل",
@@ -407,7 +505,145 @@
         }
       }
     };
-    window.HGH_UI_TEXT = HGH_UI_TEXT;
+  </script>
+
+  <!-- 2. Exercise-specific translations -->
+  <script>
+    const HGH_UI_TEXT_EXERCISE = {
+      en: {
+        exerciseTitle: "Exercises – The Cold War: Origins and Crises",
+        showAnswer: "Show Answer",
+        ex1Q: "Define the following terms: Cold War, Iron Curtain.",
+        ex1A: "Cold War: state of political hostility between the USA and USSR without direct military conflict. Iron Curtain: the ideological and physical division of Europe after WWII.",
+        ex2Q: "Look at the map below and represent the division of Europe after 1945.",
+        ex2A: "The map shows a divided Europe: Western countries under American influence (Marshall Plan, NATO) and Eastern countries under Soviet control (Warsaw Pact).",
+        ex3Q: "Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.",
+        ex3A: "Here’s a bar chart representation (text): USA ██████████ 50, USSR ████████ 40, UK ██ 10, France ██ 8.",
+        ex4Q: "Analyse the causes of the Berlin Blockade (1948-1949) in one paragraph.",
+        ex4A: "The Berlin Blockade was triggered by the introduction of a new currency in West Germany and the Western Allies’ refusal to allow the Soviets to control all of Berlin. The USSR hoped to force the West out, but the Western Allies responded with the Berlin Airlift, a successful display of resolve.",
+        ex5Q: "Write a short article (150 words) on the impact of the Cuban Missile Crisis on US-Soviet relations.",
+        ex5A: "The Cuban Missile Crisis (1962) marked a turning point in the Cold War. Both superpowers realized the catastrophic potential of nuclear war. As a result, a direct communication line (the “hotline”) was established between Washington and Moscow, and the Limited Test Ban Treaty was signed in 1963. The crisis led to a period of détente, easing tensions temporarily.",
+        ex6Q: "Create a timeline of the following events: Yalta Conference (Feb 1945), Truman Doctrine (Mar 1947), Berlin Blockade (Jun 1948), NATO founded (Apr 1949), Warsaw Pact (May 1955), Cuban Missile Crisis (Oct 1962).",
+        ex6A: "Timeline:\n1945: Yalta Conference\n1947: Truman Doctrine\n1948: Berlin Blockade begins\n1949: NATO founded\n1955: Warsaw Pact formed\n1962: Cuban Missile Crisis",
+        printButton: "🖨️ Print / Save as PDF",
+        alertNotSigned: "You must sign in to view answers.",
+        alertNotRegistered: "Your account is not registered. Please complete your profile."
+      },
+      fr: {
+        exerciseTitle: "Exercices – La Guerre Froide : Origines et Crises",
+        showAnswer: "Afficher la réponse",
+        ex1Q: "Définissez les termes suivants : Guerre froide, Rideau de fer.",
+        ex1A: "Guerre froide : état d'hostilité politique entre les États-Unis et l'URSS sans conflit militaire direct. Rideau de fer : division idéologique et physique de l'Europe après la Seconde Guerre mondiale.",
+        ex2Q: "Observez la carte ci-dessous et représentez la division de l'Europe après 1945.",
+        ex2A: "La carte montre une Europe divisée : les pays occidentaux sous influence américaine (Plan Marshall, OTAN) et les pays orientaux sous contrôle soviétique (Pacte de Varsovie).",
+        ex3Q: "Convertissez les données suivantes en un diagramme à barres : Dépenses militaires (milliards $) : USA 50, URSS 40, RU 10, France 8.",
+        ex3A: "Voici une représentation textuelle du diagramme à barres : USA ██████████ 50, URSS ████████ 40, RU ██ 10, France ██ 8.",
+        ex4Q: "Analysez les causes du blocus de Berlin (1948-1949) en un paragraphe.",
+        ex4A: "Le blocus de Berlin a été déclenché par l'introduction d'une nouvelle monnaie en Allemagne de l'Ouest et le refus des Alliés occidentaux de laisser les Soviétiques contrôler tout Berlin. L'URSS espérait forcer l'Ouest à partir, mais les Alliés ont répondu par le pont aérien de Berlin, une démonstration de résolution réussie.",
+        ex5Q: "Rédigez un court article (150 mots) sur l'impact de la crise des missiles de Cuba sur les relations américano-soviétiques.",
+        ex5A: "La crise des missiles de Cuba (1962) a marqué un tournant dans la Guerre froide. Les deux superpuissances ont pris conscience du potentiel catastrophique d'une guerre nucléaire. En conséquence, une ligne de communication directe (le « téléphone rouge ») a été établie entre Washington et Moscou, et le Traité d'interdiction partielle des essais nucléaires a été signé en 1963. La crise a conduit à une période de détente, apaisant temporairement les tensions.",
+        ex6Q: "Créez une chronologie des événements suivants : Conférence de Yalta (fév. 1945), Doctrine Truman (mars 1947), Blocus de Berlin (juin 1948), Création de l'OTAN (avr. 1949), Pacte de Varsovie (mai 1955), Crise des missiles de Cuba (oct. 1962).",
+        ex6A: "Chronologie :\n1945 : Conférence de Yalta\n1947 : Doctrine Truman\n1948 : Début du blocus de Berlin\n1949 : Création de l'OTAN\n1955 : Formation du Pacte de Varsovie\n1962 : Crise des missiles de Cuba",
+        printButton: "🖨️ Imprimer / Enregistrer en PDF",
+        alertNotSigned: "Vous devez vous connecter pour voir les réponses.",
+        alertNotRegistered: "Votre compte n'est pas enregistré. Veuillez compléter votre profil."
+      },
+      ar: {
+        exerciseTitle: "تمارين – الحرب الباردة: الأصول والأزمات",
+        showAnswer: "إظهار الإجابة",
+        ex1Q: "عرّف المصطلحات التالية: الحرب الباردة، الستار الحديدي.",
+        ex1A: "الحرب الباردة: حالة من العداء السياسي بين الولايات المتحدة والاتحاد السوفياتي دون صراع عسكري مباشر. الستار الحديدي: التقسيم الإيديولوجي والمادي لأوروبا بعد الحرب العالمية الثانية.",
+        ex2Q: "انظر إلى الخريطة أدناه ومثّل تقسيم أوروبا بعد عام 1945.",
+        ex2A: "تُظهر الخريطة أوروبا مقسمة: الدول الغربية تحت النفوذ الأمريكي (مشروع مارشال، الناتو) والدول الشرقية تحت السيطرة السوفياتية (حلف وارسو).",
+        ex3Q: "حوّل البيانات التالية إلى مخطط بالأعمدة: الإنفاق العسكري (مليار دولار): الولايات المتحدة 50، الاتحاد السوفياتي 40، المملكة المتحدة 10، فرنسا 8.",
+        ex3A: "تمثيل نصي للمخطط: الولايات المتحدة ██████████ 50، الاتحاد السوفياتي ████████ 40، المملكة المتحدة ██ 10، فرنسا ██ 8.",
+        ex4Q: "حلل أسباب حصار برلين (1948-1949) في فقرة واحدة.",
+        ex4A: "نشأ حصار برلين بسبب إدخال عملة جديدة في ألمانيا الغربية ورفض الحلفاء الغربيين السماح للسوفيات بالسيطرة على برلين بأكملها. كان الاتحاد السوفياتي يأمل في إجبار الغرب على الخروج، لكن الحلفاء ردوا بجسر برلين الجوي، وهو استعراض ناجح للعزيمة.",
+        ex5Q: "اكتب مقالًا قصيرًا (150 كلمة) حول تأثير أزمة الصواريخ الكوبية على العلاقات الأمريكية السوفياتية.",
+        ex5A: "شكلت أزمة الصواريخ الكوبية (1962) نقطة تحول في الحرب الباردة. أدركت القوتان العظميان الإمكانات الكارثية للحرب النووية. ونتيجة لذلك، تم إنشاء خط اتصال مباشر (الخط الساخن) بين واشنطن وموسكو، وتم توقيع معاهدة الحظر الجزئي للتجارب النووية عام 1963. أدت الأزمة إلى فترة من الانفراج، مما خفف التوترات مؤقتًا.",
+        ex6Q: "أنشئ خطًا زمنيًا للأحداث التالية: مؤتمر يالطا (فبراير 1945)، مبدأ ترومان (مارس 1947)، حصار برلين (يونيو 1948)، تأسيس الناتو (أبريل 1949)، حلف وارسو (مايو 1955)، أزمة الصواريخ الكوبية (أكتوبر 1962).",
+        ex6A: "الخط الزمني:\n1945: مؤتمر يالطا\n1947: مبدأ ترومان\n1948: بدء حصار برلين\n1949: تأسيس الناتو\n1955: تشكيل حلف وارسو\n1962: أزمة الصواريخ الكوبية",
+        printButton: "🖨️ طباعة / حفظ بصيغة PDF",
+        alertNotSigned: "يجب عليك تسجيل الدخول لعرض الإجابات.",
+        alertNotRegistered: "حسابك غير مسجل. يرجى إكمال ملفك الشخصي."
+      }
+    };
+
+    // Merge shared + exercise
+    window.HGH_UI_TEXT = {
+      en: Object.assign({}, HGH_UI_TEXT_SHARED.en, HGH_UI_TEXT_EXERCISE.en),
+      fr: Object.assign({}, HGH_UI_TEXT_SHARED.fr, HGH_UI_TEXT_EXERCISE.fr),
+      ar: Object.assign({}, HGH_UI_TEXT_SHARED.ar, HGH_UI_TEXT_EXERCISE.ar)
+    };
+  </script>
+
+  <!-- 3. Exercise answer logic -->
+  <script>
+    // Function to check if user is signed in and (for now) registered = true
+    async function isUserRegistered() {
+      // Use the globally available supabase client from profile
+      if (!window.__profileSupabase) {
+        console.warn('Supabase client not ready');
+        return false;
+      }
+      try {
+        const { data: { session } } = await window.__profileSupabase.auth.getSession();
+        // For now, any signed-in user is considered registered
+        return !!session;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Toggle answer visibility, checking auth
+    async function toggleAnswer(answerId, button) {
+      const answerDiv = document.getElementById(answerId);
+      if (!answerDiv) return;
+      // If already visible, hide it
+      if (answerDiv.classList.contains('visible')) {
+        answerDiv.classList.remove('visible');
+        return;
+      }
+      // Check auth
+      const registered = await isUserRegistered();
+      if (!registered) {
+        const t = window.t || ((k) => k);
+        alert(t('alertNotSigned') || 'You must sign in to view answers.');
+        return;
+      }
+      // Show answer
+      answerDiv.classList.add('visible');
+    }
+
+    // Print handler: ensure answers are visible if user is registered, then print.
+    async function handlePrint() {
+      const registered = await isUserRegistered();
+      const t = window.t || ((k) => k);
+
+      // If not registered, hide all answers before printing (in case some were shown)
+      const answers = document.querySelectorAll('.answer');
+      if (!registered) {
+        // Hide any currently visible answers
+        answers.forEach(a => a.classList.remove('visible'));
+        alert(t('alertNotSigned') || 'You must sign in to print with answers.');
+      } else {
+        // Show all answers for printing
+        answers.forEach(a => a.classList.add('visible'));
+      }
+
+      // Add a brief delay to let styles apply before print
+      window.print();
+
+      // After print, hide answers if they weren't manually shown
+      // We'll restore the original state by removing 'visible' from answers that were not explicitly opened by the user.
+      // For simplicity, we'll remove all 'visible' class after print, and the user can re-open them.
+      // Alternatively, we could store the previous state, but that's more complex.
+      // We'll just clean up: remove the class from any answer that wasn't manually toggled.
+      // Since we added visible to all, remove from all after print.
+      setTimeout(() => {
+        answers.forEach(a => a.classList.remove('visible'));
+      }, 100);
+    }
   </script>
 </body>
 </html>
