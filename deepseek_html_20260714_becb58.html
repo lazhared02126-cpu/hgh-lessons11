@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>title 1</title>
+    <link rel="icon" type="image/png" href="assets/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="assets/icon-96x96.png">
+    <!-- ══════════ General styles (layout, components, print) ══════════ -->
+    <link rel="stylesheet" href="style-lessons-general.css">
+    <!-- ══════════ Lesson-specific colour palette ══════════ -->
+    <style>
+        :root {
+            --HGH-History-bg-color: #fdfaf3;
+            --HGH-History-surface-color: #ffffff;
+            --HGH-History-text-color: #1a1a1a;
+            --HGH-History-text-secondary: #3a3a3a;
+            --HGH-History-heading-color: #1a1a1a;
+            --HGH-History-border-color: #e0d8c8;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.07);
+            --HGH-History-accent-color: #8b6914;
+            --HGH-History-accent-light: #f3e8cc;
+            --HGH-History-bullet-color: #8b6914;
+            --HGH-History-toggle-bg: #e8e0d0;
+            --HGH-History-toggle-icon: #5c4a1f;
+            --HGH-History-code-bg: #f9f5ec;
+            --HGH-History-divider-color: #d4c8a8;
+            --HGH-History-highlight-bg: #fef9ef;
+            --HGH-History-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --HGH-History-num-roman-color: #6b3a2a;
+            --HGH-History-num-numeric-color: #4a6741;
+            --HGH-History-num-alpha-color: #5c3d6e;
+            --HGH-History-bullet-marker-color: #8b6914;
+            --HGH-History-transition-speed: 0.35s;
+            --HGH-History-country-color: #b5452c;
+            --HGH-History-country-bg: #ffeae5;
+            --HGH-History-personality-color: #1e6b4b;
+            --HGH-History-personality-bg: #e3f5ec;
+            --HGH-History-treaty-color: #5f4b6e;
+            --HGH-History-treaty-bg: #f1ebf5;
+            --HGH-History-event-color: #8b6820;
+            --HGH-History-event-bg: #fff6e5;
+            /* print colors */
+            --HGH-History-print-bg: #ffffff;
+            --HGH-History-print-text: #000000;
+            --HGH-History-print-secondary-text: #333333;
+            --HGH-History-print-border: #cccccc;
+            --HGH-History-print-answer-bg: #fafafa;
+            /* exercise map */
+            --HGH-History-exercise-map-border: #cccccc;
+            --HGH-History-exercise-map-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            /* lightbox */
+            --HGH-History-lightbox-overlay-bg: rgba(0,0,0,0.85);
+            --HGH-History-lightbox-close-color: #ffffff;
+            --HGH-History-lightbox-close-hover-color: #cccccc;
+            /* pdf modal overlay */
+            --HGH-History-pdf-overlay-bg: rgba(0,0,0,0.7);
+            /* primary button */
+            --HGH-History-btn-primary-text: #ffffff;
+            --HGH-History-btn-primary-hover-bg: #7a5c12;
+            /* hover shadows */
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.13);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.25);
+        }
+        [data-theme="dark"] {
+            --HGH-History-bg-color: #1a1a1f;
+            --HGH-History-surface-color: #23232a;
+            --HGH-History-text-color: #e0ddd5;
+            --HGH-History-text-secondary: #c4c0b5;
+            --HGH-History-heading-color: #f0ede4;
+            --HGH-History-border-color: #3a3830;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.3);
+            --HGH-History-accent-color: #d4a843;
+            --HGH-History-accent-light: #2e2a1f;
+            --HGH-History-bullet-color: #d4a843;
+            --HGH-History-toggle-bg: #3a3830;
+            --HGH-History-toggle-icon: #d4a843;
+            --HGH-History-code-bg: #28282e;
+            --HGH-History-divider-color: #3e3c34;
+            --HGH-History-highlight-bg: #282820;
+            --HGH-History-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+            --HGH-History-num-roman-color: #d4947a;
+            --HGH-History-num-numeric-color: #8db87f;
+            --HGH-History-num-alpha-color: #b892d4;
+            --HGH-History-bullet-marker-color: #d4a843;
+            --HGH-History-country-color: #e07b64;
+            --HGH-History-country-bg: #3d2622;
+            --HGH-History-personality-color: #72c9a1;
+            --HGH-History-personality-bg: #1d352a;
+            --HGH-History-treaty-color: #b498c4;
+            --HGH-History-treaty-bg: #2a2330;
+            --HGH-History-event-color: #d4a843;
+            --HGH-History-event-bg: #302818;
+            /* dark theme overrides for print and buttons */
+            --HGH-History-btn-primary-text: #1a1a1f;
+            --HGH-History-btn-primary-hover-bg: #c09430;
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.4);
+            --HGH-History-exercise-map-border: #555555;
+            --HGH-History-exercise-map-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header class="HGH-History-site-header">
+        <div class="HGH-History-header-right">
+            <span class="HGH-History-icon" aria-hidden="true">🌍</span>
+        </div>
+        <div class="HGH-History-header-center">
+            <div class="HGH-History-line1" data-i18n="header-line1">header text 1</div>
+            <div class="HGH-History-line2" data-i18n="header-line2">header text 2</div>
+        </div>
+        <div class="HGH-History-header-left no-print">
+            <button id="themeToggle" data-i18n-title="theme-toggle-title" data-i18n-aria="theme-toggle-aria" title="button tooltip 1" aria-label="aria label 1">
+                <span class="HGH-History-icon">🌓</span> <span data-i18n="theme-toggle-text">button 1</span>
+            </button>
+            <select id="languageSelect" class="HGH-History-lang-select" data-i18n-aria="lang-select-aria" aria-label="aria label 2">
+                <option value="ar">option 1</option>
+                <option value="en">option 2</option>
+                <option value="fr">option 3</option>
+            </select>
+        </div>
+    </header>
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <div class="HGH-History-main-container">
+        <div class="HGH-History-lesson-heading">
+            <h1 class="HGH-History-lesson-title" data-i18n="lesson-title">title 2</h1>
+        </div>
+        <div class="HGH-History-section-card">
+            <span class="HGH-History-label-intro">📌 label 1:</span>
+            <p class="HGH-History-intro-text">intro paragraph 1</p>
+        </div>
+        <hr class="HGH-History-section-divider" aria-hidden="true">
+        <!-- ═══════════ I) الأسباب ═══════════ -->
+        <div class="HGH-History-section-card">
+            <p class="HGH-History-level-roman">I) title 3</p>
+            <p class="HGH-History-level-numeric">1. title 4</p>
+            <p class="HGH-History-level-alpha">أ. bullet 1</p>
+            <p class="HGH-History-level-bullet">bullet 2</p>
+            <p class="HGH-History-level-bullet">bullet 3 with <span class="HGH-History-event">event 1</span> end</p>
+            <p class="HGH-History-level-bullet">bullet 4 <span class="HGH-History-country">country 1</span> and <span class="HGH-History-country">country 2</span>.</p>
+            <p class="HGH-History-level-alpha">ب. bullet 5 <span class="HGH-History-country">country 3</span> <span class="HGH-History-personality">personality 1</span> policy called <span class="HGH-History-event">event 2</span> in <span class="HGH-History-country">country 4</span> and <span class="HGH-History-country">country 5</span>.</p>
+            <p class="HGH-History-level-alpha">ت. bullet 6</p>
+            <p class="HGH-History-level-bullet"><span class="HGH-History-event">event 3</span> between <span class="HGH-History-country">country 6</span> and <span class="HGH-History-country">country 7</span>.</p>
+            <p class="HGH-History-level-bullet">bullet 7 <span class="HGH-History-country">country 8</span> <span class="HGH-History-country">country 9</span> <span class="HGH-History-country">country 10</span> <span class="HGH-History-event">event 4</span> and <span class="HGH-History-event">event 5</span> <span class="HGH-History-country">country 11</span> <span class="HGH-History-country">country 12</span> <span class="HGH-History-country">country 13</span>.</p>
+            <p class="HGH-History-level-summary">summary 1</p>
+            <p class="HGH-History-level-numeric">2. title 5</p>
+            <p class="HGH-History-level-alpha">أ. title 6</p>
+            <p class="HGH-History-level-bullet"><strong>title 7:</strong> <span class="HGH-History-country">country 14</span> in <strong>date 1</strong> with <span class="HGH-History-country">country 15</span> to isolate <span class="HGH-History-country">country 16</span> from <strong>title 8</strong> <span class="HGH-History-country">country 17</span>. <span class="HGH-History-country">country 18</span> joined in <strong>date 2</strong> anger over a protectorate (<span class="HGH-History-country">country 19</span>), but signed a secret agreement with <span class="HGH-History-country">country 20</span> (<span class="HGH-History-country">country 21</span>), then withdrew in <span class="HGH-History-country">country 22</span> due to claims in <strong>title 9</strong>, <strong>title 10</strong>, <strong>title 11</strong> under <span class="HGH-History-country">country 23</span>, and joined the opposing side via <span class="HGH-History-treaty">treaty 1</span>. Reinforced by <span class="HGH-History-country">country 24</span> (<span class="HGH-History-country">country 25</span>) and <span class="HGH-History-country">country 26</span> (<span class="HGH-History-country">country 27</span>).</p>
+            <p class="HGH-History-level-bullet"><strong>title 12:</strong> to break isolation <span class="HGH-History-country">country 28</span> made entente with <span class="HGH-History-country">country 29</span> in <span class="HGH-History-country">country 30</span> and with <span class="HGH-History-country">country 31</span> (withdrew due to <span class="HGH-History-event">event 6</span> <span class="HGH-History-country">country 32</span>). Goals: <strong>title 13</strong>. Joined by <span class="HGH-History-country">country 33</span> (<span class="HGH-History-country">country 34</span>), <span class="HGH-History-country">country 35</span>, <span class="HGH-History-country">country 36</span>, <span class="HGH-History-country">country 37</span> (<span class="HGH-History-country">country 38</span>), and <span class="HGH-History-country">country 39</span> (<span class="HGH-History-country">country 40</span>).</p>
+            <p class="HGH-History-level-alpha">ب. title 14</p>
+            <p class="HGH-History-level-bullet">bullet 8 <span class="HGH-History-country">country 41</span> <strong>number 1</strong> in <span class="HGH-History-country">country 42</span> and <span class="HGH-History-country">country 43</span> <strong>number 2</strong>, and naval rivalry. <strong>bullet 9</strong>.</p>
+            <p class="HGH-History-level-numeric">3. title 15</p>
+            <p class="HGH-History-level-summary">summary 2</p>
+            <p class="HGH-History-level-bullet">bullet 10</p>
+            <p class="HGH-History-level-bullet">bullet 11 <span class="HGH-History-country">country 44</span> and <span class="HGH-History-country">country 45</span> (seeking warm waters via the straits) and <span class="HGH-History-country">country 46</span> (seeking an Adriatic outlet by occupying <span class="HGH-History-country">country 47</span> <span class="HGH-History-country">country 48</span>).</p>
+            <p class="HGH-History-level-summary">summary 3 <span class="HGH-History-event">event 7</span> and nationalist movements.</p>
+            <p class="HGH-History-level-numeric">4. title 16</p>
+            <p class="HGH-History-level-summary">summary 4 <span class="HGH-History-personality">personality 2</span> by a Bosnian student from a Slavic nationalist movement on <strong>date 3</strong>.</p>
+            <p class="HGH-History-level-summary">summary 5 <span class="HGH-History-country">country 49</span> blamed <span class="HGH-History-country">country 50</span> and demanded judges; <span class="HGH-History-country">country 51</span> refused.</p>
+            <p class="HGH-History-level-summary">summary 6 <span class="HGH-History-country">country 52</span> declared war on <strong>date 4</strong> instigated by <span class="HGH-History-country">country 53</span> which sent an ultimatum to <span class="HGH-History-country">country 54</span> and <span class="HGH-History-country">country 55</span>; alliances turned it into a world war, joined by <span class="HGH-History-country">country 56</span> (<span class="HGH-History-country">country 57</span>), <span class="HGH-History-country">country 58</span> (<span class="HGH-History-country">country 59</span>), <span class="HGH-History-country">country 60</span>, <span class="HGH-History-country">country 61</span>, <span class="HGH-History-country">country 62</span> (<span class="HGH-History-country">country 63</span>) to the Entente, and <span class="HGH-History-country">country 64</span> (<span class="HGH-History-country">country 65</span>) and <span class="HGH-History-country">country 66</span> (<span class="HGH-History-country">country 67</span>) to the Central Powers.</p>
+        </div>
+        <hr class="HGH-History-section-divider" aria-hidden="true">
+        <!-- ═══════════ II) النتائج ═══════════ -->
+        <div class="HGH-History-section-card">
+            <p class="HGH-History-level-roman">II) title 17</p>
+            <p class="HGH-History-level-numeric">1. title 18</p>
+            <p class="HGH-History-level-alpha">أ. bullet 12</p>
+            <p class="HGH-History-level-bullet">bullet 13</p>
+            <p class="HGH-History-level-bullet">bullet 14 <span class="HGH-History-country">country 68</span> and <span class="HGH-History-country">country 69</span> the most affected with 1–2 million dead.</p>
+            <p class="HGH-History-level-bullet">bullet 15</p>
+            <p class="HGH-History-level-alpha">ب. title 19</p>
+            <p class="HGH-History-level-bullet"><strong>title 20:</strong> destruction of infrastructure... budget deficits, borrowing from <span class="HGH-History-country">country 70</span>, inflation: franc lost <strong>number 3</strong>, sterling <strong>number 4</strong>, mark <strong>number 5</strong>.</p>
+            <p class="HGH-History-level-bullet"><strong>title 21:</strong> new beneficiaries like <span class="HGH-History-country">country 71</span>, <span class="HGH-History-country">country 72</span>, <span class="HGH-History-country">country 73</span>; <span class="HGH-History-country">country 74</span> most benefited, doubled production, half of world gold reserves, financial centre shifted from London to New York.</p>
+            <p class="HGH-History-level-numeric">2. title 22</p>
+            <p class="HGH-History-level-summary">summary 7 <span class="HGH-History-event">event 8</span> at Versailles on <strong>date 5</strong> until 1920.</p>
+            <p class="HGH-History-level-summary">summary 8 (<span class="HGH-History-country">country 75</span> - <span class="HGH-History-country">country 76</span> - <span class="HGH-History-country">country 77</span> - <span class="HGH-History-country">country 78</span>) losers and <span class="HGH-History-country">country 79</span> excluded.</p>
+            <p class="HGH-History-level-summary">summary 9</p>
+            <p class="HGH-History-level-bullet"><strong>title 23:</strong> President <span class="HGH-History-personality">personality 3</span> with 14 points: limit secret diplomacy, disarmament, self-determination, League of Nations.</p>
+            <p class="HGH-History-level-bullet"><strong>title 24:</strong> weaken <span class="HGH-History-country">country 80</span>, blame for war, reparations.</p>
+            <p class="HGH-History-level-bullet"><strong>title 25:</strong> opposed weakening <span class="HGH-History-country">country 81</span> fearing French hegemony.</p>
+            <p class="HGH-History-level-bullet"><strong>title 26:</strong> demanded territorial promises from <span class="HGH-History-treaty">treaty 2</span>.</p>
+            <p class="HGH-History-level-numeric">3. title 27</p>
+            <p class="HGH-History-level-alpha">أ. title 28: definition 1 based on article 14 of <span class="HGH-History-personality">personality 4</span> program, aimed at disarmament and peace, but became a "winners' club", no military force, US didn't join (Congress refusal), disappointed colonised peoples by endorsing mandates in the Arab East and German colonies.</p>
+            <p class="HGH-History-level-alpha">ب. title 29</p>
+            <p class="HGH-History-level-bullet"><strong><span class="HGH-History-treaty">treaty 3</span>:</strong> imposed on <span class="HGH-History-country">country 82</span> on <strong>date 6</strong>, harsh terms seen as dictated peace, lost territory, colonies, limited military, 132 billion marks reparations.</p>
+            <p class="HGH-History-level-bullet"><strong><span class="HGH-History-treaty">treaty 4</span>:</strong> imposed on <span class="HGH-History-country">country 83</span> in September 1919.</p>
+            <p class="HGH-History-level-bullet"><strong><span class="HGH-History-treaty">treaty 5</span>:</strong> imposed on <span class="HGH-History-country">country 84</span> in June 1920.</p>
+            <p class="HGH-History-level-bullet"><strong><span class="HGH-History-treaty">treaty 6</span>:</strong> imposed on <span class="HGH-History-country">country 85</span> in November 1919.</p>
+            <p class="HGH-History-level-bullet"><strong><span class="HGH-History-treaty">treaty 7</span>:</strong> imposed on <span class="HGH-History-country">country 86</span> in August 1920, dismantled it; replaced by <span class="HGH-History-treaty">treaty 8</span> 1923 after Turkish resistance led by <span class="HGH-History-personality">personality 5</span>.</p>
+            <p class="HGH-History-level-numeric">4. title 30</p>
+            <p class="HGH-History-level-summary">summary 10</p>
+            <p class="HGH-History-level-bullet"><strong>title 31:</strong> <span class="HGH-History-country">country 87</span>, <span class="HGH-History-country">country 88</span>, <span class="HGH-History-country">country 89</span>.</p>
+            <p class="HGH-History-level-bullet"><strong>title 32:</strong></p>
+            <p class="HGH-History-level-bullet"><span class="HGH-History-country">country 90</span> from <span class="HGH-History-country">country 91</span> and <span class="HGH-History-country">country 92</span>.</p>
+            <p class="HGH-History-level-bullet"><span class="HGH-History-country">country 93</span> from <span class="HGH-History-country">country 94</span> and <span class="HGH-History-country">country 95</span>.</p>
+            <p class="HGH-History-level-bullet"><span class="HGH-History-country">country 96</span> combining <span class="HGH-History-country">country 97</span>, <span class="HGH-History-country">country 98</span>, <span class="HGH-History-country">country 99</span>, <span class="HGH-History-country">country 100</span>, <span class="HGH-History-country">country 101</span>.</p>
+            <p class="HGH-History-level-bullet">Baltic states: <span class="HGH-History-country">country 102</span>, <span class="HGH-History-country">country 103</span>, <span class="HGH-History-country">country 104</span> independent from Bolshevik <span class="HGH-History-country">country 105</span>.</p>
+        </div>
+        <hr class="HGH-History-section-divider" aria-hidden="true">
+        <div class="HGH-History-section-card">
+            <span class="HGH-History-label-conclusion">🔚 label 2:</span>
+            <p class="HGH-History-conclusion-text">conclusion paragraph 1</p>
+        </div>
+        <!-- ═══════════ تعريفات ═══════════ -->
+        <div class="HGH-History-section-card" id="definitions-section">
+            <h2 class="HGH-History-definitions-title">📖 title 33</h2>
+            <div class="HGH-History-definitions-group">
+                <h3 class="HGH-History-definitions-category">👤 title 34</h3>
+                <ul class="HGH-History-definitions-list">
+                    <li><span class="HGH-History-personality">personality 6</span> – definition 2</li>
+                    <li><span class="HGH-History-personality">personality 7</span> – definition 3</li>
+                    <li><span class="HGH-History-personality">personality 8</span> – definition 4</li>
+                    <li><span class="HGH-History-personality">personality 9</span> – definition 5</li>
+                </ul>
+            </div>
+            <div class="HGH-History-definitions-group">
+                <h3 class="HGH-History-definitions-category">🌍 title 35</h3>
+                <ul class="HGH-History-definitions-list">
+                    <li><span class="HGH-History-country">country 106</span> – definition 6</li>
+                    <li><span class="HGH-History-country">country 107</span> – definition 7</li>
+                    <li><span class="HGH-History-country">country 108</span> – definition 8</li>
+                    <li><span class="HGH-History-country">country 109</span> – definition 9</li>
+                    <li><span class="HGH-History-country">country 110</span> – definition 10</li>
+                    <li><span class="HGH-History-country">country 111</span> – definition 11</li>
+                    <li><span class="HGH-History-country">country 112</span> – definition 12</li>
+                    <li><span class="HGH-History-country">country 113</span> – definition 13</li>
+                    <li><span class="HGH-History-country">country 114</span> – definition 14</li>
+                    <li><span class="HGH-History-country">country 115</span> – definition 15</li>
+                    <li><span class="HGH-History-country">country 116</span> – definition 16</li>
+                    <li><span class="HGH-History-country">country 117</span> – definition 17</li>
+                    <li><span class="HGH-History-country">country 118</span> – definition 18</li>
+                </ul>
+            </div>
+            <div class="HGH-History-definitions-group">
+                <h3 class="HGH-History-definitions-category">⚔️ title 36</h3>
+                <ul class="HGH-History-definitions-list">
+                    <li><span class="HGH-History-event">event 9</span> – definition 19</li>
+                    <li><span class="HGH-History-event">event 10</span> – definition 20</li>
+                    <li><span class="HGH-History-event">event 11</span> – definition 21</li>
+                    <li><span class="HGH-History-event">event 12</span> – definition 22</li>
+                    <li><span class="HGH-History-event">event 13</span> – definition 23</li>
+                    <li><span class="HGH-History-event">event 14</span> – definition 24</li>
+                    <li><span class="HGH-History-event">event 15</span> – definition 25</li>
+                    <li><span class="HGH-History-event">event 16</span> – definition 26</li>
+                </ul>
+            </div>
+            <div class="HGH-History-definitions-group">
+                <h3 class="HGH-History-definitions-category">📜 title 37</h3>
+                <ul class="HGH-History-definitions-list">
+                    <li><span class="HGH-History-treaty">treaty 9</span> – definition 27</li>
+                    <li><span class="HGH-History-treaty">treaty 10</span> – definition 28</li>
+                    <li><span class="HGH-History-treaty">treaty 11</span> – definition 29</li>
+                    <li><span class="HGH-History-treaty">treaty 12</span> – definition 30</li>
+                    <li><span class="HGH-History-treaty">treaty 13</span> – definition 31</li>
+                    <li><span class="HGH-History-treaty">treaty 14</span> – definition 32</li>
+                    <li><span class="HGH-History-treaty">treaty 15</span> – definition 33</li>
+                </ul>
+            </div>
+            <div class="HGH-History-definitions-group">
+                <h3 class="HGH-History-definitions-category">📌 title 38</h3>
+                <ul class="HGH-History-definitions-list">
+                    <li><strong>title 39</strong> – definition 34</li>
+                    <li><span class="HGH-History-event">event 17</span> – definition 35</li>
+                    <li><strong>title 40</strong> – definition 36</li>
+                    <li><strong>title 41</strong> – definition 37</li>
+                    <li><strong>title 42</strong> – definition 38</li>
+                    <li><strong>title 43</strong> – definition 39</li>
+                </ul>
+            </div>
+        </div>
+        <!-- ═══════════ خرائط ومعطيات مصورة ═══════════ -->
+        <hr class="HGH-History-section-divider" aria-hidden="true">
+        <div class="HGH-History-section-card HGH-History-gallery-section" id="gallery-section">
+            <h2 class="HGH-History-definitions-title">🗺️ title 44</h2>
+            <div class="HGH-History-gallery">
+                <div class="HGH-History-gallery-item">
+                    <img src="assets2/lessons/history/4th/europe1914.jpg" alt="image 1" onclick="HGH_openLightbox(this.src)">
+                    <p class="HGH-History-gallery-caption">image caption 1</p>
+                </div>
+                <div class="HGH-History-gallery-item">
+                    <img src="assets2/lessons/history/4th/www1events.png" alt="image 2" onclick="HGH_openLightbox(this.src)">
+                    <p class="HGH-History-gallery-caption">image caption 2</p>
+                </div>
+                <div class="HGH-History-gallery-item">
+                    <img src="assets2/lessons/history/4th/Wilson.png" alt="image 3" onclick="HGH_openLightbox(this.src)">
+                    <p class="HGH-History-gallery-caption">image caption 3</p>
+                </div>
+            </div>
+        </div>
+        <!-- ═══════════ EXERCISE LINK BUTTON (opens in new tab) ═══════════ -->
+        <div class="HGH-History-exercise-link no-print">
+            <a href="HGH_y04sec_secLet_exercices_mod1_lesson1.html" target="_blank" class="HGH-History-exercise-link-btn" data-i18n="exercise-link-btn" data-i18n-title="exercise-link-btn-title" title="button 2">
+                📝 button 3
+            </a>
+        </div>
+        <!-- ═══════════ DOWNLOAD BUTTON ═══════════ -->
+        <div class="HGH-History-download-wrapper no-print">
+            <button class="HGH-History-download-btn" id="openPdfModalBtn" title="button 4">
+                📥 button 5
+            </button>
+        </div>
+    </div>
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="HGH-History-site-footer">
+        <div class="HGH-History-footer-item" data-i18n="footer-version">footer 1</div>
+        <div class="HGH-History-footer-item" data-i18n="footer-visit">footer 2</div>
+        <div class="HGH-History-footer-item" data-i18n="footer-developer">footer 3</div>
+    </footer>
+    <!-- ═══════════ PDF OPTIONS MODAL ═══════════ -->
+    <div class="HGH-History-pdf-modal-overlay no-print" id="pdfModalOverlay">
+        <div class="HGH-History-pdf-modal" role="dialog" aria-labelledby="pdfModalTitle" aria-modal="true">
+            <button class="HGH-History-pdf-modal-close" id="pdfModalClose" aria-label="button 6">&times;</button>
+            <div class="HGH-History-pdf-modal-title" id="pdfModalTitle">📄 title 45</div>
+            <div class="HGH-History-pdf-modal-subtitle">label 3</div>
+            <div class="HGH-History-pdf-options">
+                <label class="HGH-History-pdf-option" id="optionDefinitions">
+                    <input type="checkbox" class="HGH-History-pdf-checkbox" id="chkDefinitions" checked>
+                    <span class="HGH-History-pdf-option-label">➕ button 7</span>
+                    <span class="HGH-History-pdf-option-hint">label 4</span>
+                </label>
+                <label class="HGH-History-pdf-option" id="optionImages">
+                    <input type="checkbox" class="HGH-History-pdf-checkbox" id="chkImages" checked>
+                    <span class="HGH-History-pdf-option-label">🖼️ button 8</span>
+                    <span class="HGH-History-pdf-option-hint">label 5</span>
+                </label>
+                <label class="HGH-History-pdf-option" id="optionExercises">
+                    <input type="checkbox" class="HGH-History-pdf-checkbox" id="chkExercises">
+                    <span class="HGH-History-pdf-option-label">📝 button 9</span>
+                    <span class="HGH-History-pdf-option-hint">label 6</span>
+                </label>
+            </div>
+            <div class="HGH-History-pdf-loading-spinner" id="pdfLoadingSpinner"></div>
+            <div class="HGH-History-pdf-modal-actions">
+                <button class="HGH-History-pdf-modal-btn" id="pdfModalCancel">button 10</button>
+                <button class="HGH-History-pdf-modal-btn primary-btn" id="pdfModalGenerate">⬇️ button 11</button>
+            </div>
+        </div>
+    </div>
+    <script src="HGH-i18n.js"></script>
+    <script src="HGH-options.js"></script>
+    <script src="HGH-print.js"></script>
+    <!-- Custom exercise builders with userRegister condition -->
+
+    <!-- ═══════ USER REGISTER FLAG ═══════ -->
+    <script>
+        // Set this to false if you want to print exercises WITHOUT answers
+        window.userRegister = true;
+    </script>
+    <script>
+        // Override default builders to respect userRegister flag
+        window.HGH_EXERCISE_CUSTOM_BUILDERS = {
+            'definition-list': function(data) {
+                var showAnswers = (window.userRegister === true);
+                var html = '<div class="HGH-History-section-card" id="print-' + data._id + '">';
+                html += '<h2 class="HGH-History-exercise-section-title">' + data.title + '</h2>';
+                data.items.forEach(function(item, idx) {
+                    html += '<div class="HGH-History-exercise-item">';
+                    html += '<div class="HGH-History-exercise-term"><span class="HGH-History-exercise-number">' + (idx + 1) + '</span> ' + item.term + '</div>';
+                    if (showAnswers) {
+                        html += '<div class="HGH-History-exercise-answer-wrapper HGH-History-exercise-answer-wrapper-visible HGH-History-exercise-answer-wrapper-visible-mt10">';
+                        html += '<div class="HGH-History-exercise-answer-content"><strong>📖 التعريف:</strong> ' + item.answer + '</div>';
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                });
+                html += '</div>';
+                return html;
+            },
+            'map-completion': function(data) {
+                var showAnswers = (window.userRegister === true);
+                var html = '<div class="HGH-History-section-card" id="print-' + data._id + '">';
+                html += '<h2 class="HGH-History-exercise-section-title">' + data.title + '</h2>';
+                html += '<div class="HGH-History-exercise-map-wrapper">';
+                html += '<img src="' + data.incompleteMap + '" alt="خريطة غير مكتملة" class="HGH-History-exercise-map-img">';
+                html += '<p class="HGH-History-exercise-map-caption">' + data.caption + '</p>';
+                html += '</div>';
+                if (showAnswers) {
+                    html += '<div class="HGH-History-exercise-answer-wrapper HGH-History-exercise-answer-wrapper-visible HGH-History-exercise-answer-wrapper-visible-mt14">';
+                    html += '<div class="HGH-History-exercise-map-answer HGH-History-exercise-map-answer-div">';
+                    html += '<span class="HGH-History-exercise-map-label">🗺️ الإجابة</span>';
+                    html += '<div class="HGH-History-exercise-map-wrapper">';
+                    html += '<img src="' + data.completeMap + '" alt="الخريطة المكتملة" class="HGH-History-exercise-map-img">';
+                    html += '<p class="HGH-History-exercise-map-caption">' + data.answerCaption + '</p>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                html += '</div>';
+                return html;
+            }
+        };
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var PAGE_TRANSLATIONS = {
+                ar: {
+                    'lesson-title': 'title 2',
+                    'lesson-subtitle': 'title 46',
+                    'exercise-link-btn': 'button 3',
+                    'exercise-link-btn-title': 'button 2'
+                },
+                en: {
+                    'lesson-title': 'title 2',
+                    'lesson-subtitle': 'title 46',
+                    'exercise-link-btn': 'button 3',
+                    'exercise-link-btn-title': 'button 2'
+                },
+                fr: {
+                    'lesson-title': 'title 2',
+                    'lesson-subtitle': 'title 46',
+                    'exercise-link-btn': 'button 3',
+                    'exercise-link-btn-title': 'button 2'
+                }
+            };
+            HGH_initOptions(PAGE_TRANSLATIONS);
+        });
+    </script>
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    <script>
+        // Lightbox (using class-based cursor, no inline style)
+        (function() {
+            var overlay = document.createElement('div');
+            overlay.className = 'HGH-History-lightbox-overlay';
+            var container = document.createElement('div');
+            container.className = 'HGH-History-lightbox-container';
+            var lightboxImg = document.createElement('img');
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'HGH-History-lightbox-close';
+            closeBtn.innerHTML = '&times;';
+            container.appendChild(lightboxImg);
+            overlay.appendChild(closeBtn);
+            overlay.appendChild(container);
+            document.body.appendChild(overlay);
+            function HGH_openLightbox(src) {
+                lightboxImg.src = src;
+                lightboxImg.classList.remove('zoomed');
+                container.classList.remove('zoomed-container');
+                lightboxImg.classList.remove('HGH-History-lightbox-zoomed');
+                overlay.classList.add('active');
+            }
+            function closeLightbox() {
+                overlay.classList.remove('active');
+                lightboxImg.src = '';
+            }
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeLightbox();
+            });
+            closeBtn.addEventListener('click', closeLightbox);
+            lightboxImg.addEventListener('click', function(e) {
+                e.stopPropagation();
+                lightboxImg.classList.toggle('zoomed');
+                if (lightboxImg.classList.contains('zoomed')) {
+                    container.classList.add('zoomed-container');
+                    lightboxImg.classList.add('HGH-History-lightbox-zoomed');
+                } else {
+                    container.classList.remove('zoomed-container');
+                    lightboxImg.classList.remove('HGH-History-lightbox-zoomed');
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) closeLightbox();
+            });
+            window.HGH_openLightbox = HGH_openLightbox;
+            function handleImageError(img) {
+                var item = img.closest('.HGH-History-gallery-item');
+                if (item) item.innerHTML = '<div class="HGH-History-placeholder">image placeholder 1</div>';
+            }
+            document.addEventListener('DOMContentLoaded', function() {
+                var images = document.querySelectorAll('.HGH-History-gallery img');
+                images.forEach(function(img) {
+                    if (img.complete && img.naturalWidth === 0) handleImageError(img);
+                    else img.addEventListener('error', function() { handleImageError(img); });
+                });
+            });
+        })();
+       
+        // Set theme-color meta tag from CSS variable
+        (function() {
+            var accent = getComputedStyle(document.documentElement).getPropertyValue('--HGH-History-accent-color').trim();
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta && accent) meta.setAttribute('content', accent);
+        })();
+    </script>
+<script>
+  // بيانات التمارين الخاصة بالدرس – تُمرر إلى HGH-print.js
+  window.HGH_EXERCISE_DATA = {
+    sections: [
+      {
+        type: 'definition-list',
+        title: '📝 title 47',
+        items: [
+          
+                    {
+                        term: 'definition term 1',
+                        answer: 'definition answer 1'
+                    },
+                    {
+                        term: 'definition term 2',
+                        answer: 'definition answer 2'
+                    },
+                    {
+                        term: 'definition term 3',
+                        answer: 'definition answer 3'
+                    }
+        ]
+      },
+      {
+        type: 'map-completion',
+                title: '🗺️ title 48',
+                incompleteMap: 'assets2/exercises/history/worldBeforeWWI1.jpg',
+                completeMap: 'assets2/exercises/history/worldBeforeWWI2.jpg',
+                caption: 'image caption 4',
+                answerCaption: 'image caption 5',
+      }
+    ]
+  };
+</script>
+</body>
+</html>

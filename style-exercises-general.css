@@ -1,0 +1,910 @@
+:root {
+            --HGH-History-bg-color: #fdfaf3;
+            --HGH-History-surface-color: #ffffff;
+            --HGH-History-text-color: #1a1a1a;
+            --HGH-History-text-secondary: #3a3a3a;
+            --HGH-History-heading-color: #1a1a1a;
+            --HGH-History-border-color: #e0d8c8;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.07);
+            --HGH-History-accent-color: #8b6914;
+            --HGH-History-accent-light: #f3e8cc;
+            --HGH-History-bullet-color: #8b6914;
+            --HGH-History-toggle-bg: #e8e0d0;
+            --HGH-History-toggle-icon: #5c4a1f;
+            --HGH-History-code-bg: #f9f5ec;
+            --HGH-History-divider-color: #d4c8a8;
+            --HGH-History-highlight-bg: #fef9ef;
+            --HGH-History-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --HGH-History-num-roman-color: #6b3a2a;
+            --HGH-History-num-numeric-color: #4a6741;
+            --HGH-History-num-alpha-color: #5c3d6e;
+            --HGH-History-bullet-marker-color: #8b6914;
+            --HGH-History-transition-speed: 0.35s;
+            --HGH-History-country-color: #b5452c;
+            --HGH-History-country-bg: #ffeae5;
+            --HGH-History-personality-color: #1e6b4b;
+            --HGH-History-personality-bg: #e3f5ec;
+            --HGH-History-treaty-color: #5f4b6e;
+            --HGH-History-treaty-bg: #f1ebf5;
+            --HGH-History-event-color: #8b6820;
+            --HGH-History-event-bg: #fff6e5;
+            /* exercise-specific */
+            --HGH-History-exercise-answer-bg: #f9f6ed;
+            --HGH-History-exercise-btn-bg: #f0e8d0;
+            --HGH-History-exercise-btn-hover-bg: #e4d8b8;
+            --HGH-History-exercise-answer-border: #d4c8a8;
+            /* generic UI colors */
+            --HGH-History-btn-primary-text: #ffffff;
+            --HGH-History-btn-primary-hover-bg: #7a5c12;
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.13);
+            /* lightbox */
+            --HGH-History-lightbox-overlay-bg: rgba(0,0,0,0.85);
+            --HGH-History-lightbox-close-color: #ffffff;
+            --HGH-History-lightbox-close-hover-color: #cccccc;
+            /* pdf modal */
+            --HGH-History-pdf-overlay-bg: rgba(0,0,0,0.7);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.25);
+        }
+        [data-theme="dark"] {
+            --HGH-History-bg-color: #1a1a1f;
+            --HGH-History-surface-color: #23232a;
+            --HGH-History-text-color: #e0ddd5;
+            --HGH-History-text-secondary: #c4c0b5;
+            --HGH-History-heading-color: #f0ede4;
+            --HGH-History-border-color: #3a3830;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.3);
+            --HGH-History-accent-color: #d4a843;
+            --HGH-History-accent-light: #2e2a1f;
+            --HGH-History-bullet-color: #d4a843;
+            --HGH-History-toggle-bg: #3a3830;
+            --HGH-History-toggle-icon: #d4a843;
+            --HGH-History-code-bg: #28282e;
+            --HGH-History-divider-color: #3e3c34;
+            --HGH-History-highlight-bg: #282820;
+            --HGH-History-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+            --HGH-History-num-roman-color: #d4947a;
+            --HGH-History-num-numeric-color: #8db87f;
+            --HGH-History-num-alpha-color: #b892d4;
+            --HGH-History-bullet-marker-color: #d4a843;
+            --HGH-History-country-color: #e07b64;
+            --HGH-History-country-bg: #3d2622;
+            --HGH-History-personality-color: #72c9a1;
+            --HGH-History-personality-bg: #1d352a;
+            --HGH-History-treaty-color: #b498c4;
+            --HGH-History-treaty-bg: #2a2330;
+            --HGH-History-event-color: #d4a843;
+            --HGH-History-event-bg: #302818;
+            --HGH-History-exercise-answer-bg: #2a2922;
+            --HGH-History-exercise-btn-bg: #3a3830;
+            --HGH-History-exercise-btn-hover-bg: #4a4840;
+            --HGH-History-exercise-answer-border: #4a4840;
+            --HGH-History-btn-primary-text: #1a1a1f;
+            --HGH-History-btn-primary-hover-bg: #c09430;
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            --HGH-History-lightbox-overlay-bg: rgba(0,0,0,0.92);
+            --HGH-History-lightbox-close-color: #ffffff;
+            --HGH-History-lightbox-close-hover-color: #cccccc;
+            --HGH-History-pdf-overlay-bg: rgba(0,0,0,0.8);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.5);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', 'Amiri', 'Noto Naskh Arabic', 'Tahoma', 'Arial', sans-serif;
+            background-color: var(--HGH-History-bg-color);
+            color: var(--HGH-History-text-color);
+            line-height: 1.85;
+            transition: background-color var(--HGH-History-transition-speed) ease, color var(--HGH-History-transition-speed) ease;
+            min-height: 100vh;
+            direction: rtl;
+            display: flex;
+            flex-direction: column;
+        }
+        body.HGH-History-ltr {
+            direction: ltr;
+        }
+        .HGH-History-site-header {
+            background-color: var(--HGH-History-surface-color);
+            border-bottom: 2px solid var(--HGH-History-accent-color);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            gap: 0;
+            box-shadow: 0 2px 8px var(--HGH-History-shadow-color);
+            transition: background-color var(--HGH-History-transition-speed) ease, border-color var(--HGH-History-transition-speed) ease;
+            position: relative;
+        }
+        body.HGH-History-ltr .HGH-History-site-header {
+            flex-direction: row-reverse;
+        }
+        .HGH-History-header-right,
+        .HGH-History-header-left {
+            min-width: 100px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .HGH-History-header-right .HGH-History-icon {
+            font-size: 2rem;
+            color: var(--HGH-History-accent-color);
+            flex-shrink: 0;
+        }
+        .HGH-History-header-center {
+            flex: 1;
+            text-align: center;
+            min-width: 0;
+        }
+        .HGH-History-header-center .HGH-History-line1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--HGH-History-heading-color);
+            line-height: 1.4;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-header-center .HGH-History-line2 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--HGH-History-text-secondary);
+            line-height: 1.4;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-lang-select {
+            padding: 6px 10px;
+            border: 1.5px solid var(--HGH-History-border-color);
+            border-radius: 8px;
+            background-color: var(--HGH-History-toggle-bg);
+            color: var(--HGH-History-text-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            min-width: 70px;
+            appearance: auto;
+            -webkit-appearance: auto;
+            -moz-appearance: auto;
+        }
+        .HGH-History-lang-select:hover {
+            background-color: var(--HGH-History-accent-light);
+            border-color: var(--HGH-History-accent-color);
+            color: var(--HGH-History-accent-color);
+        }
+        .HGH-History-lang-select:focus-visible {
+            outline: 2px solid var(--HGH-History-accent-color);
+            outline-offset: 2px;
+        }
+        .HGH-History-header-left button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 14px;
+            border: 1.5px solid var(--HGH-History-border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--HGH-History-toggle-bg);
+            color: var(--HGH-History-text-color);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .HGH-History-header-left button:hover {
+            background-color: var(--HGH-History-accent-light);
+            border-color: var(--HGH-History-accent-color);
+            color: var(--HGH-History-accent-color);
+        }
+        .HGH-History-header-left button .HGH-History-icon {
+            font-size: 1rem;
+        }
+        .HGH-History-main-container {
+            flex: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            transition: padding var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-lesson-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .HGH-History-lesson-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--HGH-History-heading-color);
+            line-height: 1.4;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-lesson-subtitle {
+            font-size: 1rem;
+            color: var(--HGH-History-text-secondary);
+            font-weight: 500;
+            margin-top: 4px;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-section-card {
+            background-color: var(--HGH-History-surface-color);
+            border: 1px solid var(--HGH-History-border-color);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--HGH-History-card-shadow);
+            transition: background-color var(--HGH-History-transition-speed) ease, border-color var(--HGH-History-transition-speed) ease, box-shadow var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-section-divider {
+            border: none;
+            border-top: 2px dashed var(--HGH-History-divider-color);
+            margin: 18px 0;
+            opacity: 0.7;
+            transition: border-color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-download-wrapper {
+            text-align: center;
+            margin: 0 0 20px 0;
+        }
+        .HGH-History-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background-color: var(--HGH-History-accent-color);
+            color: var(--HGH-History-btn-primary-text);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px var(--HGH-History-shadow-color);
+        }
+        .HGH-History-download-btn:hover {
+            background-color: var(--HGH-History-btn-primary-hover-bg);
+            transform: translateY(-2px);
+            box-shadow: var(--HGH-History-btn-hover-shadow);
+        }
+        [data-theme="dark"] .HGH-History-download-btn {
+            color: var(--HGH-History-btn-primary-text);
+        }
+        [data-theme="dark"] .HGH-History-download-btn:hover {
+            background-color: var(--HGH-History-btn-primary-hover-bg);
+        }
+        /* ═══════════ EXERCISE STYLES ═══════════ */
+        .HGH-History-exercise-section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--HGH-History-num-roman-color);
+            margin-bottom: 18px;
+            text-align: center;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-exercise-item {
+            background-color: var(--HGH-History-highlight-bg);
+            border: 1px solid var(--HGH-History-border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            transition: background-color var(--HGH-History-transition-speed) ease, border-color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-exercise-term {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--HGH-History-heading-color);
+            margin-bottom: 6px;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-exercise-term .HGH-History-exercise-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: var(--HGH-History-accent-color);
+            color: var(--HGH-History-btn-primary-text);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-left: 8px;
+            margin-right: 0;
+            flex-shrink: 0;
+        }
+        body.HGH-History-ltr .HGH-History-exercise-term .HGH-History-exercise-number {
+            margin-left: 0;
+            margin-right: 8px;
+        }
+        [data-theme="dark"] .HGH-History-exercise-term .HGH-History-exercise-number {
+            color: var(--HGH-History-btn-primary-text);
+        }
+        .HGH-History-exercise-answer-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease, padding 0.45s ease, margin 0.45s ease, opacity 0.35s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+        .HGH-History-exercise-answer-wrapper.revealed {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 10px;
+        }
+        .HGH-History-exercise-answer-content {
+            background-color: var(--HGH-History-exercise-answer-bg);
+            border: 1.5px dashed var(--HGH-History-exercise-answer-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.93rem;
+            color: var(--HGH-History-text-secondary);
+            line-height: 1.7;
+            transition: background-color var(--HGH-History-transition-speed) ease, border-color var(--HGH-History-transition-speed) ease, color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-exercise-answer-content strong {
+            color: var(--HGH-History-accent-color);
+            font-weight: 700;
+        }
+        .HGH-History-exercise-show-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border: 1.5px solid var(--HGH-History-accent-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            background-color: var(--HGH-History-exercise-btn-bg);
+            color: var(--HGH-History-accent-color);
+            transition: all 0.25s ease;
+            font-family: inherit;
+            margin-top: 6px;
+        }
+        .HGH-History-exercise-show-btn:hover {
+            background-color: var(--HGH-History-exercise-btn-hover-bg);
+            transform: translateY(-1px);
+        }
+        .HGH-History-exercise-show-btn .HGH-History-btn-icon {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        .HGH-History-exercise-show-btn.revealed .HGH-History-btn-icon {
+            transform: rotate(180deg);
+        }
+        .HGH-History-hide-btn {
+            display: none !important;
+        }
+        .HGH-History-placeholder {
+            color: var(--HGH-History-text-secondary);
+            font-style: italic;
+            padding: 10px;
+        }
+        /* type02 map exercise */
+        .HGH-History-exercise-map-wrapper {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .HGH-History-exercise-map-wrapper img {
+            max-width: 100%;
+            height: auto;
+            max-height: 420px;
+            border-radius: 10px;
+            border: 1px solid var(--HGH-History-border-color);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color var(--HGH-History-transition-speed) ease;
+            box-shadow: 0 2px 10px var(--HGH-History-shadow-color);
+        }
+        .HGH-History-exercise-map-wrapper img:hover {
+            transform: scale(1.015);
+        }
+        .HGH-History-exercise-map-caption {
+            font-size: 0.9rem;
+            color: var(--HGH-History-text-secondary);
+            margin-top: 8px;
+            font-weight: 500;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-exercise-map-answer {
+            margin-top: 18px;
+            border-top: 2px solid var(--HGH-History-accent-color);
+            padding-top: 16px;
+        }
+        .HGH-History-exercise-map-label {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--HGH-History-btn-primary-text);
+            background-color: var(--HGH-History-accent-color);
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        [data-theme="dark"] .HGH-History-exercise-map-label {
+            color: var(--HGH-History-btn-primary-text);
+        }
+        .HGH-History-exercise-map-btn-wrapper {
+            text-align: center;
+            margin-top: 14px;
+        }
+        /* ═══════════ LIGHTBOX ═══════════ */
+        .HGH-History-lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--HGH-History-lightbox-overlay-bg);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .HGH-History-lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .HGH-History-lightbox-container {
+            position: relative;
+            max-width: 95%;
+            max-height: 95%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .HGH-History-lightbox-container img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            transition: transform 0.3s ease, max-width 0.3s ease, max-height 0.3s ease;
+            cursor: zoom-in;
+        }
+        .HGH-History-lightbox-container img.zoomed {
+            max-width: none;
+            max-height: none;
+            width: auto;
+            height: auto;
+            overflow: auto;
+            cursor: zoom-out;
+            transform: scale(1);
+        }
+        .HGH-History-lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            color: var(--HGH-History-lightbox-close-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10001;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        .HGH-History-lightbox-close:hover {
+            color: var(--HGH-History-lightbox-close-hover-color);
+        }
+        .HGH-History-lightbox-container.zoomed-container {
+            overflow: auto;
+            max-width: 100vw;
+            max-height: 100vh;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+        /* ═══════════ PDF MODAL ═══════════ */
+        .HGH-History-pdf-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--HGH-History-pdf-overlay-bg);
+            z-index: 10002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .HGH-History-pdf-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .HGH-History-pdf-modal {
+            background-color: var(--HGH-History-surface-color);
+            border-radius: 14px;
+            padding: 30px 28px 24px;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: var(--HGH-History-pdf-modal-shadow);
+            direction: rtl;
+            text-align: right;
+            transition: background-color var(--HGH-History-transition-speed) ease;
+            position: relative;
+        }
+        body.HGH-History-ltr .HGH-History-pdf-modal {
+            direction: ltr;
+            text-align: left;
+        }
+        .HGH-History-pdf-modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--HGH-History-heading-color);
+            margin-bottom: 6px;
+            text-align: center;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-pdf-modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--HGH-History-text-secondary);
+            margin-bottom: 22px;
+            text-align: center;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-pdf-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .HGH-History-pdf-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background-color: var(--HGH-History-highlight-bg);
+            border: 1.5px solid var(--HGH-History-border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .HGH-History-pdf-option:hover {
+            border-color: var(--HGH-History-accent-color);
+            background-color: var(--HGH-History-accent-light);
+        }
+        .HGH-History-pdf-checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--HGH-History-accent-color);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .HGH-History-pdf-option-label {
+            font-weight: 600;
+            color: var(--HGH-History-text-color);
+            font-size: 0.95rem;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        .HGH-History-pdf-option-hint {
+            font-size: 0.75rem;
+            color: var(--HGH-History-text-secondary);
+            margin-right: auto;
+            margin-left: 0;
+            transition: color var(--HGH-History-transition-speed) ease;
+        }
+        body.HGH-History-ltr .HGH-History-pdf-option-hint {
+            margin-right: 0;
+            margin-left: auto;
+        }
+        .HGH-History-pdf-modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .HGH-History-pdf-modal-btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+            border: 1.5px solid var(--HGH-History-border-color);
+            transition: all 0.25s ease;
+            background-color: var(--HGH-History-toggle-bg);
+            color: var(--HGH-History-text-color);
+        }
+        .HGH-History-pdf-modal-btn:hover {
+            background-color: var(--HGH-History-accent-light);
+            border-color: var(--HGH-History-accent-color);
+        }
+        .HGH-History-pdf-modal-btn.primary-btn {
+            background-color: var(--HGH-History-accent-color);
+            color: var(--HGH-History-btn-primary-text);
+            border-color: var(--HGH-History-accent-color);
+        }
+        .HGH-History-pdf-modal-btn.primary-btn:hover {
+            background-color: var(--HGH-History-btn-primary-hover-bg);
+        }
+        [data-theme="dark"] .HGH-History-pdf-modal-btn.primary-btn {
+            color: var(--HGH-History-btn-primary-text);
+        }
+        [data-theme="dark"] .HGH-History-pdf-modal-btn.primary-btn:hover {
+            background-color: var(--HGH-History-btn-primary-hover-bg);
+        }
+        .HGH-History-pdf-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--HGH-History-text-secondary);
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        body.HGH-History-ltr .HGH-History-pdf-modal-close {
+            right: auto;
+            left: 14px;
+        }
+        .HGH-History-pdf-modal-close:hover {
+            color: var(--HGH-History-accent-color);
+        }
+        .HGH-History-pdf-loading-spinner {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border: 4px solid var(--HGH-History-border-color);
+            border-top-color: var(--HGH-History-accent-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+        .HGH-History-pdf-loading-spinner.visible {
+            display: block;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .HGH-History-site-footer {
+            background-color: var(--HGH-History-surface-color);
+            border-top: 2px solid var(--HGH-History-border-color);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            font-size: 0.85rem;
+            color: var(--HGH-History-text-secondary);
+            box-shadow: 0 -2px 8px var(--HGH-History-shadow-color);
+            transition: background-color var(--HGH-History-transition-speed) ease, border-color var(--HGH-History-transition-speed) ease, color var(--HGH-History-transition-speed) ease;
+        }
+        body.HGH-History-ltr .HGH-History-site-footer {
+            flex-direction: row-reverse;
+        }
+        .HGH-History-footer-item {
+            flex: 1;
+            text-align: center;
+        }
+        .HGH-History-footer-item:first-child {
+            text-align: right;
+        }
+        .HGH-History-footer-item:last-child {
+            text-align: left;
+        }
+        body.HGH-History-ltr .HGH-History-footer-item:first-child {
+            text-align: right;
+        }
+        body.HGH-History-ltr .HGH-History-footer-item:last-child {
+            text-align: left;
+        }
+        /* ═══════════ RESPONSIVE ═══════════ */
+        @media (max-width: 768px) {
+            .HGH-History-site-header {
+                padding: 10px 14px;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .HGH-History-header-right,
+            .HGH-History-header-left {
+                min-width: auto;
+                flex-shrink: 1;
+                gap: 6px;
+            }
+            .HGH-History-header-right .HGH-History-icon {
+                font-size: 1.5rem;
+            }
+            .HGH-History-lang-select {
+                font-size: 0.75rem;
+                padding: 5px 7px;
+                min-width: 55px;
+            }
+            .HGH-History-header-center .HGH-History-line1 {
+                font-size: 1rem;
+            }
+            .HGH-History-header-center .HGH-History-line2 {
+                font-size: 0.8rem;
+            }
+            .HGH-History-main-container {
+                padding: 16px 10px 36px;
+            }
+            .HGH-History-section-card {
+                padding: 16px 14px;
+                border-radius: 8px;
+                margin-bottom: 14px;
+            }
+            .HGH-History-lesson-title {
+                font-size: 1.45rem;
+            }
+            .HGH-History-exercise-section-title {
+                font-size: 1.25rem;
+            }
+            .HGH-History-exercise-item {
+                padding: 12px 14px;
+            }
+            .HGH-History-exercise-term {
+                font-size: 1rem;
+            }
+            .HGH-History-exercise-map-wrapper img {
+                max-height: 280px;
+            }
+            .HGH-History-site-footer {
+                flex-wrap: wrap;
+                padding: 10px 14px;
+                font-size: 0.75rem;
+            }
+            .HGH-History-footer-item {
+                flex: unset;
+                width: 100%;
+                text-align: center !important;
+                margin: 2px 0;
+            }
+            .HGH-History-pdf-modal {
+                padding: 22px 16px 18px;
+                width: 95%;
+                max-width: 380px;
+            }
+            .HGH-History-download-btn {
+                padding: 10px 22px;
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 420px) {
+            .HGH-History-header-right .HGH-History-icon {
+                font-size: 1.2rem;
+            }
+            .HGH-History-lang-select {
+                font-size: 0.7rem;
+                padding: 4px 5px;
+                min-width: 45px;
+                border-radius: 6px;
+            }
+            .HGH-History-header-left button {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+                border-radius: 6px;
+            }
+            .HGH-History-header-center .HGH-History-line1 {
+                font-size: 0.9rem;
+            }
+            .HGH-History-header-center .HGH-History-line2 {
+                font-size: 0.75rem;
+            }
+            .HGH-History-section-card {
+                padding: 12px 10px;
+            }
+            .HGH-History-exercise-item {
+                padding: 10px 12px;
+            }
+            .HGH-History-exercise-map-wrapper img {
+                max-height: 200px;
+            }
+            .HGH-History-pdf-modal {
+                padding: 18px 12px 14px;
+            }
+        }
+        /* ═══════════ PRINT RULES ═══════════ */
+        @media print {
+            :root {
+                --HGH-History-print-bg: #ffffff;
+                --HGH-History-print-text: #000000;
+                --HGH-History-print-secondary-text: #333333;
+                --HGH-History-print-border: #cccccc;
+                --HGH-History-print-answer-bg: #fafafa;
+                --HGH-History-print-accent: #8b6914;
+            }
+            .no-print,
+            .HGH-History-download-wrapper,
+            .HGH-History-pdf-modal-overlay,
+            #pdfModalOverlay,
+            .HGH-History-lightbox-overlay,
+            .HGH-History-exercise-show-btn {
+                display: none !important;
+            }
+            .HGH-History-site-header,
+            .HGH-History-site-footer {
+                position: static !important;
+                display: flex !important;
+                background: var(--HGH-History-print-bg) !important;
+                color: var(--HGH-History-print-text) !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-bottom: 1px solid var(--HGH-History-print-text) !important;
+                border-top: 1px solid var(--HGH-History-print-text) !important;
+                padding: 4px 16px !important;
+                margin: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .HGH-History-site-footer {
+                border-bottom: none !important;
+                margin-top: 20px !important;
+            }
+            .HGH-History-header-left {
+                display: none !important;
+            }
+            .HGH-History-header-right {
+                min-width: auto !important;
+                flex-shrink: 0 !important;
+            }
+            .HGH-History-header-right .HGH-History-icon {
+                font-size: 1.1rem !important;
+                color: var(--HGH-History-print-text) !important;
+            }
+            .HGH-History-header-center {
+                flex: 0 1 auto !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 6px !important;
+            }
+            .HGH-History-header-center .HGH-History-line1 {
+                font-size: 0.9rem !important;
+                font-weight: 700 !important;
+                color: var(--HGH-History-print-text) !important;
+                white-space: nowrap !important;
+            }
+            .HGH-History-header-center .HGH-History-line2 {
+                font-size: 0.8rem !important;
+                font-weight: 500 !important;
+                color: var(--HGH-History-print-secondary-text) !important;
+                white-space: nowrap !important;
+            }
+            .HGH-History-footer-item {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+                font-size: 0.7rem !important;
+                width: auto !important;
+                color: var(--HGH-History-print-secondary-text) !important;
+            }
+            body {
+                background: var(--HGH-History-print-bg) !important;
+                color: var(--HGH-History-print-text) !important;
+                padding: 0 !important;
+            }
+            @page {
+                margin: 12mm;
+            }
+            .HGH-History-section-card,
+            .HGH-History-main-container {
+                background: var(--HGH-History-print-bg) !important;
+                box-shadow: none !important;
+                border: 1px solid var(--HGH-History-print-border);
+            }
+            /* ONLY revealed answers are shown in print */
+            .HGH-History-exercise-answer-wrapper.revealed {
+                max-height: none !important;
+                opacity: 1 !important;
+                overflow: visible !important;
+            }
+            .HGH-History-exercise-answer-content {
+                border: 1px solid var(--HGH-History-print-border) !important;
+                background: var(--HGH-History-print-answer-bg) !important;
+            }
+            .HGH-History-exercise-item {
+                page-break-inside: avoid;
+            }
+            * {
+                transition: none !important;
+            }
+        }

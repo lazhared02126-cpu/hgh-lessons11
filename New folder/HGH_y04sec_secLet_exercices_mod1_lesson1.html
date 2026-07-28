@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمارين – الحرب العالمية الأولى: الأسباب والنتائج</title>
+    <link rel="icon" type="image/png" href="assets/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="assets/icon-96x96.png">
+    <!-- External stylesheet with all general rules + fallback colour palette -->
+    <link rel="stylesheet" href="style-exercises-general.css">
+    <!-- Only the exercise‑specific colour overrides (root + dark) remain in this file -->
+    <style>
+        :root {
+            --HGH-History-bg-color: #fdfaf3;
+            --HGH-History-surface-color: #ffffff;
+            --HGH-History-text-color: #1a1a1a;
+            --HGH-History-text-secondary: #3a3a3a;
+            --HGH-History-heading-color: #1a1a1a;
+            --HGH-History-border-color: #e0d8c8;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.07);
+            --HGH-History-accent-color: #8b6914;
+            --HGH-History-accent-light: #f3e8cc;
+            --HGH-History-bullet-color: #8b6914;
+            --HGH-History-toggle-bg: #e8e0d0;
+            --HGH-History-toggle-icon: #5c4a1f;
+            --HGH-History-code-bg: #f9f5ec;
+            --HGH-History-divider-color: #d4c8a8;
+            --HGH-History-highlight-bg: #fef9ef;
+            --HGH-History-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --HGH-History-num-roman-color: #6b3a2a;
+            --HGH-History-num-numeric-color: #4a6741;
+            --HGH-History-num-alpha-color: #5c3d6e;
+            --HGH-History-bullet-marker-color: #8b6914;
+            --HGH-History-transition-speed: 0.35s;
+            --HGH-History-country-color: #b5452c;
+            --HGH-History-country-bg: #ffeae5;
+            --HGH-History-personality-color: #1e6b4b;
+            --HGH-History-personality-bg: #e3f5ec;
+            --HGH-History-treaty-color: #5f4b6e;
+            --HGH-History-treaty-bg: #f1ebf5;
+            --HGH-History-event-color: #8b6820;
+            --HGH-History-event-bg: #fff6e5;
+            /* exercise-specific */
+            --HGH-History-exercise-answer-bg: #f9f6ed;
+            --HGH-History-exercise-btn-bg: #f0e8d0;
+            --HGH-History-exercise-btn-hover-bg: #e4d8b8;
+            --HGH-History-exercise-answer-border: #d4c8a8;
+            /* generic UI colors */
+            --HGH-History-btn-primary-text: #ffffff;
+            --HGH-History-btn-primary-hover-bg: #7a5c12;
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.13);
+            /* lightbox */
+            --HGH-History-lightbox-overlay-bg: rgba(0,0,0,0.85);
+            --HGH-History-lightbox-close-color: #ffffff;
+            --HGH-History-lightbox-close-hover-color: #cccccc;
+            /* pdf modal */
+            --HGH-History-pdf-overlay-bg: rgba(0,0,0,0.7);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.25);
+        }
+        [data-theme="dark"] {
+            --HGH-History-bg-color: #1a1a1f;
+            --HGH-History-surface-color: #23232a;
+            --HGH-History-text-color: #e0ddd5;
+            --HGH-History-text-secondary: #c4c0b5;
+            --HGH-History-heading-color: #f0ede4;
+            --HGH-History-border-color: #3a3830;
+            --HGH-History-shadow-color: rgba(0, 0, 0, 0.3);
+            --HGH-History-accent-color: #d4a843;
+            --HGH-History-accent-light: #2e2a1f;
+            --HGH-History-bullet-color: #d4a843;
+            --HGH-History-toggle-bg: #3a3830;
+            --HGH-History-toggle-icon: #d4a843;
+            --HGH-History-code-bg: #28282e;
+            --HGH-History-divider-color: #3e3c34;
+            --HGH-History-highlight-bg: #282820;
+            --HGH-History-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+            --HGH-History-num-roman-color: #d4947a;
+            --HGH-History-num-numeric-color: #8db87f;
+            --HGH-History-num-alpha-color: #b892d4;
+            --HGH-History-bullet-marker-color: #d4a843;
+            --HGH-History-country-color: #e07b64;
+            --HGH-History-country-bg: #3d2622;
+            --HGH-History-personality-color: #72c9a1;
+            --HGH-History-personality-bg: #1d352a;
+            --HGH-History-treaty-color: #b498c4;
+            --HGH-History-treaty-bg: #2a2330;
+            --HGH-History-event-color: #d4a843;
+            --HGH-History-event-bg: #302818;
+            --HGH-History-exercise-answer-bg: #2a2922;
+            --HGH-History-exercise-btn-bg: #3a3830;
+            --HGH-History-exercise-btn-hover-bg: #4a4840;
+            --HGH-History-exercise-answer-border: #4a4840;
+            --HGH-History-btn-primary-text: #1a1a1f;
+            --HGH-History-btn-primary-hover-bg: #c09430;
+            --HGH-History-btn-hover-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            --HGH-History-lightbox-overlay-bg: rgba(0,0,0,0.92);
+            --HGH-History-lightbox-close-color: #ffffff;
+            --HGH-History-lightbox-close-hover-color: #cccccc;
+            --HGH-History-pdf-overlay-bg: rgba(0,0,0,0.8);
+            --HGH-History-pdf-modal-shadow: 0 8px 40px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header class="HGH-History-site-header">
+        <div class="HGH-History-header-right">
+            <span class="HGH-History-icon" aria-hidden="true">🌍</span>
+        </div>
+        <div class="HGH-History-header-center">
+            <div class="HGH-History-line1" data-i18n="header-line1">دروس تاريخ</div>
+            <div class="HGH-History-line2" data-i18n="header-line2">باكالوريا آداب واقتصاد</div>
+        </div>
+        <div class="HGH-History-header-left no-print">
+            <button id="themeToggle" data-i18n-title="theme-toggle-title" data-i18n-aria="theme-toggle-aria" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل السمة">
+                <span class="HGH-History-icon">🌓</span> <span data-i18n="theme-toggle-text">السمة</span>
+            </button>
+            <select id="languageSelect" class="HGH-History-lang-select" data-i18n-aria="lang-select-aria" aria-label="اختيار اللغة">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+        </div>
+    </header>
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <div class="HGH-History-main-container">
+        <div class="HGH-History-lesson-heading">
+            <h1 class="HGH-History-lesson-title" data-i18n="lesson-title">تمارين – الحرب العالمية الأولى: الأسباب والنتائج</h1>
+            <p class="HGH-History-lesson-subtitle" data-i18n="lesson-subtitle">📝 تمارين تفاعلية – أجب ثم تحقق من الإجابة</p>
+        </div>
+        <div class="HGH-History-section-card" id="exercise-type01-container"></div>
+        <hr class="HGH-History-section-divider" aria-hidden="true">
+        <div class="HGH-History-section-card" id="exercise-type02-container"></div>
+        <div class="HGH-History-download-wrapper no-print">
+            <button class="HGH-History-download-btn" id="openPdfModalBtn" title="تحميل PDF">📥 تحميل PDF</button>
+        </div>
+    </div>
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="HGH-History-site-footer">
+        <div class="HGH-History-footer-item" data-i18n="footer-version">النسخة 0.0.1</div>
+        <div class="HGH-History-footer-item" data-i18n="footer-visit">قم بزيارتنا</div>
+        <div class="HGH-History-footer-item" data-i18n="footer-developer">المطور: زياد الماجري</div>
+    </footer>
+    <!-- ═══════════ PDF MODAL ═══════════ -->
+    <div class="HGH-History-pdf-modal-overlay no-print" id="pdfModalOverlay">
+        <div class="HGH-History-pdf-modal" role="dialog" aria-labelledby="pdfModalTitle" aria-modal="true">
+            <button class="HGH-History-pdf-modal-close" id="pdfModalClose" aria-label="إغلاق">&times;</button>
+            <div class="HGH-History-pdf-modal-title" id="pdfModalTitle">📄 خيارات تحميل PDF</div>
+            <div class="HGH-History-pdf-modal-subtitle" id="pdfModalSubtitle">حدد المحتوى الذي تريد تضمينه في الملف</div>
+            <div class="HGH-History-pdf-options" id="pdfModalOptionsContainer"></div>
+            <div class="HGH-History-pdf-loading-spinner" id="pdfLoadingSpinner"></div>
+            <div class="HGH-History-pdf-modal-actions">
+                <button class="HGH-History-pdf-modal-btn" id="pdfModalCancel">إلغاء</button>
+                <button class="HGH-History-pdf-modal-btn primary-btn" id="pdfModalGenerate">⬇️ توليد وتحميل</button>
+            </div>
+        </div>
+    </div>
+    <!-- ═══════ USER REGISTER FLAG ═══════ -->
+    <script>
+        // Set this to false if you want to print exercises WITHOUT answers
+        window.userRegister = true;
+    </script>
+    <!-- ═══════════ SCRIPTS ═══════════ -->
+    <script src="HGH-i18n.js"></script>
+    <script src="HGH-options.js"></script>
+    <script src="HGH-print-exercises.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var PAGE_TRANSLATIONS = {
+                ar: {
+                    'lesson-title': 'تمارين – الحرب العالمية الأولى: الأسباب والنتائج',
+                    'lesson-subtitle': '📝 تمارين تفاعلية – أجب ثم تحقق من الإجابة'
+                },
+                en: {
+                    'lesson-title': 'Exercises – World War I: Causes and Consequences',
+                    'lesson-subtitle': '📝 Interactive exercises – Answer then check'
+                },
+                fr: {
+                    'lesson-title': 'Exercices – La Première Guerre mondiale : causes et conséquences',
+                    'lesson-subtitle': '📝 Exercices interactifs – Répondez puis vérifiez'
+                }
+            };
+            HGH_initOptions(PAGE_TRANSLATIONS);
+        });
+    </script>
+    <script>
+        (function() {
+            var overlay = document.createElement('div');
+            overlay.className = 'HGH-History-lightbox-overlay';
+            var container = document.createElement('div');
+            container.className = 'HGH-History-lightbox-container';
+            var lightboxImg = document.createElement('img');
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'HGH-History-lightbox-close';
+            closeBtn.innerHTML = '&times;';
+            container.appendChild(lightboxImg);
+            overlay.appendChild(closeBtn);
+            overlay.appendChild(container);
+            document.body.appendChild(overlay);
+            function openLightbox(src) {
+                lightboxImg.src = src;
+                lightboxImg.classList.remove('zoomed');
+                container.classList.remove('zoomed-container');
+                overlay.classList.add('active');
+            }
+            function closeLightbox() {
+                overlay.classList.remove('active');
+                lightboxImg.src = '';
+            }
+            overlay.addEventListener('click', function(e) { if (e.target === overlay) closeLightbox(); });
+            closeBtn.addEventListener('click', closeLightbox);
+            lightboxImg.addEventListener('click', function(e) {
+                e.stopPropagation();
+                lightboxImg.classList.toggle('zoomed');
+                container.classList.toggle('zoomed-container');
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) closeLightbox();
+            });
+            window.openLightbox = openLightbox;
+        })();
+    </script>
+    <script>
+        function HGH_renderExerciseType01(config) {
+            var container = document.getElementById(config.containerId);
+            if (!container) return;
+            var showBtnText = config.showBtnText || 'إظهار الإجابة';
+            var hideBtnText = config.hideBtnText || 'إخفاء الإجابة';
+            var answerLabel = config.answerLabel || '📖 التعريف:';
+            var exercises = config.exercises || [];
+            var title = config.title || 'عرّف المصطلحات التالية';
+            var html = '<h2 class="HGH-History-exercise-section-title">' + title + '</h2>';
+            exercises.forEach(function(ex, index) {
+                var num = index + 1;
+                html += '<div class="HGH-History-exercise-item" data-exercise-index="' + index + '">';
+                html += '<div class="HGH-History-exercise-term"><span class="HGH-History-exercise-number">' + num + '</span>' + ex.term + '</div>';
+                html += '<div class="HGH-History-exercise-answer-wrapper" id="answer-wrapper-' + config.containerId + '-' + index + '">';
+                html += '<div class="HGH-History-exercise-answer-content"><strong>' + answerLabel + '</strong> ' + ex.answer + '</div>';
+                html += '</div>';
+                html += '<button class="HGH-History-exercise-show-btn" id="show-btn-' + config.containerId + '-' + index + '" data-target="answer-wrapper-' + config.containerId + '-' + index + '" data-show-text="' + showBtnText + '" data-hide-text="' + hideBtnText + '">';
+                html += '<span class="HGH-History-btn-icon">▼</span> ' + showBtnText;
+                html += '</button>';
+                html += '</div>';
+            });
+            container.innerHTML = html;
+            exercises.forEach(function(_, index) {
+                var btn = document.getElementById('show-btn-' + config.containerId + '-' + index);
+                var wrapper = document.getElementById('answer-wrapper-' + config.containerId + '-' + index);
+                if (!btn || !wrapper) return;
+                btn.addEventListener('click', function() {
+                    var isRevealed = wrapper.classList.contains('revealed');
+                    if (isRevealed) {
+                        wrapper.classList.remove('revealed');
+                        btn.classList.remove('revealed');
+                        btn.innerHTML = '<span class="HGH-History-btn-icon">▼</span> ' + btn.getAttribute('data-show-text');
+                    } else {
+                        wrapper.classList.add('revealed');
+                        btn.classList.add('revealed');
+                        btn.innerHTML = '<span class="HGH-History-btn-icon">▼</span> ' + btn.getAttribute('data-hide-text');
+                    }
+                });
+            });
+        }
+        function HGH_renderExerciseType02(config) {
+            var container = document.getElementById(config.containerId);
+            if (!container) return;
+            var title = config.title || 'أكمل الخريطة التالية';
+            var incompleteMap = config.incompleteMap || '';
+            var completeMap = config.completeMap || '';
+            var caption = config.caption || '';
+            var answerCaption = config.answerCaption || 'الخريطة المكتملة (الإجابة)';
+            var showBtnText = config.showBtnText || 'إظهار الإجابة';
+            var hideBtnText = config.hideBtnText || 'إخفاء الإجابة';
+            var answerBadge = config.answerBadge || '🗺️ الإجابة';
+            var uniqueId = config.containerId + '-map';
+            var html = '<h2 class="HGH-History-exercise-section-title">' + title + '</h2>';
+            html += '<div class="HGH-History-exercise-map-wrapper">';
+            if (incompleteMap) {
+                html += '<img src="' + incompleteMap + '" alt="خريطة غير مكتملة" onclick="openLightbox(this.src)" loading="lazy">';
+            } else {
+                html += '<div class="HGH-History-placeholder">الخريطة غير متوفرة</div>';
+            }
+            if (caption) html += '<p class="HGH-History-exercise-map-caption">' + caption + '</p>';
+            html += '</div>';
+            html += '<div class="HGH-History-exercise-map-btn-wrapper">';
+            html += '<button class="HGH-History-exercise-show-btn" id="show-btn-' + uniqueId + '" data-show-text="' + showBtnText + '" data-hide-text="' + hideBtnText + '">';
+            html += '<span class="HGH-History-btn-icon">▼</span> ' + showBtnText;
+            html += '</button>';
+            html += '</div>';
+            html += '<div class="HGH-History-exercise-answer-wrapper" id="answer-wrapper-' + uniqueId + '">';
+            html += '<div class="HGH-History-exercise-map-answer">';
+            html += '<span class="HGH-History-exercise-map-label">' + answerBadge + '</span>';
+            html += '<div class="HGH-History-exercise-map-wrapper">';
+            if (completeMap) {
+                html += '<img src="' + completeMap + '" alt="الخريطة المكتملة" onclick="openLightbox(this.src)" loading="lazy">';
+            } else {
+                html += '<div class="HGH-History-placeholder">خريطة الإجابة غير متوفرة</div>';
+            }
+            html += '<p class="HGH-History-exercise-map-caption">' + answerCaption + '</p>';
+            html += '</div>';
+            html += '</div>';
+            html += '</div>';
+            container.innerHTML = html;
+            var btn = document.getElementById('show-btn-' + uniqueId);
+            var wrapper = document.getElementById('answer-wrapper-' + uniqueId);
+            if (!btn || !wrapper) return;
+            btn.addEventListener('click', function() {
+                var isRevealed = wrapper.classList.contains('revealed');
+                if (isRevealed) {
+                    wrapper.classList.remove('revealed');
+                    btn.classList.remove('revealed');
+                    btn.innerHTML = '<span class="HGH-History-btn-icon">▼</span> ' + btn.getAttribute('data-show-text');
+                } else {
+                    wrapper.classList.add('revealed');
+                    btn.classList.add('revealed');
+                    btn.innerHTML = '<span class="HGH-History-btn-icon">▼</span> ' + btn.getAttribute('data-hide-text');
+                }
+            });
+        }
+    </script>
+    <script>
+        HGH_renderExerciseType01({
+            containerId: 'exercise-type01-container',
+            title: '📝 عرّف المصطلحات التالية',
+            showBtnText: 'إظهار الإجابة',
+            hideBtnText: 'إخفاء الإجابة',
+            answerLabel: '📖 التعريف:',
+            exercises: [
+                {
+                    term: 'السياسة العالمية (Weltpolitik)',
+                    answer: 'استراتيجية توسعية انتهجها الإمبراطور الألماني <strong>غليوم الثاني</strong> بعد إقالة بسمارك عام 1890، هدفت إلى بناء أسطول بحري ضخم، واقتناص مستعمرات في إفريقيا وآسيا، ومد النفوذ الاقتصادي عبر مشروع سكة حديد برلين-بغداد. أدت هذه السياسة إلى صدام مباشر مع المصالح البريطانية والفرنسية والروسية، وساهمت في تشكيل أحلاف مضادة لألمانيا.'
+                },
+                {
+                    term: 'الحلف الثلاثي',
+                    answer: 'تحالف عسكري دفاعي نشأ بين <strong>ألمانيا والإمبراطورية النمساوية المجرية</strong> (أكتوبر 1879)، وانضمت إليه <strong>إيطاليا</strong> (مارس 1882). هدف إلى عزل فرنسا والحفاظ على الوضع القائم في أوروبا. انسحبت إيطاليا منه عام 1915، وتدعم الحلف لاحقاً بانضمام <strong>الدولة العثمانية</strong> (1914) و<strong>بلغاريا</strong> (1915) ليشكل نواة "دول المركز" خلال الحرب العالمية الأولى.'
+                },
+                {
+                    term: 'جمعية الأمم',
+                    answer: 'منظمة دولية تأسست عام 1920 بموجب <strong>معاهدة فرساي</strong> ومقرها <strong>جنيف</strong>، استناداً إلى المبدأ الرابع عشر من برنامج الرئيس الأمريكي <strong>وودرو ويلسون</strong>. هدفت إلى ضمان الأمن الجماعي، والحد من التسلح، وتسوية النزاعات سلمياً. لكنها افتقرت إلى جيش دائم، وتطلبت قراراتها الإجماع، ولم تنضم إليها <strong>الولايات المتحدة</strong>، مما أضعف فعاليتها وجعلها عاجزة عن منع الحرب العالمية الثانية.'
+                }
+            ]
+        });
+        HGH_renderExerciseType02({
+            containerId: 'exercise-type02-container',
+            title: '🗺️ أكمل الخريطة التالية',
+            incompleteMap: 'assets2/exercises/history/worldBeforeWWI1.jpg',
+            completeMap: 'assets2/exercises/history/worldBeforeWWI2.jpg',
+            caption: 'خريطة أوروبا قبل الحرب العالمية الأولى – أجب عن الأسئلة ثم تحقق من الإجابة',
+            answerCaption: 'الخريطة المكتملة – نموذج الإجابة',
+            showBtnText: 'إظهار الإجابة',
+            hideBtnText: 'إخفاء الإجابة',
+            answerBadge: '🗺️ الإجابة'
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            HGH_setupExercisePrint({
+                types: [
+                    {
+                        id: '01',
+                        label: '📝 تعريفات',
+                        hint: 'تمارين النوع الأول',
+                        containerId: 'exercise-type01-container'
+                    },
+                    {
+                        id: '02',
+                        label: '🗺️ خريطة',
+                        hint: 'تمرين إكمال الخريطة',
+                        containerId: 'exercise-type02-container'
+                    }
+                ]
+            });
+        });
+    </script>
+    <script>
+        (function() {
+            var accent = getComputedStyle(document.documentElement).getPropertyValue('--HGH-History-accent-color').trim();
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta && accent) meta.setAttribute('content', accent);
+        })();
+    </script>
+</body>
+</html>
