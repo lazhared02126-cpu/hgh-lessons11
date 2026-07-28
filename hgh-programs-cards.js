@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  // Safe translation helper for static UI text
+  function t(key, fallback) {
+    if (window.EDTranslation && window.EDTranslation.getText) {
+      return window.EDTranslation.getText(key) || fallback;
+    }
+    return fallback;
+  }
+
   function getLangText(obj) {
     const lang = (window.EDTranslation && window.EDTranslation.getCurrentLang()) || 'en';
     if (!obj) return '';
@@ -18,15 +26,26 @@
     return e;
   }
 
-  // Generate file names for lesson and exercise
+  function programSummary(program) {
+    let totalLessons = 0;
+    (program.modules || []).forEach(m => {
+      (m.lessons || []).forEach(l => {
+        totalLessons++;
+        if (l.parts) totalLessons += l.parts.length;
+      });
+    });
+    const mods = (program.modules || []).length;
+    return `${mods} modules · ${totalLessons} lessons`;  // you can translate these too if you like
+  }
+
   function generateUrls(yearKey, sectionKey, type, mIdx, lIdx, pIdx = null) {
     const mNum = mIdx + 1;
     const lNum = lIdx + 1;
     const pNum = pIdx !== null ? pIdx + 1 : null;
     const prefix = 'HGH_';
-    const yearPart = yearKey;   // e.g., 'y05', 'y4sec'
-    const sectionPart = sectionKey ? '_' + sectionKey : ''; // e.g., '_secLet' or ''
-    const typePart = '_' + type; // '_his' or '_geo'
+    const yearPart = yearKey;
+    const sectionPart = sectionKey ? '_' + sectionKey : '';
+    const typePart = '_' + type;
     const lessonBase = prefix + yearPart + sectionPart + typePart + '_lessons_mod' + mNum + '_lesson' + lNum;
     const exerciseBase = prefix + yearPart + sectionPart + typePart + '_exercisess_mod' + mNum + '_lesson' + lNum;
     if (pNum !== null) {
@@ -42,22 +61,8 @@
     }
   }
 
-  // Simple program summary string (for card header)
-  function programSummary(program) {
-    let totalLessons = 0;
-    (program.modules || []).forEach(m => {
-      (m.lessons || []).forEach(l => {
-        totalLessons++;
-        if (l.parts) totalLessons += l.parts.length;
-      });
-    });
-    const mods = (program.modules || []).length;
-    return `${mods} modules · ${totalLessons} lessons`;
-  }
-
-  // Build the detail panel for one subject (when card is expanded)
   function buildSubjectDetailPanel(program, yearKey, sectionKey) {
-    const type = program.type; // 'his' or 'geo'
+    const type = program.type;
     const panel = el('div', { marginBottom: '1rem' });
     const header = el('div', {
       fontWeight: 'bold',
@@ -83,27 +88,23 @@
         const renderSingleItem = (titleObj, pIdx = null) => {
           const urls = generateUrls(yearKey, sectionKey, type, mIdx, lIdx, pIdx);
           const itemDiv = el('div', { display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem' });
-
           const lessonLink = document.createElement('a');
           lessonLink.href = urls.lesson;
           lessonLink.textContent = getLangText(titleObj);
           lessonLink.style.cssText = 'text-decoration:none; color:var(--ED-General-color-accent-default);';
           lessonLink.setAttribute('data-analytics-id', `lesson-${yearKey}-${sectionKey||''}-${mIdx}-${lIdx}` + (pIdx !== null ? `-${pIdx}` : ''));
-
           const exerciseLink = document.createElement('a');
           exerciseLink.href = urls.exercise;
-          exerciseLink.textContent = '📝'; // exercise icon
+          exerciseLink.textContent = '📝';
           exerciseLink.title = 'Exercise';
           exerciseLink.style.cssText = 'text-decoration:none; font-size:1rem;';
           exerciseLink.setAttribute('data-analytics-id', `exercise-${yearKey}-${sectionKey||''}-${mIdx}-${lIdx}` + (pIdx !== null ? `-${pIdx}` : ''));
-
           itemDiv.appendChild(lessonLink);
           itemDiv.appendChild(exerciseLink);
           return itemDiv;
         };
 
         if (lesson.parts && lesson.parts.length > 0) {
-          // Lesson title as a parent (no links here, just a bold text)
           const lessonTitle = el('div', {
             fontWeight: '500',
             fontSize: '0.85rem',
@@ -111,15 +112,12 @@
             color: 'var(--ED-General-color-text-primary)'
           }, [getLangText(lesson.title)]);
           modDiv.appendChild(lessonTitle);
-
-          // Each part as indented row with lesson + exercise links
           lesson.parts.forEach((part, pIdx) => {
             const row = renderSingleItem(part.title, pIdx);
             row.style.paddingLeft = '1.2rem';
             modDiv.appendChild(row);
           });
         } else {
-          // Single lesson: lesson link + exercise icon in one row
           modDiv.appendChild(renderSingleItem(lesson.title));
         }
       });
@@ -129,11 +127,7 @@
 
     if (program.pedagogy && program.pedagogy.linkText && program.pedagogy.label) {
       const linkRow = el('div', { marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--ED-General-color-text-secondary)' });
-      linkRow.innerHTML =
-        getLangText(program.pedagogy.label) +
-        ' <a href="#" style="color:var(--ED-General-color-accent-default);">' +
-        getLangText(program.pedagogy.linkText) +
-        '</a>';
+      linkRow.innerHTML = getLangText(program.pedagogy.label) + ' <a href="#" style="color:var(--ED-General-color-accent-default);">' + getLangText(program.pedagogy.linkText) + '</a>';
       panel.appendChild(linkRow);
     }
     return panel;
@@ -153,7 +147,6 @@
       transition: 'box-shadow 0.2s'
     });
 
-    // Header (always visible)
     const header = el('div', {
       padding: '1.25rem 1.5rem',
       cursor: 'pointer',
@@ -175,22 +168,20 @@
     header.appendChild(arrow);
     card.appendChild(header);
 
-    // Expandable detail section
     const detail = el('div', { display: 'none', padding: '0 1.5rem 1.5rem' });
     card.appendChild(detail);
 
-    // Tab buttons inside detail
     const tabs = el('div', { display: 'flex', gap: '0.5rem', marginBottom: '1rem', marginTop: '1rem' });
     const hisBtn = el('button', {
       padding: '0.4rem 0.8rem', border: 'none', borderRadius: '8px',
       background: 'var(--ED-General-color-accent-default)', color: '#fff', cursor: 'pointer',
       fontWeight: 'bold', fontSize: '0.9rem'
-    }, ['📜 History']);
+    }, ['📜 ' + t('programs.history', 'History')]);
     const geoBtn = el('button', {
       padding: '0.4rem 0.8rem', border: 'none', borderRadius: '8px',
       background: 'var(--ED-General-color-bg-secondary)', color: 'var(--ED-General-color-text-secondary)', cursor: 'pointer',
       fontWeight: 'bold', fontSize: '0.9rem'
-    }, ['🌐 Geography']);
+    }, ['🌐 ' + t('programs.geography', 'Geography')]);
     tabs.appendChild(hisBtn);
     if (geoProg) tabs.appendChild(geoBtn);
     detail.appendChild(tabs);
@@ -223,7 +214,6 @@
     hisBtn.addEventListener('click', (e) => { e.stopPropagation(); showTab('his'); });
     if (geoBtn) geoBtn.addEventListener('click', (e) => { e.stopPropagation(); showTab('geo'); });
 
-    // Expand/collapse on header click
     header.addEventListener('click', () => {
       const isExpanded = detail.style.display === 'block';
       detail.style.display = isExpanded ? 'none' : 'block';
@@ -251,7 +241,6 @@
       transition: 'box-shadow 0.2s'
     });
 
-    // Header with section dropdown
     const header = el('div', {
       padding: '1.25rem 1.5rem',
       cursor: 'pointer',
@@ -266,7 +255,6 @@
     const titleBlock = el('div', { display: 'flex', alignItems: 'center', gap: '1rem' });
     titleBlock.appendChild(title);
 
-    // Section dropdown inside header
     const select = el('select', {
       padding: '0.3rem 0.5rem',
       borderRadius: '6px',
@@ -288,7 +276,6 @@
     header.appendChild(arrow);
     card.appendChild(header);
 
-    // Expandable detail
     const detail = el('div', { display: 'none', padding: '0 1.5rem 1.5rem' });
     card.appendChild(detail);
 
@@ -303,12 +290,12 @@
         padding: '0.4rem 0.8rem', border: 'none', borderRadius: '8px',
         background: 'var(--ED-General-color-accent-default)', color: '#fff', cursor: 'pointer',
         fontWeight: 'bold', fontSize: '0.9rem'
-      }, ['📜 History']);
+      }, ['📜 ' + t('programs.history', 'History')]);
       const geoBtn = el('button', {
         padding: '0.4rem 0.8rem', border: 'none', borderRadius: '8px',
         background: 'var(--ED-General-color-bg-secondary)', color: 'var(--ED-General-color-text-secondary)', cursor: 'pointer',
         fontWeight: 'bold', fontSize: '0.9rem'
-      }, ['🌐 Geography']);
+      }, ['🌐 ' + t('programs.geography', 'Geography')]);
       tabs.appendChild(hisBtn);
       if (geoProg) tabs.appendChild(geoBtn);
       detail.appendChild(tabs);
