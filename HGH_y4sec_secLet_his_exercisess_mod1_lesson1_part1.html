@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="exercisePageTitle">Exercise – History & Geography Hub</title>
+  <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="ED-general-common.css">
+  <style>
+    :root {
+      --ED-General-color-bg: #f5f1eb;
+      --ED-General-color-bg-secondary: #ede7df;
+      --ED-General-color-surface: #ffffff;
+      --ED-General-color-surface-hover: #fafaf8;
+      --ED-General-color-text-primary: #1e293b;
+      --ED-General-color-text-secondary: #5a6c7d;
+      --ED-General-color-text-tertiary: #8b9aab;
+      --ED-General-color-border: #e2dcd4;
+      --ED-General-color-border-hover: #cbc3b8;
+      --ED-General-color-shadow-rgb: 60, 50, 40;
+      --ED-General-color-accent-default: #4a7fd9;
+      --ED-General-color-accent-light: #e8f1fb;
+      --ED-General-color-accent-soft: #f0f5fc;
+      --ED-General-color-header-gradient-start: #fefdfb;
+      --ED-General-color-header-gradient-mid1: #faf8f4;
+      --ED-General-color-header-gradient-mid2: #f6f3ee;
+      --ED-General-color-header-gradient-end: #f2efe8;
+      --ED-General-color-header-accent-gradient-stop: rgba(180,160,140,0.5);
+      --ED-General-color-accent-rgb: 74,127,217;
+      --ED-General-color-icon-sun: #e8a840;
+      --ED-General-color-icon-moon: #7b8cb0;
+      --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
+      --ED-General-color-icon-moon-glow: rgba(122,143,176,0.35);
+      --ED-General-color-text-on-accent: #ffffff;
+      --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+      --ED-General-transition-speed: 0.3s;
+    }
+    [data-theme="dark"] {
+      --ED-General-color-bg: #171a20;
+      --ED-General-color-bg-secondary: #1e2129;
+      --ED-General-color-surface: #23262f;
+      --ED-General-color-surface-hover: #2a2e38;
+      --ED-General-color-text-primary: #e2e4ea;
+      --ED-General-color-text-secondary: #b0b5c2;
+      --ED-General-color-text-tertiary: #7d8494;
+      --ED-General-color-border: #32353e;
+      --ED-General-color-border-hover: #454952;
+      --ED-General-color-shadow-rgb: 0,0,0;
+      --ED-General-color-accent-default: #7aafff;
+      --ED-General-color-accent-light: #1e2d45;
+      --ED-General-color-accent-soft: #1a2535;
+      --ED-General-color-header-gradient-start: #1f222d;
+      --ED-General-color-header-gradient-mid1: #1c1f29;
+      --ED-General-color-header-gradient-mid2: #191c24;
+      --ED-General-color-header-gradient-end: #171a20;
+      --ED-General-color-header-accent-gradient-stop: rgba(160,175,200,0.4);
+      --ED-General-color-accent-rgb: 122,175,255;
+      --ED-General-color-icon-sun: #e8a840;
+      --ED-General-color-icon-moon: #c4d0f0;
+      --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
+      --ED-General-color-icon-moon-glow: rgba(180,195,235,0.35);
+      --ED-General-color-text-on-accent: #12151c;
+    }
+    [dir="rtl"] {
+      direction: rtl;
+      text-align: right;
+    }
+    body {
+      margin: 0;
+      font-family: var(--ED-General-font-stack);
+      background-color: var(--ED-General-color-bg);
+      color: var(--ED-General-color-text-primary);
+    }
+    #welcome-bar {
+      font-size: 0.9rem;
+    }
+    #welcome-avatar-img {
+      max-width: 32px;
+      max-height: 32px;
+    }
+    .exercise-content {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--ED-General-color-surface);
+      border-radius: 16px;
+      border: 1px solid var(--ED-General-color-border);
+    }
+  </style>
+</head>
+<body>
+  <header id="header-container"></header>
+
+  <main>
+    <h2 data-i18n="exercisePageTitle">Exercise</h2>
+    <div class="exercise-content">
+      <!-- ========== INSERT YOUR EXERCISE CONTENT HERE ========== -->
+      <p data-i18n="exercisePlaceholder">Exercise content will go here.</p>
+      <!-- ====================================================== -->
+    </div>
+    <div style="text-align:center; margin: 1.5rem;">
+      <a href="HGH_y04sec_secLet_his_lessons_mod1_lesson1_part1.html" class="ED-General-header-btn" style="text-decoration:none; display:inline-block;">
+        📖 <span data-i18n="goToLesson">Go to Lesson</span>
+      </a>
+    </div>
+  </main>
+
+  <footer id="footer-container"></footer>
+
+  <!-- ══════════ SCRIPTS ══════════ -->
+  <script src="ED-general-translations-data.js"></script>
+  <script src="ED-general-translation.js"></script>
+  <script src="ED-general-auth.js"></script>
+  <script src="ED-general-profile.js"></script>
+  <script src="ED-general-encrypted-backup.js"></script>
+  <script src="hgh-pwa.js"></script>
+  <script src="hgh-analytics.js"></script>
+  <script src="hgh-init.js"></script>
+
+  <!-- HGH UI text -->
+  <script>
+    const HGH_UI_TEXT = {
+      en: {
+        appTitle: "History & Geography Hub",
+        lessonPageTitle: "Lesson",
+        exercisePageTitle: "Exercise",
+        goToExercise: "Go to Exercise",
+        goToLesson: "Go to Lesson",
+        lessonPlaceholder: "Lesson content will go here.",
+        exercisePlaceholder: "Exercise content will go here.",
+        welcomeMessage: "Welcome to History & Geography Hub",
+        onlineStatus: "Online",
+        offlineStatus: "Offline",
+        installBtn: "📲 Install App",
+        themeToggleTitle: "Dark/Light Theme",
+        offlineBanner: "You are offline. Some features may be unavailable.",
+        updateNotification: "A new version is available.",
+        updateReloadBtn: "Reload",
+        enablePeriodicSyncBtn: "Enable Background Updates",
+        disablePeriodicSyncBtn: "Disable Background Updates",
+        enableNotificationsBtn: "Enable Notifications",
+        footer: {
+          version: "version '0.0.1'",
+          confidentiality: "Confidentiality Politics",
+          terms: "Terms of Use",
+          contact: "Contact",
+          developer: "developed by: Mejri Ziad.",
+          hosted: "Hosted on Github and Netlify.",
+          rateLabel: "Rate this app"
+        },
+        auth: {
+          signIn: "Sign in",
+          signUp: "Create account",
+          signOut: "Sign out",
+          emailPlaceholder: "Email",
+          passwordPlaceholder: "Password",
+          cancel: "Cancel",
+          continue: "Continue",
+          switchToSignUp: "Create an account",
+          switchToSignIn: "Already have an account? Sign in",
+          forgotPassword: "Forgot password?",
+          forgotPasswordSent: "Password reset email sent.",
+          forgotPasswordError: "Failed to send reset email.",
+          profile: {
+            button: "Profile",
+            buttonTitle: "View and edit your profile",
+            title: "My Profile",
+            loading: "Loading profile…",
+            saveChanges: "Save Changes",
+            completeTitle: "Complete your profile",
+            usernamePlaceholder: "Username",
+            avatarLabel: "Choose an avatar",
+            uploadAvatar: "📷 Upload",
+            removeAvatar: "✕ Remove",
+            createAnimatedAvatar: "Create animated avatar",
+            experimentalNote: "still experimental",
+            professionLabel: "Profession",
+            studentOption: "Student",
+            teacherOption: "Teacher",
+            otherOption: "Other",
+            classLabel: "Class / Grade",
+            birthdayLabel: "Birthday",
+            languageLabel: "Preferred language",
+            langEnglish: "English",
+            langFrench: "Français",
+            langArabic: "العربية",
+            modeLabel: "Preferred mode",
+            modeLight: "Light",
+            modeDark: "Dark",
+            howKnowLabel: "How did you get to know the site?",
+            howFriend: "From a friend",
+            howSocial: "Social media",
+            howSearch: "Search engine",
+            howOther: "Other",
+            saveContinue: "Save & Continue",
+            back: "Back",
+            usernameRequired: "Please enter a username.",
+            professionRequired: "Please select a profession.",
+            grade7: "7th grade",
+            grade8: "8th grade",
+            grade9: "9th grade",
+            grade10: "10th grade",
+            grade11: "11th grade",
+            grade12: "12th grade",
+            saving: "Saving…",
+            saveSuccess: "Profile saved successfully!",
+            loadError: "Failed to load profile.",
+            imageTooLarge: "Image must be smaller than 5 MB.",
+            imageProcessError: "Failed to process image. Please try a different one.",
+            saveError: "Failed to save profile."
+          }
+        },
+        programs: {
+          history: "History",
+          geography: "Geography",
+          modules: "modules",
+          lessons: "lessons"
+        }
+      },
+      fr: {
+        appTitle: "Hub d'Histoire et Géographie",
+        lessonPageTitle: "Leçon",
+        exercisePageTitle: "Exercice",
+        goToExercise: "Aller à l'exercice",
+        goToLesson: "Aller à la leçon",
+        lessonPlaceholder: "Le contenu de la leçon sera ici.",
+        exercisePlaceholder: "Le contenu de l'exercice sera ici.",
+        welcomeMessage: "Bienvenue sur History & Geography Hub",
+        onlineStatus: "En ligne",
+        offlineStatus: "Hors ligne",
+        installBtn: "📲 Installer l'application",
+        themeToggleTitle: "Thème Sombre/Clair",
+        offlineBanner: "Vous êtes hors ligne. Certaines fonctionnalités peuvent être indisponibles.",
+        updateNotification: "Une nouvelle version est disponible.",
+        updateReloadBtn: "Recharger",
+        enablePeriodicSyncBtn: "Activer les mises à jour en arrière-plan",
+        disablePeriodicSyncBtn: "Désactiver les mises à jour en arrière-plan",
+        enableNotificationsBtn: "Activer les notifications",
+        footer: {
+          version: "version '0.0.1'",
+          confidentiality: "Politique de confidentialité",
+          terms: "Conditions d'utilisation",
+          contact: "Contact",
+          developer: "développé par : Mejri Ziad.",
+          hosted: "Hébergé sur Github et Netlify.",
+          rateLabel: "Noter cette application"
+        },
+        auth: {
+          signIn: "Se connecter",
+          signUp: "Créer un compte",
+          signOut: "Se déconnecter",
+          emailPlaceholder: "Email",
+          passwordPlaceholder: "Mot de passe",
+          cancel: "Annuler",
+          continue: "Continuer",
+          switchToSignUp: "Créer un compte",
+          switchToSignIn: "Vous avez déjà un compte ? Connectez-vous",
+          forgotPassword: "Mot de passe oublié ?",
+          forgotPasswordSent: "Email de réinitialisation envoyé.",
+          forgotPasswordError: "Échec de l'envoi de l'email de réinitialisation.",
+          profile: {
+            button: "Profil",
+            buttonTitle: "Voir et modifier votre profil",
+            title: "Mon Profil",
+            loading: "Chargement du profil…",
+            saveChanges: "Enregistrer les modifications",
+            completeTitle: "Complétez votre profil",
+            usernamePlaceholder: "Nom d'utilisateur",
+            avatarLabel: "Choisissez un avatar",
+            uploadAvatar: "📷 Télécharger",
+            removeAvatar: "✕ Supprimer",
+            createAnimatedAvatar: "Créer un avatar animé",
+            experimentalNote: "encore expérimental",
+            professionLabel: "Profession",
+            studentOption: "Élève",
+            teacherOption: "Enseignant",
+            otherOption: "Autre",
+            classLabel: "Classe / Niveau",
+            birthdayLabel: "Date de naissance",
+            languageLabel: "Langue préférée",
+            modeLabel: "Mode préféré",
+            lightOption: "Clair",
+            darkOption: "Sombre",
+            howKnowLabel: "Comment avez-vous connu le site ?",
+            howFriend: "Par un ami",
+            howSocial: "Réseaux sociaux",
+            howSearch: "Moteur de recherche",
+            howOther: "Autre",
+            saveContinue: "Enregistrer et continuer",
+            back: "Retour",
+            usernameRequired: "Veuillez entrer un nom d'utilisateur.",
+            professionRequired: "Veuillez sélectionner une profession.",
+            grade7: "5ème",
+            grade8: "4ème",
+            grade9: "3ème",
+            grade10: "Seconde",
+            grade11: "Première",
+            grade12: "Terminale",
+            saving: "Enregistrement…",
+            saveSuccess: "Profil enregistré avec succès !",
+            loadError: "Échec du chargement du profil.",
+            imageTooLarge: "L'image doit faire moins de 5 Mo.",
+            imageProcessError: "Échec du traitement de l'image. Veuillez en essayer une autre.",
+            saveError: "Échec de l'enregistrement du profil."
+          }
+        },
+        programs: {
+          history: "Histoire",
+          geography: "Géographie",
+          modules: "modules",
+          lessons: "leçons"
+        }
+      },
+      ar: {
+        appTitle: "مركز التاريخ والجغرافيا",
+        lessonPageTitle: "درس",
+        exercisePageTitle: "تمرين",
+        goToExercise: "الذهاب إلى التمرين",
+        goToLesson: "الذهاب إلى الدرس",
+        lessonPlaceholder: "محتوى الدرس سيذهب هنا.",
+        exercisePlaceholder: "محتوى التمرين سيذهب هنا.",
+        welcomeMessage: "مرحبًا بك في مركز التاريخ والجغرافيا",
+        onlineStatus: "متصل",
+        offlineStatus: "غير متصل",
+        installBtn: "📲 تثبيت التطبيق",
+        themeToggleTitle: "المظهر الداكن/الفاتح",
+        offlineBanner: "أنت غير متصل. قد لا تتوفر بعض الميزات.",
+        updateNotification: "نسخة جديدة متاحة.",
+        updateReloadBtn: "إعادة التحميل",
+        enablePeriodicSyncBtn: "تفعيل التحديثات في الخلفية",
+        disablePeriodicSyncBtn: "تعطيل التحديثات في الخلفية",
+        enableNotificationsBtn: "تفعيل الإشعارات",
+        footer: {
+          version: "الإصدار '0.0.1'",
+          confidentiality: "سياسة الخصوصية",
+          terms: "شروط الاستخدام",
+          contact: "اتصل بنا",
+          developer: "طور بواسطة: ماجري زياد.",
+          hosted: "مستضاف على Github و Netlify.",
+          rateLabel: "قيّم هذا التطبيق"
+        },
+        auth: {
+          signIn: "تسجيل الدخول",
+          signUp: "إنشاء حساب",
+          signOut: "تسجيل الخروج",
+          emailPlaceholder: "البريد الإلكتروني",
+          passwordPlaceholder: "كلمة المرور",
+          cancel: "إلغاء",
+          continue: "متابعة",
+          switchToSignUp: "إنشاء حساب",
+          switchToSignIn: "هل لديك حساب بالفعل؟ تسجيل الدخول",
+          forgotPassword: "نسيت كلمة المرور؟",
+          forgotPasswordSent: "تم إرسال بريد إعادة تعيين كلمة المرور.",
+          forgotPasswordError: "فشل إرسال بريد إعادة التعيين.",
+          profile: {
+            button: "الملف الشخصي",
+            buttonTitle: "عرض وتعديل ملفك الشخصي",
+            title: "ملفي الشخصي",
+            loading: "جارٍ تحميل الملف الشخصي…",
+            saveChanges: "حفظ التغييرات",
+            completeTitle: "أكمل ملفك الشخصي",
+            usernamePlaceholder: "اسم المستخدم",
+            avatarLabel: "اختر صورة رمزية",
+            uploadAvatar: "📷 رفع",
+            removeAvatar: "✕ إزالة",
+            createAnimatedAvatar: "إنشاء صورة رمزية متحركة",
+            experimentalNote: "لا يزال تجريبيًا",
+            professionLabel: "المهنة",
+            studentOption: "طالب",
+            teacherOption: "معلم",
+            otherOption: "أخرى",
+            classLabel: "الصف / المستوى",
+            birthdayLabel: "تاريخ الميلاد",
+            languageLabel: "اللغة المفضلة",
+            modeLabel: "الوضع المفضل",
+            lightOption: "فاتح",
+            darkOption: "داكن",
+            howKnowLabel: "كيف تعرفت على الموقع؟",
+            howFriend: "من صديق",
+            howSocial: "وسائل التواصل الاجتماعي",
+            howSearch: "محرك بحث",
+            howOther: "أخرى",
+            saveContinue: "حفظ ومتابعة",
+            back: "رجوع",
+            usernameRequired: "يرجى إدخال اسم مستخدم.",
+            professionRequired: "يرجى اختيار مهنة.",
+            grade7: "الصف السابع",
+            grade8: "الصف الثامن",
+            grade9: "الصف التاسع",
+            grade10: "الصف العاشر",
+            grade11: "الصف الحادي عشر",
+            grade12: "الصف الثاني عشر",
+            saving: "جارٍ الحفظ…",
+            saveSuccess: "تم حفظ الملف الشخصي بنجاح!",
+            loadError: "فشل تحميل الملف الشخصي.",
+            imageTooLarge: "يجب أن يكون حجم الصورة أقل من 5 ميغابايت.",
+            imageProcessError: "فشلت معالجة الصورة. يرجى تجربة صورة أخرى.",
+            saveError: "فشل حفظ الملف الشخصي."
+          }
+        },
+        programs: {
+          history: "تاريخ",
+          geography: "جغرافيا",
+          modules: "وحدات",
+          lessons: "دروس"
+        }
+      }
+    };
+    window.HGH_UI_TEXT = HGH_UI_TEXT;
+  </script>
+</body>
+</html>
