@@ -1,636 +1,1757 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="lessonPageTitle">Lesson – History & Geography Hub</title>
-  <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="ED-general-common.css">
-  <style>
-    /* (root variables and general styles identical to index) */
-    :root {
-      --ED-General-color-bg: #f5f1eb;
-      --ED-General-color-bg-secondary: #ede7df;
-      --ED-General-color-surface: #ffffff;
-      --ED-General-color-surface-hover: #fafaf8;
-      --ED-General-color-text-primary: #1e293b;
-      --ED-General-color-text-secondary: #5a6c7d;
-      --ED-General-color-text-tertiary: #8b9aab;
-      --ED-General-color-border: #e2dcd4;
-      --ED-General-color-border-hover: #cbc3b8;
-      --ED-General-color-shadow-rgb: 60, 50, 40;
-      --ED-General-color-accent-default: #4a7fd9;
-      --ED-General-color-accent-light: #e8f1fb;
-      --ED-General-color-accent-soft: #f0f5fc;
-      --ED-General-color-header-gradient-start: #fefdfb;
-      --ED-General-color-header-gradient-mid1: #faf8f4;
-      --ED-General-color-header-gradient-mid2: #f6f3ee;
-      --ED-General-color-header-gradient-end: #f2efe8;
-      --ED-General-color-header-accent-gradient-stop: rgba(180,160,140,0.5);
-      --ED-General-color-accent-rgb: 74,127,217;
-      --ED-General-color-icon-sun: #e8a840;
-      --ED-General-color-icon-moon: #7b8cb0;
-      --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
-      --ED-General-color-icon-moon-glow: rgba(122,143,176,0.35);
-      --ED-General-color-text-on-accent: #ffffff;
-      --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
-      --ED-General-transition-speed: 0.3s;
-    }
-    [data-theme="dark"] {
-      --ED-General-color-bg: #171a20;
-      --ED-General-color-bg-secondary: #1e2129;
-      --ED-General-color-surface: #23262f;
-      --ED-General-color-surface-hover: #2a2e38;
-      --ED-General-color-text-primary: #e2e4ea;
-      --ED-General-color-text-secondary: #b0b5c2;
-      --ED-General-color-text-tertiary: #7d8494;
-      --ED-General-color-border: #32353e;
-      --ED-General-color-border-hover: #454952;
-      --ED-General-color-shadow-rgb: 0,0,0;
-      --ED-General-color-accent-default: #7aafff;
-      --ED-General-color-accent-light: #1e2d45;
-      --ED-General-color-accent-soft: #1a2535;
-      --ED-General-color-header-gradient-start: #1f222d;
-      --ED-General-color-header-gradient-mid1: #1c1f29;
-      --ED-General-color-header-gradient-mid2: #191c24;
-      --ED-General-color-header-gradient-end: #171a20;
-      --ED-General-color-header-accent-gradient-stop: rgba(160,175,200,0.4);
-      --ED-General-color-accent-rgb: 122,175,255;
-      --ED-General-color-icon-sun: #e8a840;
-      --ED-General-color-icon-moon: #c4d0f0;
-      --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
-      --ED-General-color-icon-moon-glow: rgba(180,195,235,0.35);
-      --ED-General-color-text-on-accent: #12151c;
-    }
-    [dir="rtl"] {
-      direction: rtl;
-      text-align: right;
-    }
-    body {
-      margin: 0;
-      font-family: var(--ED-General-font-stack);
-      background-color: var(--ED-General-color-bg);
-      color: var(--ED-General-color-text-primary);
-    }
-    #welcome-bar {
-      font-size: 0.9rem;
-    }
-    #welcome-avatar-img {
-      max-width: 32px;
-      max-height: 32px;
-    }
-    .lesson-container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 2rem;
-      background: var(--ED-General-color-surface);
-      border-radius: 16px;
-      border: 1px solid var(--ED-General-color-border);
-    }
-    .lesson-section {
-      margin-bottom: 2rem;
-    }
-    .section-title {
-      color: var(--ED-General-color-accent-default);
-      border-bottom: 2px solid var(--ED-General-color-accent-light);
-      padding-bottom: 0.3rem;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-    }
-    .definition-category {
-      background: var(--ED-General-color-bg-secondary);
-      border-radius: 8px;
-      padding: 1rem;
-      margin: 0.8rem 0;
-    }
-    .gallery img, .gallery video {
-      max-width: 200px;
-      border-radius: 8px;
-      margin: 0.5rem;
-    }
-    .print-button {
-      display: inline-block;
-      padding: 0.6rem 1.2rem;
-      background: var(--ED-General-color-accent-default);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      margin-top: 1rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lessonPageTitle">Lesson – History & Geography Hub</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="ED-general-common.css">
+    <style>
+        :root {
+            --ED-General-color-bg: #f5f1eb;
+            --ED-General-color-bg-secondary: #ede7df;
+            --ED-General-color-surface: #ffffff;
+            --ED-General-color-surface-hover: #fafaf8;
+            --ED-General-color-text-primary: #1e293b;
+            --ED-General-color-text-secondary: #5a6c7d;
+            --ED-General-color-text-tertiary: #8b9aab;
+            --ED-General-color-border: #e2dcd4;
+            --ED-General-color-border-hover: #cbc3b8;
+            --ED-General-color-shadow-rgb: 60, 50, 40;
+            --ED-General-color-accent-default: #4a7fd9;
+            --ED-General-color-accent-light: #e8f1fb;
+            --ED-General-color-accent-soft: #f0f5fc;
+            --ED-General-color-header-gradient-start: #fefdfb;
+            --ED-General-color-header-gradient-mid1: #faf8f4;
+            --ED-General-color-header-gradient-mid2: #f6f3ee;
+            --ED-General-color-header-gradient-end: #f2efe8;
+            --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+            --ED-General-color-accent-rgb: 74, 127, 217;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #7b8cb0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+            --ED-General-color-text-on-accent: #ffffff;
+            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+            --ED-General-transition-speed: 0.3s;
+            --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+            --lesson-card-radius: 18px;
+            --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+            --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="dark"] {
+            --ED-General-color-bg: #171a20;
+            --ED-General-color-bg-secondary: #1e2129;
+            --ED-General-color-surface: #23262f;
+            --ED-General-color-surface-hover: #2a2e38;
+            --ED-General-color-text-primary: #e2e4ea;
+            --ED-General-color-text-secondary: #b0b5c2;
+            --ED-General-color-text-tertiary: #7d8494;
+            --ED-General-color-border: #32353e;
+            --ED-General-color-border-hover: #454952;
+            --ED-General-color-shadow-rgb: 0, 0, 0;
+            --ED-General-color-accent-default: #7aafff;
+            --ED-General-color-accent-light: #1e2d45;
+            --ED-General-color-accent-soft: #1a2535;
+            --ED-General-color-header-gradient-start: #1f222d;
+            --ED-General-color-header-gradient-mid1: #1c1f29;
+            --ED-General-color-header-gradient-mid2: #191c24;
+            --ED-General-color-header-gradient-end: #171a20;
+            --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+            --ED-General-color-accent-rgb: 122, 175, 255;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #c4d0f0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+            --ED-General-color-text-on-accent: #12151c;
+            --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+            --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+        }
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--ED-General-font-stack);
+            background-color: var(--ED-General-color-bg);
+            color: var(--ED-General-color-text-primary);
+            line-height: 1.7;
+        }
+
+        /* ── Lesson Container ────────────────────── */
+        .lesson-container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 2.5rem 2.2rem;
+            background: var(--ED-General-color-surface);
+            border-radius: 28px;
+            border: var(--lesson-border-subtle);
+            box-shadow: 0 8px 40px rgba(var(--ED-General-color-shadow-rgb), 0.07),
+                0 1px 3px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .lesson-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--lesson-accent-gradient);
+            border-radius: 28px 28px 0 0;
+            opacity: 0.85;
+        }
+
+        /* ── Module Name ────────────────────────── */
+        .lesson-module {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ED-General-color-accent-default);
+            background: var(--ED-General-color-accent-soft);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+            border: 1px solid var(--ED-General-color-accent-light);
+            transition: all var(--lesson-transition);
+        }
+        .lesson-module:hover {
+            background: var(--ED-General-color-accent-light);
+            border-color: var(--ED-General-color-accent-default);
+            transform: translateY(-1px);
+        }
+
+        /* ── Lesson Title ───────────────────────── */
+        .lesson-title {
+            font-size: 2.4rem;
+            font-weight: 850;
+            margin-top: 0.3rem;
+            margin-bottom: 2rem;
+            color: var(--ED-General-color-text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            position: relative;
+            padding-bottom: 1.2rem;
+        }
+        .lesson-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--lesson-accent-gradient);
+            border-radius: 2px;
+            transition: width var(--lesson-transition);
+        }
+        .lesson-title:hover::after {
+            width: 140px;
+        }
+        [dir="rtl"] .lesson-title::after {
+            left: auto;
+            right: 0;
+        }
+
+        /* ── Section Titles (shared) ────────────── */
+        .section-title {
+            color: var(--ED-General-color-accent-default);
+            border-bottom: 2px solid var(--ED-General-color-accent-light);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.1rem;
+            margin-top: 0;
+            font-size: 1.55rem;
+            font-weight: 750;
+            letter-spacing: -0.01em;
+            transition: border-color var(--lesson-transition);
+        }
+        .lesson-part .section-title,
+        .lesson-section .section-title {
+            border-bottom: 2px solid var(--ED-General-color-accent-light);
+        }
+        .section-title:hover {
+            border-bottom-color: var(--ED-General-color-accent-default);
+        }
+
+        /* ── Lesson Part ────────────────────────── */
+        .lesson-part {
+            margin-bottom: 2.4rem;
+            padding: 0.3rem 0;
+        }
+
+        /* ── Roman Numbers (I. II. III. …) ──────── */
+        .roman-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1em;
+            color: #ffffff;
+            background: var(--lesson-accent-gradient);
+            min-width: 2.2em;
+            height: 2.2em;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            padding: 0 0.35em;
+            box-shadow: 0 3px 10px rgba(var(--ED-General-color-accent-rgb), 0.3);
+            letter-spacing: 0;
+            transition: transform var(--lesson-transition), box-shadow var(--lesson-transition);
+        }
+        .roman-number:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 18px rgba(var(--ED-General-color-accent-rgb), 0.45);
+        }
+        [dir="rtl"] .roman-number {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+
+        /* ── Ordinary Numbers (1. 2. 3. …) ──────── */
+        .ordinal-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+            color: #ffffff;
+            background: #5a6c7d;
+            min-width: 1.9em;
+            height: 1.9em;
+            border-radius: 8px;
+            margin-right: 0.4rem;
+            padding: 0 0.3em;
+            box-shadow: 0 2px 6px rgba(90, 108, 125, 0.25);
+            transition: all var(--lesson-transition);
+        }
+        .ordinal-number:hover {
+            background: #3d4f60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(90, 108, 125, 0.4);
+        }
+        [dir="rtl"] .ordinal-number {
+            margin-right: 0;
+            margin-left: 0.4rem;
+        }
+
+        /* ── Alphabetical Numbers (a. b. c. …) ──── */
+        .alpha-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1em;
+            color: #6b4d8a;
+            background: rgba(107, 77, 138, 0.1);
+            min-width: 1.9em;
+            height: 1.9em;
+            border-radius: 50%;
+            margin-right: 0.4rem;
+            padding: 0 0.3em;
+            border: 2px solid rgba(107, 77, 138, 0.35);
+            transition: all var(--lesson-transition);
+        }
+        .alpha-number:hover {
+            background: rgba(107, 77, 138, 0.2);
+            border-color: #6b4d8a;
+            transform: translateY(-2px);
+        }
+        [dir="rtl"] .alpha-number {
+            margin-right: 0;
+            margin-left: 0.4rem;
+        }
+        [data-theme="dark"] .alpha-number {
+            color: #c4a7e0;
+            background: rgba(180, 160, 210, 0.15);
+            border-color: rgba(180, 160, 210, 0.4);
+        }
+        [data-theme="dark"] .alpha-number:hover {
+            background: rgba(180, 160, 210, 0.25);
+            border-color: #c4a7e0;
+        }
+
+        /* ── Introduction & Conclusion ──────────── */
+        .lesson-intro,
+        .lesson-conclusion {
+            background: var(--ED-General-color-accent-soft);
+            border-left: 5px solid var(--ED-General-color-accent-default);
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 16px 16px 0;
+            margin: 2rem 0;
+            color: var(--ED-General-color-text-secondary);
+            position: relative;
+            box-shadow: var(--lesson-card-shadow);
+            transition: box-shadow var(--lesson-transition), border-color var(--lesson-transition);
+        }
+        .lesson-intro:hover,
+        .lesson-conclusion:hover {
+            box-shadow: var(--lesson-card-shadow-hover);
+            border-left-color: #3b6dc5;
+        }
+        .lesson-conclusion {
+            border-left-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 0 16px 16px 0;
+        }
+        .lesson-conclusion:hover {
+            border-left-color: #059669;
+        }
+        [data-theme="dark"] .lesson-conclusion {
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .lesson-intro .section-title,
+        .lesson-conclusion .section-title {
+            border-bottom: none;
+            margin-bottom: 0.5rem;
+            font-size: 1.35rem;
+        }
+        .lesson-intro .section-title::before {
+            content: '📖 ';
+        }
+        .lesson-conclusion .section-title::before {
+            content: '💡 ';
+        }
+        [dir="rtl"] .lesson-intro,
+        [dir="rtl"] .lesson-conclusion {
+            border-left: none;
+            border-right: 5px solid var(--ED-General-color-accent-default);
+            border-radius: 16px 0 0 16px;
+        }
+        [dir="rtl"] .lesson-conclusion {
+            border-right-color: #10b981;
+        }
+
+        /* ── Bullet Infos ───────────────────────── */
+        .bullet-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            margin: 0.6rem 0;
+            padding: 0.5rem 0.8rem;
+            border-radius: 10px;
+            background: transparent;
+            transition: background var(--lesson-transition), transform var(--lesson-transition);
+            line-height: 1.6;
+        }
+        .bullet-info:hover {
+            background: var(--ED-General-color-bg-secondary);
+            transform: translateX(3px);
+        }
+        [dir="rtl"] .bullet-info:hover {
+            transform: translateX(-3px);
+        }
+        .bullet-info::before {
+            content: "●";
+            color: var(--ED-General-color-accent-default);
+            font-weight: bold;
+            font-size: 1.3rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            transition: transform var(--lesson-transition);
+        }
+        .bullet-info:hover::before {
+            transform: scale(1.3);
+        }
+
+        /* ── Summary Box ────────────────────────── */
+        .summary-box {
+            background: linear-gradient(135deg, var(--ED-General-color-accent-soft) 0%, rgba(var(--ED-General-color-accent-rgb), 0.06) 100%);
+            border-radius: 16px;
+            padding: 1.3rem 1.8rem;
+            margin: 1.5rem 0;
+            font-size: 0.98rem;
+            color: var(--ED-General-color-text-secondary);
+            border: 2px dashed var(--ED-General-color-accent-light);
+            position: relative;
+            box-shadow: var(--lesson-card-shadow);
+            transition: all var(--lesson-transition);
+        }
+        .summary-box:hover {
+            border-color: var(--ED-General-color-accent-default);
+            border-style: solid;
+            box-shadow: var(--lesson-card-shadow-hover);
+        }
+        .summary-box::before {
+            content: '📌 ';
+            font-size: 1.1rem;
+        }
+
+        /* ── Definition Categories (Cards) ──────── */
+        .definition-category {
+            background: var(--ED-General-color-bg-secondary);
+            border-radius: var(--lesson-card-radius);
+            padding: 1.3rem 1.6rem;
+            margin: 1.1rem 0;
+            box-shadow: var(--lesson-card-shadow);
+            transition: box-shadow var(--lesson-transition), transform var(--lesson-transition);
+            border-top: 4px solid transparent;
+            position: relative;
+        }
+        .definition-category:hover {
+            box-shadow: var(--lesson-card-shadow-hover);
+            transform: translateY(-2px);
+        }
+        .definition-category h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            font-weight: 750;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.01em;
+        }
+        .definition-category ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .definition-category li {
+            margin-bottom: 0.55rem;
+            line-height: 1.55;
+            padding: 0.35rem 0.6rem;
+            border-radius: 8px;
+            transition: background var(--lesson-transition);
+        }
+        .definition-category li:hover {
+            background: var(--ED-General-color-surface-hover);
+        }
+        /* Category accent top borders */
+        .definition-category.key-locations {
+            border-top-color: #2d6a4f;
+        }
+        .definition-category.key-persons {
+            border-top-color: #b45309;
+        }
+        .definition-category.key-organizations {
+            border-top-color: #1d4ed8;
+        }
+        .definition-category.key-treaty {
+            border-top-color: #9333ea;
+        }
+        .definition-category.key-events {
+            border-top-color: #be123c;
+        }
+        .definition-category.key-others {
+            border-top-color: #475569;
+        }
+        .definition-category.key-years {
+            border-top-color: #0d9488;
+        }
+        [data-theme="dark"] .definition-category.key-locations {
+            border-top-color: #74c69d;
+        }
+        [data-theme="dark"] .definition-category.key-persons {
+            border-top-color: #fdba74;
+        }
+        [data-theme="dark"] .definition-category.key-organizations {
+            border-top-color: #93c5fd;
+        }
+        [data-theme="dark"] .definition-category.key-treaty {
+            border-top-color: #d8b4fe;
+        }
+        [data-theme="dark"] .definition-category.key-events {
+            border-top-color: #fda4af;
+        }
+        [data-theme="dark"] .definition-category.key-others {
+            border-top-color: #cbd5e1;
+        }
+        [data-theme="dark"] .definition-category.key-years {
+            border-top-color: #5eead4;
+        }
+
+        /* ── Keyword Inline Styles (enhanced) ───── */
+        .key-location {
+            background-color: rgba(45, 106, 79, 0.1);
+            color: #2d6a4f;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #2d6a4f;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-location:hover {
+            background-color: rgba(45, 106, 79, 0.18);
+            box-shadow: 0 2px 8px rgba(45, 106, 79, 0.15);
+        }
+        .key-person {
+            background-color: rgba(180, 83, 9, 0.1);
+            color: #b45309;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #b45309;
+            border-bottom: 1px solid rgba(180, 83, 9, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-person:hover {
+            background-color: rgba(180, 83, 9, 0.18);
+            box-shadow: 0 2px 8px rgba(180, 83, 9, 0.15);
+        }
+        .key-organization {
+            background-color: rgba(29, 78, 216, 0.1);
+            color: #1d4ed8;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #1d4ed8;
+            border-bottom: 1px solid rgba(29, 78, 216, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-organization:hover {
+            background-color: rgba(29, 78, 216, 0.18);
+            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.15);
+        }
+        .key-treaty {
+            background-color: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #9333ea;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-treaty:hover {
+            background-color: rgba(147, 51, 234, 0.18);
+            box-shadow: 0 2px 8px rgba(147, 51, 234, 0.15);
+        }
+        .key-event {
+            background-color: rgba(190, 18, 60, 0.1);
+            color: #be123c;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #be123c;
+            border-bottom: 1px solid rgba(190, 18, 60, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-event:hover {
+            background-color: rgba(190, 18, 60, 0.18);
+            box-shadow: 0 2px 8px rgba(190, 18, 60, 0.15);
+        }
+        .key-other {
+            background-color: rgba(71, 85, 105, 0.1);
+            color: #475569;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #475569;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-other:hover {
+            background-color: rgba(71, 85, 105, 0.18);
+            box-shadow: 0 2px 8px rgba(71, 85, 105, 0.15);
+        }
+        /* ── Year / Period Keyword ──────────────── */
+        .key-year {
+            background-color: rgba(13, 148, 136, 0.1);
+            color: #0d9488;
+            font-weight: 700;
+            padding: 0.15em 0.45em;
+            border-radius: 5px;
+            border-left: 3px solid #0d9488;
+            border-bottom: 1px solid rgba(13, 148, 136, 0.3);
+            font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
+            letter-spacing: 0.02em;
+            transition: all var(--lesson-transition);
+            white-space: nowrap;
+        }
+        .key-year:hover {
+            background-color: rgba(13, 148, 136, 0.18);
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15);
+        }
+        .key-year::before {
+            content: '🕐 ';
+            font-size: 0.75em;
+            opacity: 0.7;
+        }
+
+        /* ── Dark mode keyword overrides ────────── */
+        [data-theme="dark"] .key-location {
+            background-color: rgba(45, 106, 79, 0.25);
+            color: #74c69d;
+            border-left-color: #74c69d;
+            border-bottom-color: rgba(116, 198, 157, 0.3);
+        }
+        [data-theme="dark"] .key-person {
+            background-color: rgba(180, 83, 9, 0.25);
+            color: #fdba74;
+            border-left-color: #fdba74;
+            border-bottom-color: rgba(253, 186, 116, 0.3);
+        }
+        [data-theme="dark"] .key-organization {
+            background-color: rgba(29, 78, 216, 0.25);
+            color: #93c5fd;
+            border-left-color: #93c5fd;
+            border-bottom-color: rgba(147, 197, 253, 0.3);
+        }
+        [data-theme="dark"] .key-treaty {
+            background-color: rgba(147, 51, 234, 0.25);
+            color: #d8b4fe;
+            border-left-color: #d8b4fe;
+            border-bottom-color: rgba(216, 180, 254, 0.3);
+        }
+        [data-theme="dark"] .key-event {
+            background-color: rgba(190, 18, 60, 0.25);
+            color: #fda4af;
+            border-left-color: #fda4af;
+            border-bottom-color: rgba(253, 164, 175, 0.3);
+        }
+        [data-theme="dark"] .key-other {
+            background-color: rgba(71, 85, 105, 0.25);
+            color: #cbd5e1;
+            border-left-color: #cbd5e1;
+            border-bottom-color: rgba(203, 213, 225, 0.3);
+        }
+        [data-theme="dark"] .key-year {
+            background-color: rgba(13, 148, 136, 0.22);
+            color: #5eead4;
+            border-left-color: #5eead4;
+            border-bottom-color: rgba(94, 234, 212, 0.3);
+        }
+
+        /* ── Gallery ────────────────────────────── */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: flex-start;
+            padding: 0.5rem 0;
+        }
+        .gallery img,
+        .gallery video {
+            max-width: 220px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            transition: transform var(--lesson-transition), box-shadow var(--lesson-transition);
+            border: 2px solid transparent;
+        }
+        .gallery img:hover,
+        .gallery video:hover {
+            transform: scale(1.04);
+            box-shadow: 0 10px 28px rgba(var(--ED-General-color-shadow-rgb), 0.18);
+            border-color: var(--ED-General-color-accent-light);
+        }
+        .gallery a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--ED-General-color-accent-default);
+            text-decoration: none;
+            font-weight: 650;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            background: var(--ED-General-color-accent-soft);
+            transition: all var(--lesson-transition);
+        }
+        .gallery a:hover {
+            background: var(--ED-General-color-accent-light);
+            color: var(--ED-General-color-accent-default);
+            text-decoration: underline;
+        }
+
+        /* ── Buttons ────────────────────────────── */
+        .print-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--lesson-accent-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            transition: opacity var(--lesson-transition), transform var(--lesson-transition), box-shadow var(--lesson-transition);
+            box-shadow: 0 6px 20px rgba(var(--ED-General-color-accent-rgb), 0.35);
+            letter-spacing: 0.02em;
+        }
+        .print-button:hover {
+            opacity: 0.92;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(var(--ED-General-color-accent-rgb), 0.5);
+        }
+        .print-button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(var(--ED-General-color-accent-rgb), 0.3);
+        }
+        .go-link {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--ED-General-color-bg-secondary);
+            color: var(--ED-General-color-text-primary);
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 650;
+            transition: all var(--lesson-transition);
+            margin-top: 1rem;
+            border: 2px solid transparent;
+            box-shadow: var(--lesson-card-shadow);
+        }
+        .go-link:hover {
+            background: var(--ED-General-color-surface);
+            border-color: var(--ED-General-color-accent-default);
+            box-shadow: var(--lesson-card-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ── Lesson Section wrapper ─────────────── */
+        .lesson-section {
+            margin: 2rem 0;
+        }
+
+        /* ══════════ RESPONSIVE ═══════════════════ */
+        @media (max-width: 820px) {
+            .lesson-container {
+                margin: 1rem;
+                padding: 1.6rem 1.3rem;
+                border-radius: 22px;
+            }
+            .lesson-container::before {
+                border-radius: 22px 22px 0 0;
+                height: 4px;
+            }
+            .lesson-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+            }
+            .lesson-title::after {
+                width: 60px;
+                height: 3px;
+            }
+            .lesson-part .section-title,
+            .lesson-section .section-title {
+                font-size: 1.35rem;
+            }
+            .roman-number {
+                min-width: 1.8em;
+                height: 1.8em;
+                font-size: 1em;
+            }
+            .gallery img,
+            .gallery video {
+                max-width: 180px;
+                border-radius: 12px;
+            }
+            .definition-category {
+                padding: 1.1rem 1.2rem;
+                border-radius: 14px;
+            }
+            .lesson-intro,
+            .lesson-conclusion {
+                padding: 1rem 1.3rem;
+                border-radius: 0 14px 14px 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lesson-container {
+                margin: 0.5rem;
+                padding: 1.2rem 0.9rem;
+                border-radius: 18px;
+            }
+            .lesson-container::before {
+                border-radius: 18px 18px 0 0;
+                height: 3px;
+            }
+            .lesson-module {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+                border-radius: 16px;
+                letter-spacing: 0.06em;
+            }
+            .lesson-title {
+                font-size: 1.55rem;
+                margin-bottom: 1.2rem;
+                padding-bottom: 0.8rem;
+            }
+            .lesson-title::after {
+                width: 45px;
+                height: 3px;
+            }
+            .lesson-part .section-title,
+            .lesson-section .section-title {
+                font-size: 1.2rem;
+                padding-bottom: 0.35rem;
+                margin-bottom: 0.8rem;
+            }
+            .roman-number {
+                min-width: 1.6em;
+                height: 1.6em;
+                font-size: 0.9em;
+                border-radius: 50%;
+            }
+            .ordinal-number,
+            .alpha-number {
+                min-width: 1.6em;
+                height: 1.6em;
+                font-size: 0.9em;
+            }
+            .gallery {
+                gap: 0.8rem;
+            }
+            .gallery img,
+            .gallery video {
+                max-width: 100%;
+                flex: 1 1 100%;
+                border-radius: 10px;
+            }
+            .definition-category {
+                padding: 0.9rem 1rem;
+                border-radius: 12px;
+                margin: 0.8rem 0;
+            }
+            .definition-category h3 {
+                font-size: 1rem;
+            }
+            .definition-category li {
+                font-size: 0.9rem;
+                padding: 0.3rem 0.4rem;
+            }
+            .lesson-intro,
+            .lesson-conclusion {
+                padding: 0.8rem 1rem;
+                border-radius: 0 12px 12px 0;
+                margin: 1.4rem 0;
+            }
+            .lesson-intro .section-title,
+            .lesson-conclusion .section-title {
+                font-size: 1.15rem;
+            }
+            .bullet-info {
+                padding: 0.4rem 0.5rem;
+                gap: 0.5rem;
+                font-size: 0.92rem;
+            }
+            .bullet-info::before {
+                font-size: 1.1rem;
+            }
+            .summary-box {
+                padding: 1rem 1.2rem;
+                font-size: 0.9rem;
+                border-radius: 12px;
+            }
+            .print-button {
+                padding: 0.65rem 1.3rem;
+                font-size: 0.9rem;
+                border-radius: 25px;
+            }
+            .go-link {
+                padding: 0.55rem 1.2rem;
+                font-size: 0.9rem;
+                border-radius: 25px;
+            }
+            .key-location,
+            .key-person,
+            .key-organization,
+            .key-treaty,
+            .key-event,
+            .key-other,
+            .key-year {
+                padding: 0.1em 0.35em;
+                font-size: 0.92em;
+                border-left-width: 2px;
+            }
+            .key-year::before {
+                font-size: 0.7em;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .lesson-container {
+                margin: 0.2rem;
+                padding: 0.9rem 0.6rem;
+                border-radius: 14px;
+            }
+            .lesson-container::before {
+                border-radius: 14px 14px 0 0;
+                height: 2px;
+            }
+            .lesson-title {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+            .lesson-title::after {
+                width: 35px;
+                height: 2px;
+            }
+            .lesson-part .section-title,
+            .lesson-section .section-title {
+                font-size: 1.05rem;
+            }
+            .roman-number {
+                min-width: 1.4em;
+                height: 1.4em;
+                font-size: 0.8em;
+            }
+            .definition-category {
+                padding: 0.7rem 0.75rem;
+                border-radius: 10px;
+            }
+            .definition-category li {
+                font-size: 0.82rem;
+                margin-bottom: 0.4rem;
+            }
+            .bullet-info {
+                font-size: 0.85rem;
+                gap: 0.35rem;
+            }
+            .lesson-intro,
+            .lesson-conclusion {
+                padding: 0.6rem 0.8rem;
+                border-radius: 0 10px 10px 0;
+            }
+            .gallery img,
+            .gallery video {
+                max-width: 100%;
+                border-radius: 8px;
+            }
+            .print-button,
+            .go-link {
+                width: 100%;
+                text-align: center;
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ══════════ PRINT STYLES ═════════════════ */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                font-size: 11pt;
+            }
+            .lesson-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin: 0;
+                padding: 1.5rem;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .lesson-container::before {
+                display: none;
+            }
+            .print-button,
+            .go-link,
+            header,
+            footer,
+            #header-container,
+            #footer-container {
+                display: none !important;
+            }
+            .lesson-title {
+                font-size: 1.6rem;
+                color: #000;
+            }
+            .lesson-title::after {
+                background: #333;
+            }
+            .roman-number {
+                background: #ddd;
+                color: #000;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .key-location,
+            .key-person,
+            .key-organization,
+            .key-treaty,
+            .key-event,
+            .key-other,
+            .key-year {
+                border-left: 2px solid #555;
+                background: #f5f5f5;
+                color: #222;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .definition-category {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .gallery img,
+            .gallery video {
+                max-width: 150px;
+                box-shadow: none;
+            }
+            .lesson-intro,
+            .lesson-conclusion,
+            .summary-box {
+                background: #f9f9f9;
+                border-left: 3px solid #666;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header id="header-container"></header>
+    <header id="header-container"></header>
 
-  <main>
-    <div class="lesson-container">
-      <h1 data-i18n="lessonTitleSample">The Cold War: Origins and Crises (1947-1962)</h1>
+    <main>
+        <div class="lesson-container">
 
-      <div class="lesson-section" id="intro">
-        <h2 class="section-title" data-i18n="sectionIntro">Introduction</h2>
-        <p data-i18n="introText">After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.</p>
-      </div>
+            <div class="lesson-module" data-i18n="moduleName">History / Module 1: The Cold War</div>
 
-      <div class="lesson-section" id="part1">
-        <h2 class="section-title" data-i18n="sectionPart1">I. The Formation of Blocs</h2>
-        <p data-i18n="part1Text">In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment. The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.</p>
-      </div>
+            <h1 class="lesson-title" data-i18n="lessonTitleSample">The Cold War: Origins and Crises (1947-1962)</h1>
 
-      <div class="lesson-section" id="part2">
-        <h2 class="section-title" data-i18n="sectionPart2">II. Major Crises of the Cold War</h2>
-        <p data-i18n="part2Text">The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.</p>
-      </div>
+            <!-- Introduction -->
+            <div class="lesson-intro" id="intro">
+                <h2 class="section-title" data-i18n="sectionIntro">Introduction</h2>
+                <p data-i18n="introText">After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.</p>
+            </div>
 
-      <div class="lesson-section" id="conclusion">
-        <h2 class="section-title" data-i18n="sectionConclusion">Conclusion</h2>
-        <p data-i18n="conclusionText">The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.</p>
-      </div>
+            <!-- Part I -->
+            <div class="lesson-part" id="part1">
+                <h2 class="section-title">
+                    <span class="roman-number">I</span> <span data-i18n="sectionPart1">The Formation of Blocs</span>
+                </h2>
+                <p data-i18n="part1Text">In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment. The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.</p>
+                <div class="bullet-info" data-i18n="bullet1">The Truman Doctrine offered military and economic aid to countries threatened by communism.</div>
+            </div>
 
-      <div class="lesson-section" id="definitions">
-        <h2 class="section-title" data-i18n="sectionDefinitions">Definitions</h2>
+            <!-- Part II -->
+            <div class="lesson-part" id="part2">
+                <h2 class="section-title">
+                    <span class="roman-number">II</span> <span data-i18n="sectionPart2">Major Crises of the Cold War</span>
+                </h2>
+                <p data-i18n="part2Text">The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.</p>
+            </div>
 
-        <div class="definition-category">
-          <h3 data-i18n="defLocations">Locations</h3>
-          <ul>
-            <li><strong data-i18n="defBerlin">Berlin</strong>: Symbol of the East‑West division; site of the blockade and the wall.</li>
-            <li><strong data-i18n="defCuba">Cuba</strong>: Island where the 1962 missile crisis occurred.</li>
-          </ul>
+            <!-- Conclusion -->
+            <div class="lesson-conclusion" id="conclusion">
+                <h2 class="section-title" data-i18n="sectionConclusion">Conclusion</h2>
+                <p data-i18n="conclusionText">The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.</p>
+            </div>
+
+            <!-- Definitions -->
+            <div class="lesson-section" id="definitions">
+                <h2 class="section-title" data-i18n="sectionDefinitions">Definitions</h2>
+
+                <div class="definition-category key-locations">
+                    <h3 data-i18n="defLocations">📍 Locations</h3>
+                    <ul>
+                        <li><strong class="key-location" data-i18n="defBerlin">Berlin</strong>: <span data-i18n="defBerlinDesc">Symbol of the East‑West division; site of the blockade and the wall.</span></li>
+                        <li><strong class="key-location" data-i18n="defCuba">Cuba</strong>: <span data-i18n="defCubaDesc">Island where the 1962 missile crisis occurred.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-persons">
+                    <h3 data-i18n="defPersons">👤 Persons</h3>
+                    <ul>
+                        <li><strong class="key-person" data-i18n="defTruman">Harry S. Truman</strong>: <span data-i18n="defTrumanDesc">US President who implemented the Truman Doctrine.</span></li>
+                        <li><strong class="key-person" data-i18n="defStalin">Joseph Stalin</strong>: <span data-i18n="defStalinDesc">Soviet leader during the early Cold War.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-organizations">
+                    <h3 data-i18n="defOrganizations">🏛️ Organizations</h3>
+                    <ul>
+                        <li><strong class="key-organization" data-i18n="defNATO">NATO</strong>: <span data-i18n="defNATODesc">North Atlantic Treaty Organization, founded 1949.</span></li>
+                        <li><strong class="key-organization" data-i18n="defWarsawPact">Warsaw Pact</strong>: <span data-i18n="defWarsawPactDesc">Military alliance of Soviet bloc, founded 1955.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-treaty">
+                    <h3 data-i18n="defTreaty">📜 Treaty</h3>
+                    <ul>
+                        <li><strong class="key-treaty" data-i18n="defPotsdam">Potsdam Conference (1945)</strong>: <span data-i18n="defPotsdamDesc">Meeting of Allied leaders that heightened tensions over Germany.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-events">
+                    <h3 data-i18n="defEvents">⚡ Events</h3>
+                    <ul>
+                        <li><strong class="key-event" data-i18n="defCubanMissile">Cuban Missile Crisis (1962)</strong>: <span data-i18n="defCubanMissileDesc">13‑day confrontation between US and USSR over Soviet missiles in Cuba.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-years">
+                    <h3 data-i18n="defYears">📅 Years & Periods</h3>
+                    <ul>
+                        <li><strong class="key-year">1947</strong>: <span data-i18n="defYear1947">Truman Doctrine and Marshall Plan launched.</span></li>
+                        <li><strong class="key-year">1948–1949</strong>: <span data-i18n="defYearBerlinBlockade">Berlin Blockade – first major Cold War crisis.</span></li>
+                        <li><strong class="key-year">1962</strong>: <span data-i18n="defYearCubanMissile">Cuban Missile Crisis – peak of nuclear tension.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-others">
+                    <h3 data-i18n="defOthers">🔖 Others</h3>
+                    <ul>
+                        <li><strong class="key-other" data-i18n="defIronCurtain">Iron Curtain</strong>: <span data-i18n="defIronCurtainDesc">Term describing the division of Europe.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-box" data-i18n="summaryText">Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.</div>
+
+            <div class="lesson-section" id="gallery">
+                <h2 class="section-title" data-i18n="sectionGallery">🖼️ Gallery</h2>
+                <div class="gallery">
+                    <img src="https://placehold.co/200x150?text=Cold+War+Map" alt="Cold War Map" data-i18n-alt="galleryAlt1" loading="lazy">
+                    <img src="https://placehold.co/200x150?text=Berlin+Airlift" alt="Berlin Airlift" data-i18n-alt="galleryAlt2" loading="lazy">
+                    <video controls width="200" data-i18n-title="galleryVideoTitle" preload="metadata">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    </video>
+                    <p><a href="https://en.wikipedia.org/wiki/Cold_War" target="_blank" rel="noopener" data-i18n="galleryLinkPreview">🌐 Wikipedia: Cold War overview</a></p>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="print-button" onclick="window.print();" data-i18n="printButton">🖨️ Print / Save as PDF</button>
+            </div>
+            <div style="text-align:center;">
+                <a href="HGH_y04sec_secLet_his_exercisess_mod1_lesson1_part1.html" class="go-link">
+                    📝 <span data-i18n="goToExercise">Go to Exercise</span>
+                </a>
+            </div>
         </div>
+    </main>
 
-        <div class="definition-category">
-          <h3 data-i18n="defPersons">Persons</h3>
-          <ul>
-            <li><strong data-i18n="defTruman">Harry S. Truman</strong>: US President who implemented the Truman Doctrine.</li>
-            <li><strong data-i18n="defStalin">Joseph Stalin</strong>: Soviet leader during the early Cold War.</li>
-          </ul>
-        </div>
+    <footer id="footer-container"></footer>
 
-        <div class="definition-category">
-          <h3 data-i18n="defOrganizations">Organizations</h3>
-          <ul>
-            <li><strong data-i18n="defNATO">NATO</strong>: North Atlantic Treaty Organization, founded 1949.</li>
-            <li><strong data-i18n="defWarsawPact">Warsaw Pact</strong>: Military alliance of Soviet bloc, founded 1955.</li>
-          </ul>
-        </div>
+    <script src="ED-general-translations-data.js"></script>
+    <script src="ED-general-translation.js"></script>
+    <script src="ED-general-auth.js"></script>
+    <script src="ED-general-profile.js"></script>
+    <script src="ED-general-encrypted-backup.js"></script>
+    <script src="hgh-pwa.js"></script>
+    <script src="hgh-analytics.js"></script>
+    <script src="hgh-init.js"></script>
 
-        <div class="definition-category">
-          <h3 data-i18n="defTreaty">Treaty</h3>
-          <ul>
-            <li><strong data-i18n="defPotsdam">Potsdam Conference (1945)</strong>: Meeting of Allied leaders that heightened tensions over Germany.</li>
-          </ul>
-        </div>
+    <script>
+        const HGH_UI_TEXT_SHARED = {
+            en: {
+                appTitle: "History & Geography Hub",
+                lessonPageTitle: "Lesson",
+                exercisePageTitle: "Exercise",
+                goToExercise: "Go to Exercise",
+                goToLesson: "Go to Lesson",
+                welcomeMessage: "Welcome to History & Geography Hub",
+                onlineStatus: "Online",
+                offlineStatus: "Offline",
+                installBtn: "📲 Install App",
+                themeToggleTitle: "Dark/Light Theme",
+                offlineBanner: "You are offline. Some features may be unavailable.",
+                updateNotification: "A new version is available.",
+                updateReloadBtn: "Reload",
+                enablePeriodicSyncBtn: "Enable Background Updates",
+                disablePeriodicSyncBtn: "Disable Background Updates",
+                enableNotificationsBtn: "Enable Notifications",
+                footer: {
+                    version: "version '0.0.1'",
+                    confidentiality: "Confidentiality Politics",
+                    terms: "Terms of Use",
+                    contact: "Contact",
+                    developer: "developed by: Mejri Ziad.",
+                    hosted: "Hosted on Github and Netlify.",
+                    rateLabel: "Rate this app"
+                },
+                auth: {
+                    signIn: "Sign in",
+                    signUp: "Create account",
+                    signOut: "Sign out",
+                    emailPlaceholder: "Email",
+                    passwordPlaceholder: "Password",
+                    cancel: "Cancel",
+                    continue: "Continue",
+                    switchToSignUp: "Create an account",
+                    switchToSignIn: "Already have an account? Sign in",
+                    forgotPassword: "Forgot password?",
+                    forgotPasswordSent: "Password reset email sent.",
+                    forgotPasswordError: "Failed to send reset email.",
+                    profile: {
+                        button: "Profile",
+                        buttonTitle: "View and edit your profile",
+                        title: "My Profile",
+                        loading: "Loading profile…",
+                        saveChanges: "Save Changes",
+                        completeTitle: "Complete your profile",
+                        usernamePlaceholder: "Username",
+                        avatarLabel: "Choose an avatar",
+                        uploadAvatar: "📷 Upload",
+                        removeAvatar: "✕ Remove",
+                        createAnimatedAvatar: "Create animated avatar",
+                        experimentalNote: "still experimental",
+                        professionLabel: "Profession",
+                        studentOption: "Student",
+                        teacherOption: "Teacher",
+                        otherOption: "Other",
+                        classLabel: "Class / Grade",
+                        birthdayLabel: "Birthday",
+                        languageLabel: "Preferred language",
+                        langEnglish: "English",
+                        langFrench: "Français",
+                        langArabic: "العربية",
+                        modeLabel: "Preferred mode",
+                        modeLight: "Light",
+                        modeDark: "Dark",
+                        howKnowLabel: "How did you get to know the site?",
+                        howFriend: "From a friend",
+                        howSocial: "Social media",
+                        howSearch: "Search engine",
+                        howOther: "Other",
+                        saveContinue: "Save & Continue",
+                        back: "Back",
+                        usernameRequired: "Please enter a username.",
+                        professionRequired: "Please select a profession.",
+                        grade7: "7th grade",
+                        grade8: "8th grade",
+                        grade9: "9th grade",
+                        grade10: "10th grade",
+                        grade11: "11th grade",
+                        grade12: "12th grade",
+                        saving: "Saving…",
+                        saveSuccess: "Profile saved successfully!",
+                        loadError: "Failed to load profile.",
+                        imageTooLarge: "Image must be smaller than 5 MB.",
+                        imageProcessError: "Failed to process image. Please try a different one.",
+                        saveError: "Failed to save profile."
+                    }
+                },
+                programs: { history: "History", geography: "Geography", modules: "modules", lessons: "lessons" }
+            },
+            fr: {
+                appTitle: "Hub d'Histoire et Géographie",
+                lessonPageTitle: "Leçon",
+                exercisePageTitle: "Exercice",
+                goToExercise: "Aller à l'exercice",
+                goToLesson: "Aller à la leçon",
+                welcomeMessage: "Bienvenue sur History & Geography Hub",
+                onlineStatus: "En ligne",
+                offlineStatus: "Hors ligne",
+                installBtn: "📲 Installer l'application",
+                themeToggleTitle: "Thème Sombre/Clair",
+                offlineBanner: "Vous êtes hors ligne. Certaines fonctionnalités peuvent être indisponibles.",
+                updateNotification: "Une nouvelle version est disponible.",
+                updateReloadBtn: "Recharger",
+                enablePeriodicSyncBtn: "Activer les mises à jour en arrière-plan",
+                disablePeriodicSyncBtn: "Désactiver les mises à jour en arrière-plan",
+                enableNotificationsBtn: "Activer les notifications",
+                footer: {
+                    version: "version '0.0.1'",
+                    confidentiality: "Politique de confidentialité",
+                    terms: "Conditions d'utilisation",
+                    contact: "Contact",
+                    developer: "développé par : Mejri Ziad.",
+                    hosted: "Hébergé sur Github et Netlify.",
+                    rateLabel: "Noter cette application"
+                },
+                auth: {
+                    signIn: "Se connecter",
+                    signUp: "Créer un compte",
+                    signOut: "Se déconnecter",
+                    emailPlaceholder: "Email",
+                    passwordPlaceholder: "Mot de passe",
+                    cancel: "Annuler",
+                    continue: "Continuer",
+                    switchToSignUp: "Créer un compte",
+                    switchToSignIn: "Vous avez déjà un compte ? Connectez-vous",
+                    forgotPassword: "Mot de passe oublié ?",
+                    forgotPasswordSent: "Email de réinitialisation envoyé.",
+                    forgotPasswordError: "Échec de l'envoi de l'email de réinitialisation.",
+                    profile: {
+                        button: "Profil",
+                        buttonTitle: "Voir et modifier votre profil",
+                        title: "Mon Profil",
+                        loading: "Chargement du profil…",
+                        saveChanges: "Enregistrer les modifications",
+                        completeTitle: "Complétez votre profil",
+                        usernamePlaceholder: "Nom d'utilisateur",
+                        avatarLabel: "Choisissez un avatar",
+                        uploadAvatar: "📷 Télécharger",
+                        removeAvatar: "✕ Supprimer",
+                        createAnimatedAvatar: "Créer un avatar animé",
+                        experimentalNote: "encore expérimental",
+                        professionLabel: "Profession",
+                        studentOption: "Élève",
+                        teacherOption: "Enseignant",
+                        otherOption: "Autre",
+                        classLabel: "Classe / Niveau",
+                        birthdayLabel: "Date de naissance",
+                        languageLabel: "Langue préférée",
+                        modeLabel: "Mode préféré",
+                        lightOption: "Clair",
+                        darkOption: "Sombre",
+                        howKnowLabel: "Comment avez-vous connu le site ?",
+                        howFriend: "Par un ami",
+                        howSocial: "Réseaux sociaux",
+                        howSearch: "Moteur de recherche",
+                        howOther: "Autre",
+                        saveContinue: "Enregistrer et continuer",
+                        back: "Retour",
+                        usernameRequired: "Veuillez entrer un nom d'utilisateur.",
+                        professionRequired: "Veuillez sélectionner une profession.",
+                        grade7: "5ème",
+                        grade8: "4ème",
+                        grade9: "3ème",
+                        grade10: "Seconde",
+                        grade11: "Première",
+                        grade12: "Terminale",
+                        saving: "Enregistrement…",
+                        saveSuccess: "Profil enregistré avec succès !",
+                        loadError: "Échec du chargement du profil.",
+                        imageTooLarge: "L'image doit faire moins de 5 Mo.",
+                        imageProcessError: "Échec du traitement de l'image. Veuillez en essayer une autre.",
+                        saveError: "Échec de l'enregistrement du profil."
+                    }
+                },
+                programs: { history: "Histoire", geography: "Géographie", modules: "modules", lessons: "leçons" }
+            },
+            ar: {
+                appTitle: "مركز التاريخ والجغرافيا",
+                lessonPageTitle: "درس",
+                exercisePageTitle: "تمرين",
+                goToExercise: "الذهاب إلى التمرين",
+                goToLesson: "الذهاب إلى الدرس",
+                welcomeMessage: "مرحبًا بك في مركز التاريخ والجغرافيا",
+                onlineStatus: "متصل",
+                offlineStatus: "غير متصل",
+                installBtn: "📲 تثبيت التطبيق",
+                themeToggleTitle: "المظهر الداكن/الفاتح",
+                offlineBanner: "أنت غير متصل. قد لا تتوفر بعض الميزات.",
+                updateNotification: "نسخة جديدة متاحة.",
+                updateReloadBtn: "إعادة التحميل",
+                enablePeriodicSyncBtn: "تفعيل التحديثات في الخلفية",
+                disablePeriodicSyncBtn: "تعطيل التحديثات في الخلفية",
+                enableNotificationsBtn: "تفعيل الإشعارات",
+                footer: {
+                    version: "الإصدار '0.0.1'",
+                    confidentiality: "سياسة الخصوصية",
+                    terms: "شروط الاستخدام",
+                    contact: "اتصل بنا",
+                    developer: "طور بواسطة: ماجري زياد.",
+                    hosted: "مستضاف على Github و Netlify.",
+                    rateLabel: "قيّم هذا التطبيق"
+                },
+                auth: {
+                    signIn: "تسجيل الدخول",
+                    signUp: "إنشاء حساب",
+                    signOut: "تسجيل الخروج",
+                    emailPlaceholder: "البريد الإلكتروني",
+                    passwordPlaceholder: "كلمة المرور",
+                    cancel: "إلغاء",
+                    continue: "متابعة",
+                    switchToSignUp: "إنشاء حساب",
+                    switchToSignIn: "هل لديك حساب بالفعل؟ تسجيل الدخول",
+                    forgotPassword: "نسيت كلمة المرور؟",
+                    forgotPasswordSent: "تم إرسال بريد إعادة تعيين كلمة المرور.",
+                    forgotPasswordError: "فشل إرسال بريد إعادة التعيين.",
+                    profile: {
+                        button: "الملف الشخصي",
+                        buttonTitle: "عرض وتعديل ملفك الشخصي",
+                        title: "ملفي الشخصي",
+                        loading: "جارٍ تحميل الملف الشخصي…",
+                        saveChanges: "حفظ التغييرات",
+                        completeTitle: "أكمل ملفك الشخصي",
+                        usernamePlaceholder: "اسم المستخدم",
+                        avatarLabel: "اختر صورة رمزية",
+                        uploadAvatar: "📷 رفع",
+                        removeAvatar: "✕ إزالة",
+                        createAnimatedAvatar: "إنشاء صورة رمزية متحركة",
+                        experimentalNote: "لا يزال تجريبيًا",
+                        professionLabel: "المهنة",
+                        studentOption: "طالب",
+                        teacherOption: "معلم",
+                        otherOption: "أخرى",
+                        classLabel: "الصف / المستوى",
+                        birthdayLabel: "تاريخ الميلاد",
+                        languageLabel: "اللغة المفضلة",
+                        modeLabel: "الوضع المفضل",
+                        lightOption: "فاتح",
+                        darkOption: "داكن",
+                        howKnowLabel: "كيف تعرفت على الموقع؟",
+                        howFriend: "من صديق",
+                        howSocial: "وسائل التواصل الاجتماعي",
+                        howSearch: "محرك بحث",
+                        howOther: "أخرى",
+                        saveContinue: "حفظ ومتابعة",
+                        back: "رجوع",
+                        usernameRequired: "يرجى إدخال اسم مستخدم.",
+                        professionRequired: "يرجى اختيار مهنة.",
+                        grade7: "الصف السابع",
+                        grade8: "الصف الثامن",
+                        grade9: "الصف التاسع",
+                        grade10: "الصف العاشر",
+                        grade11: "الصف الحادي عشر",
+                        grade12: "الصف الثاني عشر",
+                        saving: "جارٍ الحفظ…",
+                        saveSuccess: "تم حفظ الملف الشخصي بنجاح!",
+                        loadError: "فشل تحميل الملف الشخصي.",
+                        imageTooLarge: "يجب أن يكون حجم الصورة أقل من 5 ميغابايت.",
+                        imageProcessError: "فشلت معالجة الصورة. يرجى تجربة صورة أخرى.",
+                        saveError: "فشل حفظ الملف الشخصي."
+                    }
+                },
+                programs: { history: "تاريخ", geography: "جغرافيا", modules: "وحدات", lessons: "دروس" }
+            }
+        };
 
-        <div class="definition-category">
-          <h3 data-i18n="defEvents">Events</h3>
-          <ul>
-            <li><strong data-i18n="defCubanMissile">Cuban Missile Crisis (1962)</strong>: 13‑day confrontation between US and USSR over Soviet missiles in Cuba.</li>
-          </ul>
-        </div>
+        const HGH_UI_TEXT_LESSON = {
+            en: {
+                moduleName: "History / Module 1: The Cold War",
+                lessonTitleSample: "The Cold War: Origins and Crises (1947-1962)",
+                sectionIntro: "Introduction",
+                sectionPart1: "The Formation of Blocs",
+                sectionPart2: "Major Crises of the Cold War",
+                sectionConclusion: "Conclusion",
+                sectionDefinitions: "Definitions",
+                sectionGallery: "Gallery",
+                introText: "After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.",
+                part1Text: "In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment. The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.",
+                part2Text: "The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.",
+                conclusionText: "The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.",
+                bullet1: "The Truman Doctrine offered military and economic aid to countries threatened by communism.",
+                summaryText: "Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.",
+                defLocations: "Locations",
+                defPersons: "Persons",
+                defOrganizations: "Organizations",
+                defTreaty: "Treaty",
+                defEvents: "Events",
+                defYears: "Years & Periods",
+                defOthers: "Others",
+                defBerlin: "Berlin",
+                defBerlinDesc: "Symbol of the East‑West division; site of the blockade and the wall.",
+                defCuba: "Cuba",
+                defCubaDesc: "Island where the 1962 missile crisis occurred.",
+                defTruman: "Harry S. Truman",
+                defTrumanDesc: "US President who implemented the Truman Doctrine.",
+                defStalin: "Joseph Stalin",
+                defStalinDesc: "Soviet leader during the early Cold War.",
+                defNATO: "NATO",
+                defNATODesc: "North Atlantic Treaty Organization, founded 1949.",
+                defWarsawPact: "Warsaw Pact",
+                defWarsawPactDesc: "Military alliance of Soviet bloc, founded 1955.",
+                defPotsdam: "Potsdam Conference (1945)",
+                defPotsdamDesc: "Meeting of Allied leaders that heightened tensions over Germany.",
+                defCubanMissile: "Cuban Missile Crisis (1962)",
+                defCubanMissileDesc: "13‑day confrontation between US and USSR over Soviet missiles in Cuba.",
+                defIronCurtain: "Iron Curtain",
+                defIronCurtainDesc: "Term describing the division of Europe.",
+                defYear1947: "Truman Doctrine and Marshall Plan launched.",
+                defYearBerlinBlockade: "Berlin Blockade – first major Cold War crisis.",
+                defYearCubanMissile: "Cuban Missile Crisis – peak of nuclear tension.",
+                printButton: "🖨️ Print / Save as PDF",
+                galleryAlt1: "Cold War Map",
+                galleryAlt2: "Berlin Airlift",
+                galleryVideoTitle: "Short video about the Cold War",
+                galleryLinkPreview: "Wikipedia: Cold War overview"
+            },
+            fr: {
+                moduleName: "Histoire / Module 1 : La Guerre Froide",
+                lessonTitleSample: "La Guerre Froide : Origines et Crises (1947-1962)",
+                sectionIntro: "Introduction",
+                sectionPart1: "La Formation des Blocs",
+                sectionPart2: "Les Grandes Crises de la Guerre Froide",
+                sectionConclusion: "Conclusion",
+                sectionDefinitions: "Définitions",
+                sectionGallery: "Galerie",
+                introText: "Après la Seconde Guerre mondiale, l'alliance entre les États‑Unis et l'Union soviétique se désagrégea rapidement, laissant place à une longue période de tension appelée Guerre froide. Cette rivalité idéologique, politique et militaire remodela la politique mondiale et entraîna plusieurs crises aiguës.",
+                part1Text: "En 1947, la doctrine Truman et le plan Marshall marquèrent le début de la stratégie américaine d'endiguement. L'URSS répliqua en créant le Kominform puis le Pacte de Varsovie (1955). L'Europe était divisée entre un bloc occidental mené par les États‑Unis et un bloc oriental dominé par l'URSS.",
+                part2Text: "Le blocus de Berlin (1948‑1949), la guerre de Corée (1950‑1953) et la crise des missiles de Cuba (1962) sont emblématiques des affrontements directs, bien que localisés, entre les deux superpuissances. Chaque crise faillit déboucher sur un conflit nucléaire, mais la diplomatie et la dissuasion finirent par l'emporter.",
+                conclusionText: "La Guerre froide, malgré son nom, fut marquée par des guerres par procuration, l'espionnage et une course aux armements. Elle façonna les relations internationales pendant près d'un demi‑siècle, jusqu'à l'effondrement de l'URSS en 1991.",
+                bullet1: "La doctrine Truman offrait une aide militaire et économique aux pays menacés par le communisme.",
+                summaryText: "Point clé : La Guerre froide fut un conflit multidimensionnel mené par l'idéologie, l'économie et des guerres par procuration, façonnant l'ordre mondial jusqu'en 1991.",
+                defLocations: "Lieux",
+                defPersons: "Personnes",
+                defOrganizations: "Organisations",
+                defTreaty: "Traité",
+                defEvents: "Événements",
+                defYears: "Années & Périodes",
+                defOthers: "Autres",
+                defBerlin: "Berlin",
+                defBerlinDesc: "Symbole de la division Est‑Ouest ; lieu du blocus et du mur.",
+                defCuba: "Cuba",
+                defCubaDesc: "Île où eut lieu la crise des missiles de 1962.",
+                defTruman: "Harry S. Truman",
+                defTrumanDesc: "Président américain qui mit en œuvre la doctrine Truman.",
+                defStalin: "Joseph Staline",
+                defStalinDesc: "Dirigeant soviétique pendant les débuts de la Guerre froide.",
+                defNATO: "OTAN",
+                defNATODesc: "Organisation du Traité de l'Atlantique Nord, fondée en 1949.",
+                defWarsawPact: "Pacte de Varsovie",
+                defWarsawPactDesc: "Alliance militaire du bloc soviétique, fondée en 1955.",
+                defPotsdam: "Conférence de Potsdam (1945)",
+                defPotsdamDesc: "Réunion des dirigeants alliés qui accentua les tensions sur l'Allemagne.",
+                defCubanMissile: "Crise des missiles de Cuba (1962)",
+                defCubanMissileDesc: "Affrontement de 13 jours entre les USA et l'URSS au sujet des missiles soviétiques à Cuba.",
+                defIronCurtain: "Rideau de fer",
+                defIronCurtainDesc: "Terme désignant la division de l'Europe.",
+                defYear1947: "Lancement de la doctrine Truman et du plan Marshall.",
+                defYearBerlinBlockade: "Blocus de Berlin – première grande crise de la Guerre froide.",
+                defYearCubanMissile: "Crise des missiles de Cuba – pic de tension nucléaire.",
+                printButton: "🖨️ Imprimer / Enregistrer en PDF",
+                galleryAlt1: "Carte de la Guerre froide",
+                galleryAlt2: "Pont aérien de Berlin",
+                galleryVideoTitle: "Courte vidéo sur la Guerre froide",
+                galleryLinkPreview: "Wikipédia : aperçu de la Guerre froide"
+            },
+            ar: {
+                moduleName: "التاريخ / الوحدة 1: الحرب الباردة",
+                lessonTitleSample: "الحرب الباردة: الأصول والأزمات (1947-1962)",
+                sectionIntro: "مقدمة",
+                sectionPart1: "تشكل الكتل",
+                sectionPart2: "الأزمات الكبرى للحرب الباردة",
+                sectionConclusion: "خاتمة",
+                sectionDefinitions: "تعريفات",
+                sectionGallery: "معرض",
+                introText: "بعد الحرب العالمية الثانية، تفكك التحالف بين الولايات المتحدة والاتحاد السوفياتي بسرعة، مما أدى إلى فترة طويلة من التوتر عُرفت بالحرب الباردة. هذه المنافسة الإيديولوجية والسياسية والعسكرية أعادت تشكيل السياسة العالمية وأدت إلى عدة أزمات حادة.",
+                part1Text: "في عام 1947، كانت مبادئ ترومان وخطة مارشال بداية لاستراتيجية الاحتواء الأمريكية. رد الاتحاد السوفياتي بإنشاء الكومنفورم ثم حلف وارسو (1955). انقسمت أوروبا بين الكتلة الغربية بقيادة الولايات المتحدة والكتلة الشرقية بقيادة الاتحاد السوفياتي.",
+                part2Text: "حصار برلين (1948-1949)، الحرب الكورية (1950-1953) وأزمة الصواريخ الكوبية (1962) أمثلة على المواجهات المباشرة رغم محدوديتها بين القوتين العظميين. كل أزمة كادت تؤدي إلى صراع نووي، لكن الدبلوماسية والردع انتصرا في النهاية.",
+                conclusionText: "الحرب الباردة، رغم اسمها، تضمنت حروبًا بالوكالة، تجسسًا وسباق تسلح. شكلت العلاقات الدولية لنحو نصف قرن، حتى انهيار الاتحاد السوفياتي عام 1991.",
+                bullet1: "قدمت مبادئ ترومان مساعدات عسكرية واقتصادية للدول المهددة بالشيوعية.",
+                summaryText: "الخلاصة: كانت الحرب الباردة صراعًا متعدد الأوجه خيض عبر الإيديولوجيا والاقتصاد والحروب بالوكالة، وشكلت النظام العالمي حتى عام 1991.",
+                defLocations: "أماكن",
+                defPersons: "أشخاص",
+                defOrganizations: "منظمات",
+                defTreaty: "معاهدة",
+                defEvents: "أحداث",
+                defYears: "سنوات وفترات",
+                defOthers: "أخرى",
+                defBerlin: "برلين",
+                defBerlinDesc: "رمز الانقسام بين الشرق والغرب؛ موقع الحصار والجدار.",
+                defCuba: "كوبا",
+                defCubaDesc: "الجزيرة التي حدثت فيها أزمة الصواريخ عام 1962.",
+                defTruman: "هاري ترومان",
+                defTrumanDesc: "الرئيس الأمريكي الذي طبق مبدأ ترومان.",
+                defStalin: "جوزيف ستالين",
+                defStalinDesc: "الزعيم السوفياتي خلال بداية الحرب الباردة.",
+                defNATO: "الناتو",
+                defNATODesc: "منظمة حلف شمال الأطلسي، تأسست عام 1949.",
+                defWarsawPact: "حلف وارسو",
+                defWarsawPactDesc: "تحالف عسكري للكتلة السوفياتية، تأسس عام 1955.",
+                defPotsdam: "مؤتمر بوتسدام (1945)",
+                defPotsdamDesc: "اجتماع قادة الحلفاء الذي زاد من التوترات بشأن ألمانيا.",
+                defCubanMissile: "أزمة الصواريخ الكوبية (1962)",
+                defCubanMissileDesc: "مواجهة استمرت 13 يومًا بين الولايات المتحدة والاتحاد السوفياتي بشأن الصواريخ السوفياتية في كوبا.",
+                defIronCurtain: "الستار الحديدي",
+                defIronCurtainDesc: "مصطلح يصف تقسيم أوروبا.",
+                defYear1947: "إطلاق مبادئ ترومان وخطة مارشال.",
+                defYearBerlinBlockade: "حصار برلين – أول أزمة كبرى في الحرب الباردة.",
+                defYearCubanMissile: "أزمة الصواريخ الكوبية – ذروة التوتر النووي.",
+                printButton: "🖨️ طباعة / حفظ بصيغة PDF",
+                galleryAlt1: "خريطة الحرب الباردة",
+                galleryAlt2: "جسر برلين الجوي",
+                galleryVideoTitle: "فيديو قصير عن الحرب الباردة",
+                galleryLinkPreview: "ويكيبيديا: نظرة عامة عن الحرب الباردة"
+            }
+        };
 
-        <div class="definition-category">
-          <h3 data-i18n="defOthers">Others</h3>
-          <ul>
-            <li><strong data-i18n="defIronCurtain">Iron Curtain</strong>: Term describing the division of Europe.</li>
-          </ul>
-        </div>
-      </div>
+        window.HGH_UI_TEXT = {
+            en: Object.assign({}, HGH_UI_TEXT_SHARED.en, HGH_UI_TEXT_LESSON.en),
+            fr: Object.assign({}, HGH_UI_TEXT_SHARED.fr, HGH_UI_TEXT_LESSON.fr),
+            ar: Object.assign({}, HGH_UI_TEXT_SHARED.ar, HGH_UI_TEXT_LESSON.ar)
+        };
+    </script>
 
-      <div class="lesson-section" id="gallery">
-        <h2 class="section-title" data-i18n="sectionGallery">Gallery</h2>
-        <div class="gallery">
-          <img src="https://placehold.co/200x150?text=Cold+War+Map" alt="Cold War Map" data-i18n-alt="galleryAlt1">
-          <img src="https://placehold.co/200x150?text=Berlin+Airlift" alt="Berlin Airlift" data-i18n-alt="galleryAlt2">
-          <video controls width="200" data-i18n-title="galleryVideoTitle">
-            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-          </video>
-          <p><a href="https://en.wikipedia.org/wiki/Cold_War" target="_blank" data-i18n="galleryLinkPreview">Wikipedia: Cold War overview</a></p>
-        </div>
-      </div>
+    <!-- ══════════ AUTO‑WRAP KEYWORDS ══════════ -->
+    <script>
+        (function() {
+            const keywordMap = {
+                en: [
+                    { text: "United States", class: "key-location", i18n: null },
+                    { text: "Soviet Union", class: "key-location", i18n: null },
+                    { text: "USA", class: "key-location", i18n: null },
+                    { text: "USSR", class: "key-location", i18n: null },
+                    { text: "Berlin", class: "key-location", i18n: "defBerlin" },
+                    { text: "Cuba", class: "key-location", i18n: "defCuba" },
+                    { text: "Harry S. Truman", class: "key-person", i18n: "defTruman" },
+                    { text: "Joseph Stalin", class: "key-person", i18n: "defStalin" },
+                    { text: "NATO", class: "key-organization", i18n: "defNATO" },
+                    { text: "Warsaw Pact", class: "key-organization", i18n: "defWarsawPact" },
+                    { text: "Potsdam Conference (1945)", class: "key-treaty", i18n: "defPotsdam" },
+                    { text: "Truman Doctrine", class: "key-treaty", i18n: null },
+                    { text: "Marshall Plan", class: "key-treaty", i18n: null },
+                    { text: "Cominform", class: "key-organization", i18n: null },
+                    { text: "Cuban Missile Crisis (1962)", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "Cuban Missile Crisis", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "Berlin Blockade", class: "key-event", i18n: null },
+                    { text: "Korean War", class: "key-event", i18n: null },
+                    { text: "Iron Curtain", class: "key-other", i18n: "defIronCurtain" },
+                    { text: "Cold War", class: "key-other", i18n: null },
+                    { text: "Eastern bloc", class: "key-other", i18n: null },
+                    { text: "Western bloc", class: "key-other", i18n: null },
+                    { text: "1947", class: "key-year", i18n: null },
+                    { text: "1948-1949", class: "key-year", i18n: null },
+                    { text: "1948–1949", class: "key-year", i18n: null },
+                    { text: "1950-1953", class: "key-year", i18n: null },
+                    { text: "1950–1953", class: "key-year", i18n: null },
+                    { text: "1955", class: "key-year", i18n: null },
+                    { text: "1962", class: "key-year", i18n: null },
+                    { text: "1991", class: "key-year", i18n: null },
+                    { text: "1945", class: "key-year", i18n: null },
+                    { text: "1949", class: "key-year", i18n: null },
+                ],
+                fr: [
+                    { text: "États‑Unis", class: "key-location", i18n: null },
+                    { text: "États-Unis", class: "key-location", i18n: null },
+                    { text: "Union soviétique", class: "key-location", i18n: null },
+                    { text: "USA", class: "key-location", i18n: null },
+                    { text: "URSS", class: "key-location", i18n: null },
+                    { text: "Berlin", class: "key-location", i18n: "defBerlin" },
+                    { text: "Cuba", class: "key-location", i18n: "defCuba" },
+                    { text: "Harry S. Truman", class: "key-person", i18n: "defTruman" },
+                    { text: "Joseph Staline", class: "key-person", i18n: "defStalin" },
+                    { text: "OTAN", class: "key-organization", i18n: "defNATO" },
+                    { text: "Pacte de Varsovie", class: "key-organization", i18n: "defWarsawPact" },
+                    { text: "Conférence de Potsdam (1945)", class: "key-treaty", i18n: "defPotsdam" },
+                    { text: "doctrine Truman", class: "key-treaty", i18n: null },
+                    { text: "plan Marshall", class: "key-treaty", i18n: null },
+                    { text: "Kominform", class: "key-organization", i18n: null },
+                    { text: "Crise des missiles de Cuba (1962)", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "Crise des missiles de Cuba", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "blocus de Berlin", class: "key-event", i18n: null },
+                    { text: "guerre de Corée", class: "key-event", i18n: null },
+                    { text: "Rideau de fer", class: "key-other", i18n: "defIronCurtain" },
+                    { text: "Guerre froide", class: "key-other", i18n: null },
+                    { text: "bloc oriental", class: "key-other", i18n: null },
+                    { text: "bloc occidental", class: "key-other", i18n: null },
+                    { text: "1947", class: "key-year", i18n: null },
+                    { text: "1948-1949", class: "key-year", i18n: null },
+                    { text: "1948–1949", class: "key-year", i18n: null },
+                    { text: "1950-1953", class: "key-year", i18n: null },
+                    { text: "1950–1953", class: "key-year", i18n: null },
+                    { text: "1955", class: "key-year", i18n: null },
+                    { text: "1962", class: "key-year", i18n: null },
+                    { text: "1991", class: "key-year", i18n: null },
+                    { text: "1945", class: "key-year", i18n: null },
+                    { text: "1949", class: "key-year", i18n: null },
+                ],
+                ar: [
+                    { text: "الولايات المتحدة", class: "key-location", i18n: null },
+                    { text: "الاتحاد السوفياتي", class: "key-location", i18n: null },
+                    { text: "USA", class: "key-location", i18n: null },
+                    { text: "USSR", class: "key-location", i18n: null },
+                    { text: "برلين", class: "key-location", i18n: "defBerlin" },
+                    { text: "كوبا", class: "key-location", i18n: "defCuba" },
+                    { text: "هاري ترومان", class: "key-person", i18n: "defTruman" },
+                    { text: "جوزيف ستالين", class: "key-person", i18n: "defStalin" },
+                    { text: "الناتو", class: "key-organization", i18n: "defNATO" },
+                    { text: "حلف وارسو", class: "key-organization", i18n: "defWarsawPact" },
+                    { text: "مؤتمر بوتسدام (1945)", class: "key-treaty", i18n: "defPotsdam" },
+                    { text: "مبادئ ترومان", class: "key-treaty", i18n: null },
+                    { text: "خطة مارشال", class: "key-treaty", i18n: null },
+                    { text: "الكومنفورم", class: "key-organization", i18n: null },
+                    { text: "أزمة الصواريخ الكوبية (1962)", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "أزمة الصواريخ الكوبية", class: "key-event", i18n: "defCubanMissile" },
+                    { text: "حصار برلين", class: "key-event", i18n: null },
+                    { text: "الحرب الكورية", class: "key-event", i18n: null },
+                    { text: "الستار الحديدي", class: "key-other", i18n: "defIronCurtain" },
+                    { text: "الحرب الباردة", class: "key-other", i18n: null },
+                    { text: "الكتلة الشرقية", class: "key-other", i18n: null },
+                    { text: "الكتلة الغربية", class: "key-other", i18n: null },
+                    { text: "1947", class: "key-year", i18n: null },
+                    { text: "1948-1949", class: "key-year", i18n: null },
+                    { text: "1948–1949", class: "key-year", i18n: null },
+                    { text: "1950-1953", class: "key-year", i18n: null },
+                    { text: "1950–1953", class: "key-year", i18n: null },
+                    { text: "1955", class: "key-year", i18n: null },
+                    { text: "1962", class: "key-year", i18n: null },
+                    { text: "1991", class: "key-year", i18n: null },
+                    { text: "1945", class: "key-year", i18n: null },
+                    { text: "1949", class: "key-year", i18n: null },
+                ]
+            };
 
-      <div style="text-align:center;">
-        <button class="print-button" onclick="window.print();" data-i18n="printButton">🖨️ Print / Save as PDF</button>
-      </div>
+            function getCurrentLanguage() {
+                if (window.currentLang) return window.currentLang;
+                const htmlLang = document.documentElement.lang || 'en';
+                return htmlLang.substring(0, 2);
+            }
 
-      <div style="text-align:center; margin-top: 2rem;">
-        <a href="HGH_y04sec_secLet_his_exercisess_mod1_lesson1_part1.html" class="ED-General-header-btn" style="text-decoration:none; display:inline-block;">
-          📝 <span data-i18n="goToExercise">Go to Exercise</span>
-        </a>
-      </div>
-    </div>
-  </main>
+            function wrapKeywords(rootElement) {
+                const lang = getCurrentLanguage();
+                const list = keywordMap[lang] || keywordMap.en;
+                if (!list) return;
 
-  <footer id="footer-container"></footer>
+                const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT, {
+                    acceptNode: function(node) {
+                        if (node.parentElement && node.parentElement.closest(
+                                'strong, .key-location, .key-person, .key-organization, .key-treaty, .key-event, .key-other, .key-year, script, style'
+                                )) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                });
 
-  <!-- ══════════ SCRIPTS ══════════ -->
-  <script src="ED-general-translations-data.js"></script>
-  <script src="ED-general-translation.js"></script>
-  <script src="ED-general-auth.js"></script>
-  <script src="ED-general-profile.js"></script>
-  <script src="ED-general-encrypted-backup.js"></script>
-  <script src="hgh-pwa.js"></script>
-  <script src="hgh-analytics.js"></script>
-  <script src="hgh-init.js"></script>
+                const nodes = [];
+                while (walker.nextNode()) nodes.push(walker.currentNode);
 
-  <!-- 1. Shared translations (would normally be in hgh-translations-shared.js) -->
-  <script>
-    const HGH_UI_TEXT_SHARED = {
-      en: {
-        appTitle: "History & Geography Hub",
-        lessonPageTitle: "Lesson",
-        exercisePageTitle: "Exercise",
-        goToExercise: "Go to Exercise",
-        goToLesson: "Go to Lesson",
-        welcomeMessage: "Welcome to History & Geography Hub",
-        onlineStatus: "Online",
-        offlineStatus: "Offline",
-        installBtn: "📲 Install App",
-        themeToggleTitle: "Dark/Light Theme",
-        offlineBanner: "You are offline. Some features may be unavailable.",
-        updateNotification: "A new version is available.",
-        updateReloadBtn: "Reload",
-        enablePeriodicSyncBtn: "Enable Background Updates",
-        disablePeriodicSyncBtn: "Disable Background Updates",
-        enableNotificationsBtn: "Enable Notifications",
-        footer: {
-          version: "version '0.0.1'",
-          confidentiality: "Confidentiality Politics",
-          terms: "Terms of Use",
-          contact: "Contact",
-          developer: "developed by: Mejri Ziad.",
-          hosted: "Hosted on Github and Netlify.",
-          rateLabel: "Rate this app"
-        },
-        auth: {
-          signIn: "Sign in",
-          signUp: "Create account",
-          signOut: "Sign out",
-          emailPlaceholder: "Email",
-          passwordPlaceholder: "Password",
-          cancel: "Cancel",
-          continue: "Continue",
-          switchToSignUp: "Create an account",
-          switchToSignIn: "Already have an account? Sign in",
-          forgotPassword: "Forgot password?",
-          forgotPasswordSent: "Password reset email sent.",
-          forgotPasswordError: "Failed to send reset email.",
-          profile: {
-            button: "Profile",
-            buttonTitle: "View and edit your profile",
-            title: "My Profile",
-            loading: "Loading profile…",
-            saveChanges: "Save Changes",
-            completeTitle: "Complete your profile",
-            usernamePlaceholder: "Username",
-            avatarLabel: "Choose an avatar",
-            uploadAvatar: "📷 Upload",
-            removeAvatar: "✕ Remove",
-            createAnimatedAvatar: "Create animated avatar",
-            experimentalNote: "still experimental",
-            professionLabel: "Profession",
-            studentOption: "Student",
-            teacherOption: "Teacher",
-            otherOption: "Other",
-            classLabel: "Class / Grade",
-            birthdayLabel: "Birthday",
-            languageLabel: "Preferred language",
-            langEnglish: "English",
-            langFrench: "Français",
-            langArabic: "العربية",
-            modeLabel: "Preferred mode",
-            modeLight: "Light",
-            modeDark: "Dark",
-            howKnowLabel: "How did you get to know the site?",
-            howFriend: "From a friend",
-            howSocial: "Social media",
-            howSearch: "Search engine",
-            howOther: "Other",
-            saveContinue: "Save & Continue",
-            back: "Back",
-            usernameRequired: "Please enter a username.",
-            professionRequired: "Please select a profession.",
-            grade7: "7th grade",
-            grade8: "8th grade",
-            grade9: "9th grade",
-            grade10: "10th grade",
-            grade11: "11th grade",
-            grade12: "12th grade",
-            saving: "Saving…",
-            saveSuccess: "Profile saved successfully!",
-            loadError: "Failed to load profile.",
-            imageTooLarge: "Image must be smaller than 5 MB.",
-            imageProcessError: "Failed to process image. Please try a different one.",
-            saveError: "Failed to save profile."
-          }
-        },
-        programs: {
-          history: "History",
-          geography: "Geography",
-          modules: "modules",
-          lessons: "lessons"
-        }
-      },
-      fr: {
-        appTitle: "Hub d'Histoire et Géographie",
-        lessonPageTitle: "Leçon",
-        exercisePageTitle: "Exercice",
-        goToExercise: "Aller à l'exercice",
-        goToLesson: "Aller à la leçon",
-        welcomeMessage: "Bienvenue sur History & Geography Hub",
-        onlineStatus: "En ligne",
-        offlineStatus: "Hors ligne",
-        installBtn: "📲 Installer l'application",
-        themeToggleTitle: "Thème Sombre/Clair",
-        offlineBanner: "Vous êtes hors ligne. Certaines fonctionnalités peuvent être indisponibles.",
-        updateNotification: "Une nouvelle version est disponible.",
-        updateReloadBtn: "Recharger",
-        enablePeriodicSyncBtn: "Activer les mises à jour en arrière-plan",
-        disablePeriodicSyncBtn: "Désactiver les mises à jour en arrière-plan",
-        enableNotificationsBtn: "Activer les notifications",
-        footer: {
-          version: "version '0.0.1'",
-          confidentiality: "Politique de confidentialité",
-          terms: "Conditions d'utilisation",
-          contact: "Contact",
-          developer: "développé par : Mejri Ziad.",
-          hosted: "Hébergé sur Github et Netlify.",
-          rateLabel: "Noter cette application"
-        },
-        auth: {
-          signIn: "Se connecter",
-          signUp: "Créer un compte",
-          signOut: "Se déconnecter",
-          emailPlaceholder: "Email",
-          passwordPlaceholder: "Mot de passe",
-          cancel: "Annuler",
-          continue: "Continuer",
-          switchToSignUp: "Créer un compte",
-          switchToSignIn: "Vous avez déjà un compte ? Connectez-vous",
-          forgotPassword: "Mot de passe oublié ?",
-          forgotPasswordSent: "Email de réinitialisation envoyé.",
-          forgotPasswordError: "Échec de l'envoi de l'email de réinitialisation.",
-          profile: {
-            button: "Profil",
-            buttonTitle: "Voir et modifier votre profil",
-            title: "Mon Profil",
-            loading: "Chargement du profil…",
-            saveChanges: "Enregistrer les modifications",
-            completeTitle: "Complétez votre profil",
-            usernamePlaceholder: "Nom d'utilisateur",
-            avatarLabel: "Choisissez un avatar",
-            uploadAvatar: "📷 Télécharger",
-            removeAvatar: "✕ Supprimer",
-            createAnimatedAvatar: "Créer un avatar animé",
-            experimentalNote: "encore expérimental",
-            professionLabel: "Profession",
-            studentOption: "Élève",
-            teacherOption: "Enseignant",
-            otherOption: "Autre",
-            classLabel: "Classe / Niveau",
-            birthdayLabel: "Date de naissance",
-            languageLabel: "Langue préférée",
-            modeLabel: "Mode préféré",
-            lightOption: "Clair",
-            darkOption: "Sombre",
-            howKnowLabel: "Comment avez-vous connu le site ?",
-            howFriend: "Par un ami",
-            howSocial: "Réseaux sociaux",
-            howSearch: "Moteur de recherche",
-            howOther: "Autre",
-            saveContinue: "Enregistrer et continuer",
-            back: "Retour",
-            usernameRequired: "Veuillez entrer un nom d'utilisateur.",
-            professionRequired: "Veuillez sélectionner une profession.",
-            grade7: "5ème",
-            grade8: "4ème",
-            grade9: "3ème",
-            grade10: "Seconde",
-            grade11: "Première",
-            grade12: "Terminale",
-            saving: "Enregistrement…",
-            saveSuccess: "Profil enregistré avec succès !",
-            loadError: "Échec du chargement du profil.",
-            imageTooLarge: "L'image doit faire moins de 5 Mo.",
-            imageProcessError: "Échec du traitement de l'image. Veuillez en essayer une autre.",
-            saveError: "Échec de l'enregistrement du profil."
-          }
-        },
-        programs: {
-          history: "Histoire",
-          geography: "Géographie",
-          modules: "modules",
-          lessons: "leçons"
-        }
-      },
-      ar: {
-        appTitle: "مركز التاريخ والجغرافيا",
-        lessonPageTitle: "درس",
-        exercisePageTitle: "تمرين",
-        goToExercise: "الذهاب إلى التمرين",
-        goToLesson: "الذهاب إلى الدرس",
-        welcomeMessage: "مرحبًا بك في مركز التاريخ والجغرافيا",
-        onlineStatus: "متصل",
-        offlineStatus: "غير متصل",
-        installBtn: "📲 تثبيت التطبيق",
-        themeToggleTitle: "المظهر الداكن/الفاتح",
-        offlineBanner: "أنت غير متصل. قد لا تتوفر بعض الميزات.",
-        updateNotification: "نسخة جديدة متاحة.",
-        updateReloadBtn: "إعادة التحميل",
-        enablePeriodicSyncBtn: "تفعيل التحديثات في الخلفية",
-        disablePeriodicSyncBtn: "تعطيل التحديثات في الخلفية",
-        enableNotificationsBtn: "تفعيل الإشعارات",
-        footer: {
-          version: "الإصدار '0.0.1'",
-          confidentiality: "سياسة الخصوصية",
-          terms: "شروط الاستخدام",
-          contact: "اتصل بنا",
-          developer: "طور بواسطة: ماجري زياد.",
-          hosted: "مستضاف على Github و Netlify.",
-          rateLabel: "قيّم هذا التطبيق"
-        },
-        auth: {
-          signIn: "تسجيل الدخول",
-          signUp: "إنشاء حساب",
-          signOut: "تسجيل الخروج",
-          emailPlaceholder: "البريد الإلكتروني",
-          passwordPlaceholder: "كلمة المرور",
-          cancel: "إلغاء",
-          continue: "متابعة",
-          switchToSignUp: "إنشاء حساب",
-          switchToSignIn: "هل لديك حساب بالفعل؟ تسجيل الدخول",
-          forgotPassword: "نسيت كلمة المرور؟",
-          forgotPasswordSent: "تم إرسال بريد إعادة تعيين كلمة المرور.",
-          forgotPasswordError: "فشل إرسال بريد إعادة التعيين.",
-          profile: {
-            button: "الملف الشخصي",
-            buttonTitle: "عرض وتعديل ملفك الشخصي",
-            title: "ملفي الشخصي",
-            loading: "جارٍ تحميل الملف الشخصي…",
-            saveChanges: "حفظ التغييرات",
-            completeTitle: "أكمل ملفك الشخصي",
-            usernamePlaceholder: "اسم المستخدم",
-            avatarLabel: "اختر صورة رمزية",
-            uploadAvatar: "📷 رفع",
-            removeAvatar: "✕ إزالة",
-            createAnimatedAvatar: "إنشاء صورة رمزية متحركة",
-            experimentalNote: "لا يزال تجريبيًا",
-            professionLabel: "المهنة",
-            studentOption: "طالب",
-            teacherOption: "معلم",
-            otherOption: "أخرى",
-            classLabel: "الصف / المستوى",
-            birthdayLabel: "تاريخ الميلاد",
-            languageLabel: "اللغة المفضلة",
-            modeLabel: "الوضع المفضل",
-            lightOption: "فاتح",
-            darkOption: "داكن",
-            howKnowLabel: "كيف تعرفت على الموقع؟",
-            howFriend: "من صديق",
-            howSocial: "وسائل التواصل الاجتماعي",
-            howSearch: "محرك بحث",
-            howOther: "أخرى",
-            saveContinue: "حفظ ومتابعة",
-            back: "رجوع",
-            usernameRequired: "يرجى إدخال اسم مستخدم.",
-            professionRequired: "يرجى اختيار مهنة.",
-            grade7: "الصف السابع",
-            grade8: "الصف الثامن",
-            grade9: "الصف التاسع",
-            grade10: "الصف العاشر",
-            grade11: "الصف الحادي عشر",
-            grade12: "الصف الثاني عشر",
-            saving: "جارٍ الحفظ…",
-            saveSuccess: "تم حفظ الملف الشخصي بنجاح!",
-            loadError: "فشل تحميل الملف الشخصي.",
-            imageTooLarge: "يجب أن يكون حجم الصورة أقل من 5 ميغابايت.",
-            imageProcessError: "فشلت معالجة الصورة. يرجى تجربة صورة أخرى.",
-            saveError: "فشل حفظ الملف الشخصي."
-          }
-        },
-        programs: {
-          history: "تاريخ",
-          geography: "جغرافيا",
-          modules: "وحدات",
-          lessons: "دروس"
-        }
-      }
-    };
-  </script>
+                for (const node of nodes) {
+                    let html = node.textContent;
+                    let changed = false;
 
-  <!-- 2. Lesson-specific translations (only this lesson's content) -->
-  <script>
-    const HGH_UI_TEXT_LESSON = {
-      en: {
-        lessonTitleSample: "The Cold War: Origins and Crises (1947-1962)",
-        sectionIntro: "Introduction",
-        sectionPart1: "I. The Formation of Blocs",
-        sectionPart2: "II. Major Crises of the Cold War",
-        sectionConclusion: "Conclusion",
-        sectionDefinitions: "Definitions",
-        sectionGallery: "Gallery",
-        introText: "After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.",
-        part1Text: "In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment. The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.",
-        part2Text: "The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.",
-        conclusionText: "The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.",
-        defLocations: "Locations",
-        defPersons: "Persons",
-        defOrganizations: "Organizations",
-        defTreaty: "Treaty",
-        defEvents: "Events",
-        defOthers: "Others",
-        defBerlin: "Berlin",
-        defCuba: "Cuba",
-        defTruman: "Harry S. Truman",
-        defStalin: "Joseph Stalin",
-        defNATO: "NATO",
-        defWarsawPact: "Warsaw Pact",
-        defPotsdam: "Potsdam Conference (1945)",
-        defCubanMissile: "Cuban Missile Crisis (1962)",
-        defIronCurtain: "Iron Curtain",
-        printButton: "🖨️ Print / Save as PDF",
-        galleryAlt1: "Cold War Map",
-        galleryAlt2: "Berlin Airlift",
-        galleryVideoTitle: "Short video about the Cold War",
-        galleryLinkPreview: "Wikipedia: Cold War overview"
-      },
-      fr: {
-        lessonTitleSample: "La Guerre Froide : Origines et Crises (1947-1962)",
-        sectionIntro: "Introduction",
-        sectionPart1: "I. La Formation des Blocs",
-        sectionPart2: "II. Les Grandes Crises de la Guerre Froide",
-        sectionConclusion: "Conclusion",
-        sectionDefinitions: "Définitions",
-        sectionGallery: "Galerie",
-        introText: "Après la Seconde Guerre mondiale, l'alliance entre les États‑Unis et l'Union soviétique se désagrégea rapidement, laissant place à une longue période de tension appelée Guerre froide. Cette rivalité idéologique, politique et militaire remodela la politique mondiale et entraîna plusieurs crises aiguës.",
-        part1Text: "En 1947, la doctrine Truman et le plan Marshall marquèrent le début de la stratégie américaine d'endiguement. L'URSS répliqua en créant le Kominform puis le Pacte de Varsovie (1955). L'Europe était divisée entre un bloc occidental mené par les États‑Unis et un bloc oriental dominé par l'URSS.",
-        part2Text: "Le blocus de Berlin (1948‑1949), la guerre de Corée (1950‑1953) et la crise des missiles de Cuba (1962) sont emblématiques des affrontements directs, bien que localisés, entre les deux superpuissances. Chaque crise faillit déboucher sur un conflit nucléaire, mais la diplomatie et la dissuasion finirent par l'emporter.",
-        conclusionText: "La Guerre froide, malgré son nom, fut marquée par des guerres par procuration, l'espionnage et une course aux armements. Elle façonna les relations internationales pendant près d'un demi‑siècle, jusqu'à l'effondrement de l'URSS en 1991.",
-        defLocations: "Lieux",
-        defPersons: "Personnes",
-        defOrganizations: "Organisations",
-        defTreaty: "Traité",
-        defEvents: "Événements",
-        defOthers: "Autres",
-        defBerlin: "Berlin",
-        defCuba: "Cuba",
-        defTruman: "Harry S. Truman",
-        defStalin: "Joseph Staline",
-        defNATO: "OTAN",
-        defWarsawPact: "Pacte de Varsovie",
-        defPotsdam: "Conférence de Potsdam (1945)",
-        defCubanMissile: "Crise des missiles de Cuba (1962)",
-        defIronCurtain: "Rideau de fer",
-        printButton: "🖨️ Imprimer / Enregistrer en PDF",
-        galleryAlt1: "Carte de la Guerre froide",
-        galleryAlt2: "Pont aérien de Berlin",
-        galleryVideoTitle: "Courte vidéo sur la Guerre froide",
-        galleryLinkPreview: "Wikipédia : aperçu de la Guerre froide"
-      },
-      ar: {
-        lessonTitleSample: "الحرب الباردة: الأصول والأزمات (1947-1962)",
-        sectionIntro: "مقدمة",
-        sectionPart1: "أولاً: تشكل الكتل",
-        sectionPart2: "ثانياً: الأزمات الكبرى للحرب الباردة",
-        sectionConclusion: "خاتمة",
-        sectionDefinitions: "تعريفات",
-        sectionGallery: "معرض",
-        introText: "بعد الحرب العالمية الثانية، تفكك التحالف بين الولايات المتحدة والاتحاد السوفياتي بسرعة، مما أدى إلى فترة طويلة من التوتر عُرفت بالحرب الباردة. هذه المنافسة الإيديولوجية والسياسية والعسكرية أعادت تشكيل السياسة العالمية وأدت إلى عدة أزمات حادة.",
-        part1Text: "في عام 1947، كانت مبادئ ترومان وخطة مارشال بداية لاستراتيجية الاحتواء الأمريكية. رد الاتحاد السوفياتي بإنشاء الكومنفورم ثم حلف وارسو (1955). انقسمت أوروبا بين الكتلة الغربية بقيادة الولايات المتحدة والكتلة الشرقية بقيادة الاتحاد السوفياتي.",
-        part2Text: "حصار برلين (1948-1949)، الحرب الكورية (1950-1953) وأزمة الصواريخ الكوبية (1962) أمثلة على المواجهات المباشرة رغم محدوديتها بين القوتين العظميين. كل أزمة كادت تؤدي إلى صراع نووي، لكن الدبلوماسية والردع انتصرا في النهاية.",
-        conclusionText: "الحرب الباردة، رغم اسمها، تضمنت حروبًا بالوكالة، تجسسًا وسباق تسلح. شكلت العلاقات الدولية لنحو نصف قرن، حتى انهيار الاتحاد السوفياتي عام 1991.",
-        defLocations: "أماكن",
-        defPersons: "أشخاص",
-        defOrganizations: "منظمات",
-        defTreaty: "معاهدة",
-        defEvents: "أحداث",
-        defOthers: "أخرى",
-        defBerlin: "برلين",
-        defCuba: "كوبا",
-        defTruman: "هاري ترومان",
-        defStalin: "جوزيف ستالين",
-        defNATO: "الناتو",
-        defWarsawPact: "حلف وارسو",
-        defPotsdam: "مؤتمر بوتسدام (1945)",
-        defCubanMissile: "أزمة الصواريخ الكوبية (1962)",
-        defIronCurtain: "الستار الحديدي",
-        printButton: "🖨️ طباعة / حفظ بصيغة PDF",
-        galleryAlt1: "خريطة الحرب الباردة",
-        galleryAlt2: "جسر برلين الجوي",
-        galleryVideoTitle: "فيديو قصير عن الحرب الباردة",
-        galleryLinkPreview: "ويكيبيديا: نظرة عامة عن الحرب الباردة"
-      }
-    };
+                    for (const kw of list) {
+                        const escapedText = kw.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const regex = new RegExp(`(${escapedText})`, 'g');
+                        if (regex.test(html)) {
+                            const i18nAttr = kw.i18n ? ` data-i18n="${kw.i18n}"` : '';
+                            html = html.replace(regex, `<strong class="${kw.class}"${i18nAttr}>$1</strong>`);
+                            changed = true;
+                        }
+                    }
 
-    // 3. Merge: shared + lesson-specific (per language)
-    window.HGH_UI_TEXT = {
-      en: Object.assign({}, HGH_UI_TEXT_SHARED.en, HGH_UI_TEXT_LESSON.en),
-      fr: Object.assign({}, HGH_UI_TEXT_SHARED.fr, HGH_UI_TEXT_LESSON.fr),
-      ar: Object.assign({}, HGH_UI_TEXT_SHARED.ar, HGH_UI_TEXT_LESSON.ar)
-    };
-  </script>
+                    if (changed) {
+                        const span = document.createElement('span');
+                        span.innerHTML = html;
+                        node.replaceWith(span);
+                    }
+                }
+            }
 
-  <!-- The hgh-init.js will use window.HGH_UI_TEXT to initialise translations -->
+            function initKeywordWrapping() {
+                const container = document.querySelector('.lesson-container');
+                if (!container) return;
+                const checkInterval = setInterval(() => {
+                    if (window.t && typeof window.t === 'function') {
+                        clearInterval(checkInterval);
+                        setTimeout(() => wrapKeywords(container), 150);
+                    }
+                }, 100);
+                setTimeout(() => {
+                    clearInterval(checkInterval);
+                    wrapKeywords(container);
+                }, 1500);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initKeywordWrapping);
+            } else {
+                initKeywordWrapping();
+            }
+
+            window.addEventListener('languageChanged', () => {
+                const container = document.querySelector('.lesson-container');
+                if (container) wrapKeywords(container);
+            });
+        })();
+    </script>
 </body>
 </html>
