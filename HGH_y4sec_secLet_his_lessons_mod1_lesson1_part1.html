@@ -87,6 +87,7 @@
 
         /* ── Lesson Container ────────────────────── */
         .lesson-container {
+    font-family: "Times New Roman", Times, "Georgia", "Merriweather", serif;
             max-width: 960px;
             margin: 2rem auto;
             padding: 2.5rem 2.2rem;
@@ -714,6 +715,216 @@
             margin: 2rem 0;
         }
 
+        /* Hide print header/footer on screen */
+        #print-header,
+        #print-footer {
+            display: none;
+        }
+
+        /* ══════════════════════════════════════════ */
+        /* ── PRINT SECTION SELECTION MODAL ──────── */
+        /* ══════════════════════════════════════════ */
+        .print-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pmFadeIn 0.25s ease-out;
+            padding: 1rem;
+        }
+        @keyframes pmFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .print-modal-content {
+            background: var(--ED-General-color-surface);
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.15);
+            border: var(--lesson-border-subtle);
+            animation: pmSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        @keyframes pmSlideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .print-modal-title {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.4rem;
+            font-weight: 750;
+            color: var(--ED-General-color-text-primary);
+            letter-spacing: -0.01em;
+        }
+        .print-modal-subtitle {
+            margin: 0 0 1.5rem 0;
+            font-size: 0.9rem;
+            color: var(--ED-General-color-text-tertiary);
+        }
+        .print-modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.8rem;
+        }
+        .print-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 14px;
+            cursor: pointer;
+            border: 2px solid var(--ED-General-color-border);
+            background: var(--ED-General-color-bg-secondary);
+            transition: all var(--lesson-transition);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .print-option:hover {
+            border-color: var(--ED-General-color-accent-default);
+            background: var(--ED-General-color-accent-soft);
+            transform: translateY(-1px);
+            box-shadow: var(--lesson-card-shadow);
+        }
+        .print-option:has(input:checked) {
+            border-color: var(--ED-General-color-accent-default);
+            background: var(--ED-General-color-accent-soft);
+            box-shadow: 0 0 0 4px rgba(var(--ED-General-color-accent-rgb), 0.1);
+        }
+        .print-option input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--ED-General-color-border-hover);
+            border-radius: 6px;
+            flex-shrink: 0;
+            cursor: pointer;
+            position: relative;
+            background: var(--ED-General-color-surface);
+            transition: all var(--lesson-transition);
+        }
+        .print-option input[type="checkbox"]:checked {
+            background: var(--ED-General-color-accent-default);
+            border-color: var(--ED-General-color-accent-default);
+        }
+        .print-option input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 11px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .print-option-label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ED-General-color-text-primary);
+            flex-shrink: 0;
+        }
+        .print-option-desc {
+            font-size: 0.82rem;
+            color: var(--ED-General-color-text-tertiary);
+            margin-left: auto;
+            text-align: right;
+            line-height: 1.3;
+        }
+        [dir="rtl"] .print-option-desc {
+            margin-left: 0;
+            margin-right: auto;
+            text-align: left;
+        }
+        .print-modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .print-modal-cancel {
+            padding: 0.7rem 1.6rem;
+            border-radius: 25px;
+            border: 2px solid var(--ED-General-color-border);
+            background: transparent;
+            color: var(--ED-General-color-text-secondary);
+            cursor: pointer;
+            font-weight: 650;
+            font-size: 0.95rem;
+            transition: all var(--lesson-transition);
+            font-family: var(--ED-General-font-stack);
+        }
+        .print-modal-cancel:hover {
+            border-color: var(--ED-General-color-border-hover);
+            background: var(--ED-General-color-bg-secondary);
+            color: var(--ED-General-color-text-primary);
+        }
+        .print-modal-confirm {
+            padding: 0.7rem 1.8rem;
+            border-radius: 25px;
+            border: none;
+            background: var(--lesson-accent-gradient);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all var(--lesson-transition);
+            box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
+            font-family: var(--ED-General-font-stack);
+            letter-spacing: 0.01em;
+        }
+        .print-modal-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.45);
+            opacity: 0.94;
+        }
+        .print-modal-confirm:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(var(--ED-General-color-accent-rgb), 0.25);
+        }
+
+        /* Responsive modal */
+        @media (max-width: 520px) {
+            .print-modal-content {
+                padding: 1.4rem 1.2rem;
+                border-radius: 16px;
+                max-width: 95vw;
+            }
+            .print-modal-title {
+                font-size: 1.2rem;
+            }
+            .print-option {
+                padding: 0.7rem 0.8rem;
+                gap: 0.5rem;
+                border-radius: 10px;
+            }
+            .print-option-desc {
+                font-size: 0.72rem;
+            }
+            .print-option-label {
+                font-size: 0.9rem;
+            }
+            .print-modal-cancel,
+            .print-modal-confirm {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .print-modal-actions {
+                gap: 0.5rem;
+            }
+        }
+
         /* ══════════ RESPONSIVE ═══════════════════ */
         @media (max-width: 820px) {
             .lesson-container {
@@ -936,6 +1147,8 @@
                 background: #fff;
                 color: #000;
                 font-size: 11pt;
+                margin-top: 60px;
+                margin-bottom: 40px;
             }
             .lesson-container {
                 box-shadow: none;
@@ -953,9 +1166,31 @@
             header,
             footer,
             #header-container,
-            #footer-container {
+            #footer-container,
+            .ED-General-header,
+            .ED-General-footer,
+            .ED-General-offline-banner,
+            .ED-General-update-banner,
+            .btn-show-answer,
+            #enableNotifications,
+            #enablePeriodicSync,
+            #installBtn,
+            #themeToggle,
+            #langSelect,
+            #welcome-bar,
+            #connection-status,
+            #gallery-zoom-modal,
+            .gzm-controls,
+            #print-modal,
+            .print-modal-overlay {
                 display: none !important;
             }
+
+            /* Hide unselected sections during print */
+            .no-print-section {
+                display: none !important;
+            }
+
             .lesson-title {
                 font-size: 1.6rem;
                 color: #000;
@@ -1008,27 +1243,78 @@
                 color: #000;
                 text-decoration: underline;
             }
+
+            /* Show print-only header and footer */
+            #print-header,
+            #print-footer {
+                display: block !important;
+            }
+
+            /* Print header styles */
+            #print-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                border-bottom: 2px solid #000;
+                padding: 0.6rem 1.5rem;
+                background: #fff;
+                z-index: 10000;
+            }
+            .print-header-inner {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                font-size: 1.1rem;
+                font-weight: 700;
+            }
+            .print-header-inner img {
+                width: 28px;
+                height: 28px;
+            }
+
+            /* Print footer styles */
+            #print-footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                border-top: 1px solid #000;
+                padding: 0.4rem 1.5rem;
+                text-align: center;
+                background: #fff;
+                font-size: 0.85rem;
+                color: #333;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- PRINT HEADER (visible only when printing) -->
+    <div id="print-header" aria-hidden="true">
+        <div class="print-header-inner">
+            <img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">
+            <span class="print-title" data-i18n="printHeaderTitle">History & Geography Hub – Lesson</span>
+        </div>
+    </div>
+
     <header id="header-container"></header>
 
     <main>
         <div class="lesson-container">
 
-            <div class="lesson-module" data-i18n="moduleName">History / Module 1: The Cold War</div>
+            <div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">History / Module 1: The Cold War</div>
 
-            <h1 class="lesson-title" data-i18n="lessonTitleSample">The Cold War: Origins and Crises (1947-1962)</h1>
+            <h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">The Cold War: Origins and Crises (1947-1962)</h1>
 
             <!-- Introduction -->
-            <div class="lesson-intro" id="intro">
+            <div class="lesson-intro" id="intro" data-print-section="lesson">
                 <h2 class="section-title" data-i18n="sectionIntro">Introduction</h2>
                 <p data-i18n="introText">After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.</p>
             </div>
 
             <!-- Part I -->
-            <div class="lesson-part" id="part1">
+            <div class="lesson-part" id="part1" data-print-section="lesson">
                 <h2 class="section-title">
                     <span class="roman-number">I</span> <span data-i18n="sectionPart1">The Formation of Blocs</span>
                 </h2>
@@ -1037,7 +1323,7 @@
             </div>
 
             <!-- Part II -->
-            <div class="lesson-part" id="part2">
+            <div class="lesson-part" id="part2" data-print-section="lesson">
                 <h2 class="section-title">
                     <span class="roman-number">II</span> <span data-i18n="sectionPart2">Major Crises of the Cold War</span>
                 </h2>
@@ -1045,13 +1331,13 @@
             </div>
 
             <!-- Conclusion -->
-            <div class="lesson-conclusion" id="conclusion">
+            <div class="lesson-conclusion" id="conclusion" data-print-section="lesson">
                 <h2 class="section-title" data-i18n="sectionConclusion">Conclusion</h2>
                 <p data-i18n="conclusionText">The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.</p>
             </div>
 
             <!-- Definitions -->
-            <div class="lesson-section" id="definitions">
+            <div class="lesson-section" id="definitions" data-print-section="definitions">
                 <h2 class="section-title" data-i18n="sectionDefinitions">Definitions</h2>
 
                 <div class="definition-category key-locations">
@@ -1109,9 +1395,9 @@
                 </div>
             </div>
 
-            <div class="summary-box" data-i18n="summaryText">Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.</div>
+            <div class="summary-box" data-print-section="lesson" data-i18n="summaryText">Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.</div>
 
-            <div class="lesson-section" id="gallery">
+            <div class="lesson-section" id="gallery" data-print-section="gallery">
                 <h2 class="section-title" data-i18n="sectionGallery">🖼️ Gallery</h2>
                 <div class="gallery">
                     <img src="https://placehold.co/200x150?text=Cold+War+Map" alt="Cold War Map" data-i18n-alt="galleryAlt1" loading="lazy">
@@ -1124,7 +1410,7 @@
             </div>
 
             <div style="text-align:center; margin-top:2rem;">
-                <button class="print-button" onclick="window.print();" data-i18n="printButton">🖨️ Print / Save as PDF</button>
+                <button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ Print / Save as PDF</button>
             </div>
             <div style="text-align:center;">
                 <a href="HGH_y04sec_secLet_his_exercisess_mod1_lesson1_part1.html" class="go-link">
@@ -1134,7 +1420,41 @@
         </div>
     </main>
 
+    <!-- ══════════ PRINT SECTION SELECTION MODAL ══════════ -->
+    <div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+        <div class="print-modal-content">
+            <h3 class="print-modal-title" id="print-modal-title">Select Sections to Print</h3>
+            <p class="print-modal-subtitle">Choose one or more sections to include:</p>
+            <div class="print-modal-options">
+                <label class="print-option">
+                    <input type="checkbox" id="print-lesson" checked>
+                    <span class="print-option-label">📖 Lesson</span>
+                    <span class="print-option-desc">Introduction, parts, conclusion &amp; summary</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-definitions" checked>
+                    <span class="print-option-label">📚 Definitions</span>
+                    <span class="print-option-desc">Key terms, people, locations &amp; more</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-gallery" checked>
+                    <span class="print-option-label">🖼️ Gallery</span>
+                    <span class="print-option-desc">Images, videos &amp; links</span>
+                </label>
+            </div>
+            <div class="print-modal-actions">
+                <button class="print-modal-cancel" id="print-modal-cancel">Cancel</button>
+                <button class="print-modal-confirm" id="print-modal-confirm">🖨️ Print Selected</button>
+            </div>
+        </div>
+    </div>
+
     <footer id="footer-container"></footer>
+
+    <!-- PRINT FOOTER (visible only when printing) -->
+    <div id="print-footer" aria-hidden="true">
+        <span data-i18n="printFooterText">© History & Geography Hub</span>
+    </div>
 
     <script src="ED-general-translations-data.js"></script>
     <script src="ED-general-translation.js"></script>
@@ -1144,7 +1464,7 @@
     <script src="hgh-pwa.js"></script>
     <script src="hgh-analytics.js"></script>
     <script src="hgh-init.js"></script>
-
+    <script src="lesson-gallery-modal.js"></script>
     <script>
         const HGH_UI_TEXT_SHARED = {
             en: {
@@ -1458,6 +1778,8 @@
                 defYearBerlinBlockade: "Berlin Blockade – first major Cold War crisis.",
                 defYearCubanMissile: "Cuban Missile Crisis – peak of nuclear tension.",
                 printButton: "🖨️ Print / Save as PDF",
+                printHeaderTitle: "History & Geography Hub – Lesson",
+                printFooterText: "© History & Geography Hub",
                 galleryAlt1: "Cold War Map",
                 galleryAlt2: "Berlin Airlift",
                 galleryVideoTitle: "Short video about the Cold War",
@@ -1507,6 +1829,8 @@
                 defYearBerlinBlockade: "Blocus de Berlin – première grande crise de la Guerre froide.",
                 defYearCubanMissile: "Crise des missiles de Cuba – pic de tension nucléaire.",
                 printButton: "🖨️ Imprimer / Enregistrer en PDF",
+                printHeaderTitle: "History & Geography Hub – Leçon",
+                printFooterText: "© History & Geography Hub",
                 galleryAlt1: "Carte de la Guerre froide",
                 galleryAlt2: "Pont aérien de Berlin",
                 galleryVideoTitle: "Courte vidéo sur la Guerre froide",
@@ -1556,6 +1880,8 @@
                 defYearBerlinBlockade: "حصار برلين – أول أزمة كبرى في الحرب الباردة.",
                 defYearCubanMissile: "أزمة الصواريخ الكوبية – ذروة التوتر النووي.",
                 printButton: "🖨️ طباعة / حفظ بصيغة PDF",
+                printHeaderTitle: "History & Geography Hub – درس",
+                printFooterText: "© History & Geography Hub",
                 galleryAlt1: "خريطة الحرب الباردة",
                 galleryAlt2: "جسر برلين الجوي",
                 galleryVideoTitle: "فيديو قصير عن الحرب الباردة",
@@ -1750,6 +2076,118 @@
             window.addEventListener('languageChanged', () => {
                 const container = document.querySelector('.lesson-container');
                 if (container) wrapKeywords(container);
+            });
+        })();
+    </script>
+
+    <!-- ══════════ PRINT MODAL LOGIC ══════════ -->
+    <script>
+        (function() {
+            const modal = document.getElementById('print-modal');
+            const cancelBtn = document.getElementById('print-modal-cancel');
+            const confirmBtn = document.getElementById('print-modal-confirm');
+            const lessonCheckbox = document.getElementById('print-lesson');
+            const definitionsCheckbox = document.getElementById('print-definitions');
+            const galleryCheckbox = document.getElementById('print-gallery');
+
+            // Expose open function globally so the onclick on the print button can call it
+            window.openPrintModal = function() {
+                if (!modal) return;
+                // Reset all checkboxes to checked
+                if (lessonCheckbox) lessonCheckbox.checked = true;
+                if (definitionsCheckbox) definitionsCheckbox.checked = true;
+                if (galleryCheckbox) galleryCheckbox.checked = true;
+                modal.style.display = 'flex';
+                modal.setAttribute('aria-hidden', 'false');
+                // Focus the confirm button for keyboard accessibility
+                setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
+            };
+
+            function closePrintModal() {
+                if (!modal) return;
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            // Expose close function globally as well
+            window.closePrintModal = closePrintModal;
+
+            function handlePrintWithSections() {
+                const printLesson = lessonCheckbox ? lessonCheckbox.checked : true;
+                const printDefinitions = definitionsCheckbox ? definitionsCheckbox.checked : true;
+                const printGallery = galleryCheckbox ? galleryCheckbox.checked : true;
+
+                // If nothing selected, alert and return
+                if (!printLesson && !printDefinitions && !printGallery) {
+                    alert('Please select at least one section to print.');
+                    return;
+                }
+
+                // Add no-print-section class to unselected sections
+                const allSections = document.querySelectorAll('[data-print-section]');
+                allSections.forEach(el => {
+                    const section = el.getAttribute('data-print-section');
+                    if (section === 'lesson' && !printLesson) el.classList.add('no-print-section');
+                    if (section === 'definitions' && !printDefinitions) el.classList.add('no-print-section');
+                    if (section === 'gallery' && !printGallery) el.classList.add('no-print-section');
+                });
+
+                // Close the modal
+                closePrintModal();
+
+                // Small delay to let the modal close animation complete, then print
+                setTimeout(() => {
+                    window.print();
+
+                    // Clean up after print dialog (handles both print and cancel)
+                    function cleanup() {
+                        allSections.forEach(el => el.classList.remove('no-print-section'));
+                        window.removeEventListener('afterprint', cleanup);
+                    }
+                    window.addEventListener('afterprint', cleanup);
+
+                    // Fallback cleanup in case afterprint doesn't fire (some browsers)
+                    setTimeout(() => {
+                        allSections.forEach(el => el.classList.remove('no-print-section'));
+                    }, 2000);
+                }, 200);
+            }
+
+            // Event listeners
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', handlePrintWithSections);
+            }
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', closePrintModal);
+            }
+
+            // Close modal when clicking overlay (outside the content)
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closePrintModal();
+                    }
+                });
+            }
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                    closePrintModal();
+                }
+            });
+
+            // Handle Enter key on checkboxes to toggle them
+            const allCheckboxes = [lessonCheckbox, definitionsCheckbox, galleryCheckbox];
+            allCheckboxes.forEach(cb => {
+                if (cb) {
+                    cb.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            cb.checked = !cb.checked;
+                        }
+                    });
+                }
             });
         })();
     </script>
