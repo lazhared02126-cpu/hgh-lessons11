@@ -1,5 +1,5 @@
 // HGH Service Worker – cache & push
-const CACHE_NAME = 'hgh-cache-v20';
+const CACHE_NAME = 'hgh-cache-v21';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
