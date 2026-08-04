@@ -440,6 +440,22 @@
 			height: 28px;
 			}
 			
+  /* Keep bar chart backgrounds visible */
+  .ex3-bar,
+  .ex3-bar-usa,
+  .ex3-bar-ussr,
+  .ex3-bar-uk,
+  .ex3-bar-france {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;            /* older Firefox */
+  }
+
+  /* Optional: add a border so bars are still visible on pure B&W printers */
+  .ex3-bar {
+    border: 1px solid var(--ED-General-color-text-primary, #000);
+    box-sizing: border-box;
+  }
 			.print-footer-content {
 			display: block !important;
 			position: running(printFooter);
