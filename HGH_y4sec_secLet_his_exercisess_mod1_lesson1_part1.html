@@ -7,6 +7,7 @@
 		<link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
 		<link rel="manifest" href="/manifest.json">
 		<link rel="stylesheet" href="ED-general-common.css">
+		<link rel="stylesheet" href="hgh-exercices.css">
 		<style>
 			:root {
 			--ED-General-color-bg: #f5f1eb;
@@ -585,98 +586,88 @@
 				<h1 data-i18n="exerciseTitle">Exercises – The Cold War: Origins and Crises</h1>
 				
 				<!-- 1. Definitions -->
-				<div class="exercise-section">
-					<div class="question">
-						<span class="question-number">1.</span>
-						<span data-i18n="ex1Q">Define the following terms: Cold War, Iron Curtain.</span>
-					</div>
-					<button class="btn-show-answer" onclick="toggleAnswer('ex1answer', this)" data-i18n="showAnswer">Show Answer</button>
-					<div id="ex1answer" class="answer" data-i18n="ex1A">Cold War: state of political hostility between the USA and USSR without direct military conflict. Iron Curtain: the ideological and physical division of Europe after WWII.</div>
-				</div>
+				<!-- Exercise 1 – Type 1: Definitions -->
+<!-- Exercise 1 – Type 1: Definitions -->
+<div class="hgh-exercices-type1-section">
+  <div class="hgh-exercices-type1-question">
+    <span class="question-number">1.</span>
+    <span data-i18n="ex1Q">Define the following terms: Cold War, Iron Curtain.</span>
+  </div>
+  <button class="hgh-exercices-type1-button"
+          onclick="toggleAnswer('ex1answer', this)"
+          data-i18n="showAnswer">
+    💡 Show Answer
+  </button>
+  <div id="ex1answer" class="hgh-exercices-type1-answer">
+    <dl class="hgh-exercices-type1-definitions">
+      <dt data-i18n="ex1_def1_title">Cold War:</dt>
+      <dd data-i18n="ex1_def1_subtitle">state of political hostility between the USA and USSR without direct military conflict.</dd>
+      
+      <dt data-i18n="ex1_def2_title">Iron Curtain:</dt>
+      <dd data-i18n="ex1_def2_subtitle">the ideological and physical division of Europe after WWII.</dd>
+    </dl>
+  </div>
+</div>
 				
 				<!-- 2. Represent a document (image) -->
-				<div class="exercise-section">
-					<div class="question">
-						<span class="question-number">2.</span>
-						<span data-i18n="ex2Q">Look at the map below and represent the division of Europe after 1945.</span>
-					</div>
-					<img src="https://placehold.co/300x200?text=Postwar+Europe+Map" alt="Postwar Europe Map" class="ex2-img">
-					<button class="btn-show-answer" onclick="toggleAnswer('ex2answer', this)" data-i18n="showAnswer">Show Answer</button>
-					<div id="ex2answer" class="answer">
-						<img src="https://placehold.co/300x200?text=Divided+Europe+Answer+Map" alt="Divided Europe answer map" class="ex2-answer-img">
-						<span data-i18n="ex2A">The map shows a divided Europe: Western countries under American influence (Marshall Plan, NATO) and Eastern countries under Soviet control (Warsaw Pact).</span>
-					</div>
-				</div>
+				<!-- Exercise 2 – Type 2: Map / Document -->
+<div class="hgh-exercices-type2-section">
+  <div class="hgh-exercices-type2-question">
+    <span class="question-number">2.</span>
+    <span data-i18n="ex2Q">Look at the map below and represent the division of Europe after 1945.</span>
+  </div>
+
+  <img src="https://placehold.co/300x200?text=Postwar+Europe+Map"
+       alt="Postwar Europe Map"
+       class="hgh-exercices-type2-doc" />
+
+  <button class="hgh-exercices-type2-button"
+          onclick="toggleAnswer('ex2answer', this)"
+          data-i18n="showAnswer">
+    🗺️ Show Answer
+  </button>
+
+  <div id="ex2answer" class="hgh-exercices-type2-answer">
+    <img src="https://placehold.co/300x200?text=Divided+Europe+Answer+Map"
+         alt="Divided Europe answer map"
+         class="hgh-exercices-type2-answer-img" />
+    <p class="hgh-exercices-type2-answer-text" data-i18n="ex2A">
+      The map shows a divided Europe: Western countries under American influence (Marshall Plan, NATO) and Eastern countries under Soviet control (Warsaw Pact).
+    </p>
+  </div>
+</div>
 				
 				<!-- 3. Convert table data to a diagram -->
 				<!-- 3. Convert table data to a diagram -->
-				<div class="exercise-section">
-					<div class="question">
-						<span class="question-number">3.</span>
-						<span data-i18n="ex3Q">Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.</span>
-					</div>
-					<table class="ex3-table">
-						<tr>
-							<th data-i18n="ex3Q_table_country">Country</th>
-							<th data-i18n="ex3Q_table_spending">Spending (bn $)</th>
-						</tr>
-						<tr><td data-i18n="ex3Q_usa">USA</td><td>50</td></tr>
-						<tr><td data-i18n="ex3Q_ussr">USSR</td><td>40</td></tr>
-						<tr><td data-i18n="ex3Q_uk">UK</td><td>10</td></tr>
-						<tr><td data-i18n="ex3Q_france">France</td><td>8</td></tr>
-					</table>
-					<p class="ex3-table-source" data-i18n="ex3Q_source">Source: Cold War historical data</p>
-					<button class="btn-show-answer" onclick="toggleAnswer('ex3answer', this)" data-i18n="showAnswer">Show Answer</button>
-					<div id="ex3answer" class="answer">
-						<!-- Title -->
-						<h4 style="margin-top:0;" data-i18n="ex3A_title">Military Spending by Major Powers (Cold War era)</h4>
-						
-						<!-- Vertical column chart container (bars from bottom) -->
-						<div class="ex3-chart">
-							<!-- Y-axis scale (bottom-aligned with bars) -->
-							<div class="ex3-y-axis">
-								<span>50</span><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span>
-							</div>
-							<!-- USA column -->
-							<div class="ex3-col">
-								<span class="ex3-col-value">50</span>
-								<div class="ex3-bar ex3-bar-usa"></div>
-								<span class="ex3-col-name" data-i18n="ex3A_key_usa">USA</span>
-							</div>
-							<!-- USSR column -->
-							<div class="ex3-col">
-								<span class="ex3-col-value">40</span>
-								<div class="ex3-bar ex3-bar-ussr"></div>
-								<span class="ex3-col-name" data-i18n="ex3Q_key_ussr">USSR</span>
-							</div>
-							<!-- UK column -->
-							<div class="ex3-col">
-								<span class="ex3-col-value">10</span>
-								<div class="ex3-bar ex3-bar-uk"></div>
-								<span class="ex3-col-name" data-i18n="ex3Q_key_uk">UK</span>
-							</div>
-							<!-- France column -->
-							<div class="ex3-col">
-								<span class="ex3-col-value">8</span>
-								<div class="ex3-bar ex3-bar-france"></div>
-								<span class="ex3-col-name" data-i18n="ex3Q_key_france">France</span>
-							</div>
-						</div>
-						<!-- Source -->
-						<p class="ex3-source" data-i18n="ex3A_source">Source: Historical Cold War archives</p>
-						<!-- Scale description -->
-						<p class="ex3-scale" data-i18n="ex3A_scale">Scale: 0–50 billion USD; column height proportional to spending.</p>
-						
-						<!-- Key (colour legend) -->
-						<div class="ex3-key">
-							<span style="font-weight:600;" data-i18n="ex3A_key_label">Key:</span>
-							<span class="ex3-swatch ex3-swatch-usa"></span> <span data-i18n="ex3A_key_usa">USA</span>
-							<span class="ex3-swatch ex3-swatch-ussr"></span> <span data-i18n="ex3Q_key_ussr">USSR</span>
-							<span class="ex3-swatch ex3-swatch-uk"></span> <span data-i18n="ex3Q_key_uk">UK</span>
-							<span class="ex3-swatch ex3-swatch-france"></span> <span data-i18n="ex3Q_key_france">France</span>
-						</div>
-					</div>
-				</div>
+				<!-- Exercise 3 – Type 3: Table → Histogram -->
+<div class="type3-tabToHistogram-section">
+  <div class="type3-tabToHistogram-question">
+    <span class="question-number">3.</span>
+    <span data-i18n="ex3Q">Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.</span>
+  </div>
+
+  <table class="type3-tabToHistogram-table">
+    <tr>
+      <th data-i18n="ex3Q_table_country">Country</th>
+      <th data-i18n="ex3Q_table_spending">Spending (bn $)</th>
+    </tr>
+    <tr><td data-i18n="ex3Q_usa">USA</td><td>50</td></tr>
+    <tr><td data-i18n="ex3Q_ussr">USSR</td><td>40</td></tr>
+    <tr><td data-i18n="ex3Q_uk">UK</td><td>10</td></tr>
+    <tr><td data-i18n="ex3Q_france">France</td><td>8</td></tr>
+  </table>
+  <p class="type3-tabToHistogram-table-source" data-i18n="ex3Q_source">Source: Cold War historical data</p>
+
+  <button class="type3-tabToHistogram-button"
+          onclick="toggleAnswerForEx3(this)">
+    📊 Show Answer
+  </button>
+
+  <div id="ex3answer" class="type3-tabToHistogram-answer">
+    <!-- histogram will be injected here -->
+    <div id="ex3chartContainer"></div>
+  </div>
+</div>
 				
 				<!-- 4. Analyse / write a paragraph -->
 				<!-- 4. Analyse / write a paragraph -->
@@ -1117,7 +1108,11 @@
         exerciseTitle: "Exercises – The Cold War: Origins and Crises",
         showAnswer: "Show Answer",
         ex1Q: "Define the following terms: Cold War, Iron Curtain.",
-        ex1A: "Cold War: state of political hostility between the USA and USSR without direct military conflict. Iron Curtain: the ideological and physical division of Europe after WWII.",
+        // English
+ex1_def1_title: "Cold War:",
+ex1_def1_subtitle: "state of political hostility between the USA and USSR without direct military conflict.",
+ex1_def2_title: "Iron Curtain:",
+ex1_def2_subtitle: "the ideological and physical division of Europe after WWII.",
         ex2Q: "Look at the map below and represent the division of Europe after 1945.",
         ex2A: "The map shows a divided Europe: Western countries under American influence (Marshall Plan, NATO) and Eastern countries under Soviet control (Warsaw Pact).",
         ex3Q: "Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.",
@@ -1192,7 +1187,10 @@
         exerciseTitle: "Exercices – La Guerre Froide : Origines et Crises",
         showAnswer: "Afficher la réponse",
         ex1Q: "Définissez les termes suivants : Guerre froide, Rideau de fer.",
-        ex1A: "Guerre froide : état d'hostilité politique entre les États-Unis et l'URSS sans conflit militaire direct. Rideau de fer : division idéologique et physique de l'Europe après la Seconde Guerre mondiale.",
+ex1_def1_title: "Guerre froide :",
+ex1_def1_subtitle: "état d'hostilité politique entre les États-Unis et l'URSS sans conflit militaire direct.",
+ex1_def2_title: "Rideau de fer :",
+ex1_def2_subtitle: "la division idéologique et physique de l'Europe après la Seconde Guerre mondiale.",
         ex2Q: "Observez la carte ci-dessous et représentez la division de l'Europe après 1945.",
         ex2A: "La carte montre une Europe divisée : les pays occidentaux sous influence américaine (Plan Marshall, OTAN) et les pays orientaux sous contrôle soviétique (Pacte de Varsovie).",
         ex3Q: "Convertissez les données suivantes en un diagramme à barres : Dépenses militaires (milliards $) : USA 50, URSS 40, RU 10, France 8.",
@@ -1264,7 +1262,10 @@
         exerciseTitle: "تمارين – الحرب الباردة: الأصول والأزمات",
         showAnswer: "إظهار الإجابة",
         ex1Q: "عرّف المصطلحات التالية: الحرب الباردة، الستار الحديدي.",
-        ex1A: "الحرب الباردة: حالة من العداء السياسي بين الولايات المتحدة والاتحاد السوفياتي دون صراع عسكري مباشر. الستار الحديدي: التقسيم الإيديولوجي والمادي لأوروبا بعد الحرب العالمية الثانية.",
+ex1_def1_title: "الحرب الباردة:",
+ex1_def1_subtitle: "حالة من العداء السياسي بين الولايات المتحدة والاتحاد السوفيتي دون صراع عسكري مباشر.",
+ex1_def2_title: "الستار الحديدي:",
+ex1_def2_subtitle: "التقسيم الإيديولوجي والمادي لأوروبا بعد الحرب العالمية الثانية.",
         ex2Q: "انظر إلى الخريطة أدناه ومثّل تقسيم أوروبا بعد عام 1945.",
         ex2A: "تُظهر الخريطة أوروبا مقسمة: الدول الغربية تحت النفوذ الأمريكي (مشروع مارشال، الناتو) والدول الشرقية تحت السيطرة السوفياتية (حلف وارسو).",
         ex3Q: "حوّل البيانات التالية إلى مخطط بالأعمدة: الإنفاق العسكري (مليار دولار): الولايات المتحدة 50، الاتحاد السوفياتي 40، المملكة المتحدة 10، فرنسا 8.",
@@ -1348,6 +1349,117 @@
 					return false;
 				}
 			}
+			/**
+ * Build a histogram (bar chart) inside a container element.
+ *
+ * @param {Object} options
+ * @param {string} options.containerId   – ID of the empty <div> to fill
+ * @param {string} options.title         – chart title (i18n key or text)
+ * @param {Array}  options.data          – array of { label, value, labelKey?, valueFormatted? }
+ * @param {number} options.maxValue      – value corresponding to 200px bar height (y-axis max)
+ * @param {Array}  options.ySteps        – e.g. [50,40,30,20,10,0] for axis labels
+ * @param {string} options.source        – source text (i18n key or text)
+ * @param {string} options.scale         – scale description (i18n key or text)
+ * @param {string} options.keyLabel      – "Key:" label (i18n key or text)
+ */
+function buildHistogram(options) {
+  const container = document.getElementById(options.containerId);
+  if (!container) return;
+
+  const t = window.t || (k => k);   // translation function
+
+  // Clear container
+  container.innerHTML = '';
+
+  // ---- Title ----
+  const titleEl = document.createElement('h4');
+  titleEl.className = 'type3-tabToHistogram-chart-title';
+  titleEl.textContent = t(options.title);
+  container.appendChild(titleEl);
+
+  // ---- Chart ----
+  const chartDiv = document.createElement('div');
+  chartDiv.className = 'type3-tabToHistogram-chart';
+
+  // Y-axis scale
+  const yAxis = document.createElement('div');
+  yAxis.className = 'type3-tabToHistogram-y-axis';
+  options.ySteps.forEach(val => {
+    const span = document.createElement('span');
+    span.textContent = val;
+    yAxis.appendChild(span);
+  });
+  chartDiv.appendChild(yAxis);
+
+  // Bars
+  const maxBarHeight = 200; // px
+  options.data.forEach((item, index) => {
+    const col = document.createElement('div');
+    col.className = 'type3-tabToHistogram-col';
+
+    // Value above bar
+    const valSpan = document.createElement('span');
+    valSpan.className = 'type3-tabToHistogram-col-value';
+    valSpan.textContent = item.valueFormatted !== undefined ? item.valueFormatted : item.value;
+    col.appendChild(valSpan);
+
+    // Bar
+    const bar = document.createElement('div');
+    const heightPx = Math.round((item.value / options.maxValue) * maxBarHeight);
+    bar.className = 'type3-tabToHistogram-bar';
+    bar.classList.add('type3-tabToHistogram-bar--data' + (index + 1));
+    bar.style.height = heightPx + 'px';
+    col.appendChild(bar);
+
+    // Label
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'type3-tabToHistogram-col-name';
+    labelSpan.textContent = item.labelKey ? t(item.labelKey) : item.label;
+    col.appendChild(labelSpan);
+
+    chartDiv.appendChild(col);
+  });
+
+  container.appendChild(chartDiv);
+
+  // ---- Source ----
+  if (options.source) {
+    const src = document.createElement('p');
+    src.className = 'type3-tabToHistogram-source';
+    src.textContent = t(options.source);
+    container.appendChild(src);
+  }
+
+  // ---- Scale ----
+  if (options.scale) {
+    const scale = document.createElement('p');
+    scale.className = 'type3-tabToHistogram-scale';
+    scale.textContent = t(options.scale);
+    container.appendChild(scale);
+  }
+
+  // ---- Legend ----
+  if (options.keyLabel) {
+    const keyDiv = document.createElement('div');
+    keyDiv.className = 'type3-tabToHistogram-key';
+    const keyLabelSpan = document.createElement('span');
+    keyLabelSpan.className = 'type3-tabToHistogram-key-label';
+    keyLabelSpan.textContent = t(options.keyLabel);
+    keyDiv.appendChild(keyLabelSpan);
+
+    options.data.forEach((item, index) => {
+      const wrapper = document.createElement('span');
+      const swatch = document.createElement('span');
+      swatch.className = 'type3-tabToHistogram-swatch type3-tabToHistogram-swatch--data' + (index + 1);
+      wrapper.appendChild(swatch);
+      const textSpan = document.createElement('span');
+      textSpan.textContent = item.labelKey ? t(item.labelKey) : item.label;
+      wrapper.appendChild(textSpan);
+      keyDiv.appendChild(wrapper);
+    });
+    container.appendChild(keyDiv);
+  }
+}
 function drawTimeline() {
     const canvas = document.getElementById('ex6timelineCanvas');
     if (!canvas) return;
@@ -1508,7 +1620,45 @@ function drawTimeline() {
     ctx.textAlign = 'center';
     ctx.fillText(t('ex6_timeline_title'), displayWidth / 2, margin.top - 30);
 }
-			
+async function toggleAnswerForEx3(button) {
+  const answerDiv = document.getElementById('ex3answer');
+  if (!answerDiv) return;
+
+  if (answerDiv.classList.contains('visible')) {
+    answerDiv.classList.remove('visible');
+    return;
+  }
+
+  // ---- Authentication check (commented out) ----
+  const registered = await isUserRegistered();
+  // if (!registered) {
+  //   const t = window.t || ((k) => k);
+  //   alert(t('alertNotSigned') || 'You must sign in to view answers.');
+  //   return;
+  // }
+
+  // Show the answer
+  answerDiv.classList.add('visible');
+
+  // Build the histogram only once
+  if (!document.getElementById('ex3chartContainer').hasChildNodes()) {
+    buildHistogram({
+      containerId: 'ex3chartContainer',
+      title: 'ex3A_title',
+      data: [
+        { label: 'USA',   value: 50, labelKey: 'ex3A_key_usa',   valueFormatted: '50' },
+        { label: 'USSR',  value: 40, labelKey: 'ex3Q_key_ussr',  valueFormatted: '40' },
+        { label: 'UK',    value: 10, labelKey: 'ex3Q_key_uk',     valueFormatted: '10' },
+        { label: 'France', value: 8,  labelKey: 'ex3Q_key_france', valueFormatted: '8' }
+      ],
+      maxValue: 50,
+      ySteps: [50, 40, 30, 20, 10, 0],
+      source: 'ex3A_source',
+      scale: 'ex3A_scale',
+      keyLabel: 'ex3A_key_label'
+    });
+  }
+}			
 			async function toggleAnswer(answerId, button) {
 				const answerDiv = document.getElementById(answerId);
 				if (!answerDiv) return;
