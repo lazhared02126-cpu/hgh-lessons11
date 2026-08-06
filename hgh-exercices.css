@@ -482,7 +482,6 @@
 .type3-tabToHistogram-swatch--data6  { background: #f2994a; }
 .type3-tabToHistogram-swatch--data7  { background: #219653; }
 .type3-tabToHistogram-swatch--data8  { background: #eb5757; }
-
 /* Print preservation */
 @media print {
   .type3-tabToHistogram-bar {
@@ -490,5 +489,377 @@
     print-color-adjust: exact;
     border: 1px solid #000;
     box-sizing: border-box;
+  }
+}
+/* ───────────────────────────────────────────────
+   HGH EXERCISES – TYPE 4: Analyse & Write Paragraph
+   ─────────────────────────────────────────────── */
+.type4-analyseParagraph-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-surface);
+  border: 1px solid var(--ED-General-color-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.type4-analyseParagraph-section:hover {
+  box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
+  border-color: var(--ED-General-color-border-hover);
+}
+
+/* Question */
+.type4-analyseParagraph-question {
+  font-weight: 650;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--ED-General-color-text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.type4-analyseParagraph-question .question-number {
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Show‑answer button */
+.type4-analyseParagraph-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  border: none;
+  border-radius: 30px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
+  transition: all 0.2s;
+}
+.type4-analyseParagraph-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
+}
+
+/* Answer block */
+.type4-analyseParagraph-answer {
+  display: none;
+  margin-top: 1.4rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-bg-secondary);
+  border-radius: 18px;
+  border-left: 5px solid var(--ED-General-color-accent-default);
+  animation: type4FadeIn 0.3s ease-out;
+}
+.type4-analyseParagraph-answer.visible {
+  display: block;
+}
+@keyframes type4FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Part labels (e.g. "Analyse:", "Paragraph:") */
+.type4-analyseParagraph-label {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ED-General-color-text-on-accent);
+  background: var(--ED-General-color-accent-default);
+  padding: 0.25rem 0.9rem;
+  border-radius: 20px;
+  margin: 1.3rem 0 0.6rem;
+}
+.type4-analyseParagraph-label:first-child {
+  margin-top: 0;
+}
+
+/* Content block for bullet points or paragraph */
+.type4-analyseParagraph-content {
+  margin: 0 0 1.2rem 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ED-General-color-text-primary);
+  padding: 0.8rem 1.2rem;
+  background: var(--ED-General-color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--ED-General-color-border);
+  white-space: pre-line;
+}
+
+/* For bullet list styling inside content */
+.type4-analyseParagraph-content ul,
+.type4-analyseParagraph-content ol {
+  margin: 0.5rem 0 0.5rem 1.2rem;
+  padding: 0;
+}
+.type4-analyseParagraph-content li {
+  margin-bottom: 0.3rem;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .type4-analyseParagraph-section {
+    padding: 1.2rem;
+    border-radius: 16px;
+  }
+}
+/* ───────────────────────────────────────────────
+   HGH EXERCISES – TYPE 5: Write an Article
+   ─────────────────────────────────────────────── */
+.type5-articleWriting-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-surface);
+  border: 1px solid var(--ED-General-color-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.type5-articleWriting-section:hover {
+  box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
+  border-color: var(--ED-General-color-border-hover);
+}
+
+/* Question */
+.type5-articleWriting-question {
+  font-weight: 650;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--ED-General-color-text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.type5-articleWriting-question .question-number {
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Show‑answer button */
+.type5-articleWriting-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  border: none;
+  border-radius: 30px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
+  transition: all 0.2s;
+}
+.type5-articleWriting-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
+}
+
+/* Answer block */
+.type5-articleWriting-answer {
+  display: none;
+  margin-top: 1.4rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-bg-secondary);
+  border-radius: 18px;
+  border-left: 5px solid var(--ED-General-color-accent-default);
+  animation: type5FadeIn 0.3s ease-out;
+  line-height: 1.5;                /* ⬅ tighter lines */
+}
+.type5-articleWriting-answer.visible {
+  display: block;
+}
+@keyframes type5FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Part labels (Analyse, Plan, Production) */
+.type5-articleWriting-label {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ED-General-color-text-on-accent);
+  background: var(--ED-General-color-accent-default);
+  padding: 0.25rem 0.9rem;
+  border-radius: 20px;
+  margin: 1rem 0 0.5rem;
+}
+.type5-articleWriting-label:first-child {
+  margin-top: 0;
+}
+
+/* Content block (for Analyse text, Plan list, Production text) */
+.type5-articleWriting-content {
+  margin: 0 0 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.5;                /* tighter */
+  color: var(--ED-General-color-text-primary);
+  padding: 0.8rem 1.2rem;
+  background: var(--ED-General-color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--ED-General-color-border);
+}
+
+/* For lists inside content (Plan) */
+.type5-articleWriting-content ul,
+.type5-articleWriting-content ol {
+  margin: 0.3rem 0 0.3rem 1.2rem;
+  padding: 0;
+}
+.type5-articleWriting-content li {
+  margin-bottom: 0.2rem;
+}
+
+/* Article structure headings */
+.type5-articleWriting-title {
+  margin: 0.8rem 0 0.3rem;
+  font-weight: 750;
+  font-size: 1.15rem;
+}
+.type5-articleWriting-subtitle {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.type5-articleWriting-subsubtitle {
+  margin: 0.4rem 0 0.1rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Override tight margins inside Production container */
+.type5-articleWriting-content .type5-articleWriting-title:first-child {
+  margin-top: 0;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .type5-articleWriting-section {
+    padding: 1.2rem;
+    border-radius: 16px;
+  }
+}
+/* ───────────────────────────────────────────────
+   HGH EXERCISES – TYPE 6: Timeline (canvas)
+   ─────────────────────────────────────────────── */
+.type6-timeline-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-surface);
+  border: 1px solid var(--ED-General-color-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.type6-timeline-section:hover {
+  box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
+  border-color: var(--ED-General-color-border-hover);
+}
+
+/* Question */
+.type6-timeline-question {
+  font-weight: 650;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--ED-General-color-text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.type6-timeline-question .question-number {
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Show‑answer button */
+.type6-timeline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--ED-General-color-accent-default);
+  color: var(--ED-General-color-text-on-accent);
+  border: none;
+  border-radius: 30px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
+  transition: all 0.2s;
+}
+.type6-timeline-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
+}
+
+/* Answer block */
+.type6-timeline-answer {
+  display: none;
+  margin-top: 1.4rem;
+  padding: 1.5rem;
+  background: var(--ED-General-color-bg-secondary);
+  border-radius: 18px;
+  border-left: 5px solid var(--ED-General-color-accent-default);
+  animation: type6FadeIn 0.3s ease-out;
+}
+.type6-timeline-answer.visible {
+  display: block;
+}
+@keyframes type6FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Canvas container */
+.type6-timeline-canvas-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+.type6-timeline-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--ED-General-color-surface);
+  border: 1px solid var(--ED-General-color-border);
+}
+
+/* Fallback text (hidden) */
+.type6-timeline-fallback {
+  display: none;
+}
+
+@media print {
+  .type6-timeline-canvas {
+    background: #fff;
   }
 }

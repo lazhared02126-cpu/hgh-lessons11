@@ -367,56 +367,6 @@
 			font-size: 0.8rem;
 			color: var(--ED-General-color-text-tertiary);
 			}
-        /* ── NEW ANSWER PART STYLES ── */
-        .answer-part-label {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-top: 1rem;
-            display: block;
-            color: var(--ED-General-color-text-primary);
-        }
-        .answer-part-content {
-            margin: 0.5rem 0 1rem;
-            white-space: pre-line;
-        }
-        .answer-part-label:first-child {
-            margin-top: 0;
-        }
-/* ── Exercise 5 article structure ── */
-.ex5-article-title {
-    margin: 1rem 0 0.5rem 0;
-    font-weight: 700;
-    font-size: 1.15rem;
-}
-.ex5-article-subtitle {
-    margin: 0.8rem 0 0.3rem 0;
-    font-weight: 700;
-    font-size: 1.05rem;
-}
-.ex5-article-subsubtitle {
-    margin: 0.5rem 0 0.2rem 0;
-    font-weight: 700;
-    font-size: 1rem;
-}
-/* ── Exercise 6 canvas timeline ── */
-.ex6-canvas-container {
-    width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.ex6-canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    background: var(--ED-General-color-surface);
-}
-
-/* hidden fallback text */
-.ex6-text-timeline {
-    display: none;
-}
 			/* Image styles */
 			.ex2-img {
 			max-width: 100%;
@@ -658,10 +608,10 @@
   </table>
   <p class="type3-tabToHistogram-table-source" data-i18n="ex3Q_source">Source: Cold War historical data</p>
 
-  <button class="type3-tabToHistogram-button"
-          onclick="toggleAnswerForEx3(this)">
-    📊 Show Answer
-  </button>
+ <!--  <button class="type3-tabToHistogram-button" onclick="toggleAnswerForEx3(this)">
+  📊 <span data-i18n="showAnswer">Show Answer</span>
+</button> -->
+    <button class="type3-tabToHistogram-button" onclick="toggleAnswerForEx3(this)" data-i18n="showAnswer"> 📊 Show Answer</button>
 
   <div id="ex3answer" class="type3-tabToHistogram-answer">
     <!-- histogram will be injected here -->
@@ -672,94 +622,115 @@
 				<!-- 4. Analyse / write a paragraph -->
 				<!-- 4. Analyse / write a paragraph -->
 <!-- 4. Analyse / write a paragraph -->
-<div class="exercise-section">
-    <div class="question">
-        <span class="question-number">4.</span>
-        <span data-i18n="ex4Q">Analyse the causes of the Berlin Blockade (1948-1949) in one paragraph.</span>
+<!-- Exercise 4 – Type 4: Analyse & Write Paragraph -->
+<!-- Exercise 4 – Type 4: Analyse & Write Paragraph -->
+<div class="type4-analyseParagraph-section">
+  <div class="type4-analyseParagraph-question">
+    <span class="question-number">4.</span>
+    <span data-i18n="ex4Q">Analyse the causes of the Berlin Blockade (1948-1949) in one paragraph.</span>
+  </div>
+
+  <button class="type4-analyseParagraph-button"
+          onclick="toggleAnswer('ex4answer', this)">
+    📝 <span data-i18n="showAnswer">Show Answer</span>
+  </button>
+
+  <div id="ex4answer" class="type4-analyseParagraph-answer">
+    <span class="type4-analyseParagraph-label" data-i18n="ex4A_analyse_label">Analyse:</span>
+    <div class="type4-analyseParagraph-content" data-i18n="ex4A_analyse">
+      Causes of the Berlin Blockade:
+      - Introduction of a new currency in West Germany.
+      - Western Allies' refusal to allow the Soviets to control all of Berlin.
+      - The USSR aimed to force the Western powers out of Berlin.
+      - The Western Allies responded with the Berlin Airlift, demonstrating resolve.
     </div>
-    <button class="btn-show-answer" onclick="toggleAnswer('ex4answer', this)" data-i18n="showAnswer">Show Answer</button>
-    <div id="ex4answer" class="answer">
-        <strong class="answer-part-label" data-i18n="ex4A_analyse_label">Analyse:</strong>
-        <p class="answer-part-content" data-i18n="ex4A_analyse">
-            Causes of the Berlin Blockade:
-            - Introduction of a new currency in West Germany.
-            - Western Allies' refusal to allow the Soviets to control all of Berlin.
-            - The USSR aimed to force the Western powers out of Berlin.
-            - The Western Allies responded with the Berlin Airlift, demonstrating resolve.
-        </p>
-        <strong class="answer-part-label" data-i18n="ex4A_paragraph_label">Paragraph:</strong>
-        <p class="answer-part-content" data-i18n="ex4A_paragraph">
-            The Berlin Blockade was triggered by the introduction of a new currency in West Germany and the Western Allies’ refusal to allow the Soviets to control all of Berlin. The USSR hoped to force the West out, but the Western Allies responded with the Berlin Airlift, a successful display of resolve.
-        </p>
+
+    <span class="type4-analyseParagraph-label" data-i18n="ex4A_paragraph_label">Paragraph:</span>
+    <div class="type4-analyseParagraph-content" data-i18n="ex4A_paragraph">
+      The Berlin Blockade was triggered by the introduction of a new currency in West Germany and the Western Allies’ refusal to allow the Soviets to control all of Berlin. The USSR hoped to force the West out, but the Western Allies responded with the Berlin Airlift, a successful display of resolve.
     </div>
+  </div>
 </div>
 				
 				<!-- 5. Write an article -->
-<div class="exercise-section">
-    <div class="question">
-        <span class="question-number">5.</span>
-        <span data-i18n="ex5Q">Write a short article (150 words) on the impact of the Cuban Missile Crisis on US-Soviet relations.</span>
+<!-- Exercise 5 – Type 5: Write an Article -->
+<div class="type5-articleWriting-section">
+  <div class="type5-articleWriting-question">
+    <span class="question-number">5.</span>
+    <span data-i18n="ex5Q">Write a short article (150 words) on the impact of the Cuban Missile Crisis on US-Soviet relations.</span>
+  </div>
+
+  <button class="type5-articleWriting-button"
+          onclick="toggleAnswer('ex5answer', this)">
+    ✍️ <span data-i18n="showAnswer">Show Answer</span>
+  </button>
+
+  <div id="ex5answer" class="type5-articleWriting-answer">
+    <!-- Part: Analyse -->
+    <span class="type5-articleWriting-label" data-i18n="ex5A_analyse_label">Analyse:</span>
+    <div class="type5-articleWriting-content" data-i18n="ex5A_analyse">
+      The Cuban Missile Crisis brought the US and USSR to the brink of nuclear war. To understand its impact, analyse the immediate crisis management measures (hotline, test ban) and the long-term shift toward détente and arms control.
     </div>
-    <button class="btn-show-answer" onclick="toggleAnswer('ex5answer', this)" data-i18n="showAnswer">Show Answer</button>
-    <div id="ex5answer" class="answer">
-        <strong class="answer-part-label" data-i18n="ex5A_analyse_label">Analyse:</strong>
-        <p class="answer-part-content" data-i18n="ex5A_analyse">The Cuban Missile Crisis brought the US and USSR to the brink of nuclear war. To understand its impact, analyse the immediate crisis management measures (hotline, test ban) and the long-term shift toward détente and arms control.</p>
 
-        <strong class="answer-part-label" data-i18n="ex5A_plan_label">Plan:</strong>
-        <ul class="answer-part-content">
-            <li data-i18n="ex5A_plan_li1">Introduction: Present the crisis as the Cold War’s most dangerous moment.</li>
-            <li data-i18n="ex5A_plan_li2">Development: I. Crisis Management (Hotline, Test Ban Treaty); II. Towards Détente (Nuclear taboo, arms control legacy).</li>
-            <li data-i18n="ex5A_plan_li3">Conclusion: From brinkmanship to guarded cooperation.</li>
-        </ul>
-
-        <strong class="answer-part-label" data-i18n="ex5A_production_label">Production:</strong>
-        <div class="answer-part-content">
-            <h3 class="ex5-article-title" data-i18n="ex5A_production_h3_intro">Introduction</h3>
-            <p data-i18n="ex5A_production_p_intro">The Cuban Missile Crisis of October 1962 was the Cold War’s most perilous moment, bringing the United States and the Soviet Union to the edge of nuclear war. Its shock fundamentally transformed their adversarial relationship.</p>
-
-            <h3 class="ex5-article-title" data-i18n="ex5A_production_h3_dev">Development</h3>
-
-            <h4 class="ex5-article-subtitle" data-i18n="ex5A_production_h4_crisis">I. Crisis Management</h4>
-            <h5 class="ex5-article-subsubtitle" data-i18n="ex5A_production_h5_hotline">I.1. Hotline</h5>
-            <p data-i18n="ex5A_production_p_hotline">In 1963, the Washington-Moscow hotline was established, providing a direct teletype link to prevent misunderstandings during emergencies.</p>
-
-            <h5 class="ex5-article-subsubtitle" data-i18n="ex5A_production_h5_testban">I.2. Test Ban Treaty</h5>
-            <p data-i18n="ex5A_production_p_testban">The same year, the Limited Test Ban Treaty prohibited nuclear tests in the atmosphere, outer space, and underwater, signalling a new willingness to limit the arms race.</p>
-
-            <h4 class="ex5-article-subtitle" data-i18n="ex5A_production_h4_detente">II. Towards Détente</h4>
-            <h5 class="ex5-article-subsubtitle" data-i18n="ex5A_production_h5_taboo">II.1. Nuclear Taboo</h5>
-            <p data-i18n="ex5A_production_p_taboo">The brush with annihilation cemented mutual acceptance of mutually assured destruction, making deliberate nuclear confrontation taboo.</p>
-
-            <h5 class="ex5-article-subsubtitle" data-i18n="ex5A_production_h5_arms">II.2. Arms Control Legacy</h5>
-            <p data-i18n="ex5A_production_p_arms">This recognition later fostered the 1972 SALT I agreements and a permanent culture of superpower summitry.</p>
-
-            <h3 class="ex5-article-title" data-i18n="ex5A_production_h3_concl">Conclusion</h3>
-            <p data-i18n="ex5A_production_p_concl">Ultimately, the crisis replaced reckless brinkmanship with a framework of guarded cooperation, embedding arms control and crisis communication into the superpower rivalry for decades to come.</p>
-        </div>
+    <!-- Part: Plan -->
+    <span class="type5-articleWriting-label" data-i18n="ex5A_plan_label">Plan:</span>
+    <div class="type5-articleWriting-content">
+      <ul data-i18n="ex5A_plan_li1|ex5A_plan_li2|ex5A_plan_li3">
+        <li data-i18n="ex5A_plan_li1">Introduction: Present the crisis as the Cold War’s most dangerous moment.</li>
+        <li data-i18n="ex5A_plan_li2">Development: I. Crisis Management (Hotline, Test Ban Treaty); II. Towards Détente (Nuclear taboo, arms control legacy).</li>
+        <li data-i18n="ex5A_plan_li3">Conclusion: From brinkmanship to guarded cooperation.</li>
+      </ul>
     </div>
+
+    <!-- Part: Production -->
+    <span class="type5-articleWriting-label" data-i18n="ex5A_production_label">Production:</span>
+    <div class="type5-articleWriting-content">
+      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_intro">Introduction</h3>
+      <p data-i18n="ex5A_production_p_intro">The Cuban Missile Crisis of October 1962 was the Cold War’s most perilous moment, bringing the United States and the Soviet Union to the edge of nuclear war. Its shock fundamentally transformed their adversarial relationship.</p>
+
+      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_dev">Development</h3>
+
+      <h4 class="type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_crisis">I. Crisis Management</h4>
+      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_hotline">I.1. Hotline</h5>
+      <p data-i18n="ex5A_production_p_hotline">In 1963, the Washington-Moscow hotline was established, providing a direct teletype link to prevent misunderstandings during emergencies.</p>
+
+      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_testban">I.2. Test Ban Treaty</h5>
+      <p data-i18n="ex5A_production_p_testban">The same year, the Limited Test Ban Treaty prohibited nuclear tests in the atmosphere, outer space, and underwater, signalling a new willingness to limit the arms race.</p>
+
+      <h4 class="type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_detente">II. Towards Détente</h4>
+      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_taboo">II.1. Nuclear Taboo</h5>
+      <p data-i18n="ex5A_production_p_taboo">The brush with annihilation cemented mutual acceptance of mutually assured destruction, making deliberate nuclear confrontation taboo.</p>
+
+      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_arms">II.2. Arms Control Legacy</h5>
+      <p data-i18n="ex5A_production_p_arms">This recognition later fostered the 1972 SALT I agreements and a permanent culture of superpower summitry.</p>
+
+      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_concl">Conclusion</h3>
+      <p data-i18n="ex5A_production_p_concl">Ultimately, the crisis replaced reckless brinkmanship with a framework of guarded cooperation, embedding arms control and crisis communication into the superpower rivalry for decades to come.</p>
+    </div>
+  </div>
 </div>
 				
 				<!-- 6. Create a timeline -->
-				<div class="exercise-section">
-    <div class="question">
-        <span class="question-number">6.</span>
-        <span data-i18n="ex6Q">Create a timeline of the following events: Yalta Conference (Feb 1945), Truman Doctrine (Mar 1947), Berlin Blockade (Jun 1948), NATO founded (Apr 1949), Warsaw Pact (May 1955), Cuban Missile Crisis (Oct 1962).</span>
+				<!-- Exercise 6 – Type 6: Timeline -->
+<div class="type6-timeline-section">
+  <div class="type6-timeline-question">
+    <span class="question-number">6.</span>
+    <span data-i18n="ex6Q">Create a timeline of the following events: Yalta Conference (Feb 1945), Truman Doctrine (Mar 1947), Berlin Blockade (Jun 1948), NATO founded (Apr 1949), Warsaw Pact (May 1955), Cuban Missile Crisis (Oct 1962).</span>
+  </div>
+
+  <button class="type6-timeline-button"
+          onclick="toggleTimelineAnswer(this)">
+    🕰️ <span data-i18n="showAnswer">Show Answer</span>
+  </button>
+
+  <div id="ex6answer" class="type6-timeline-answer">
+    <div class="type6-timeline-canvas-container">
+      <canvas id="ex6timelineCanvas" class="type6-timeline-canvas" width="850" height="280" aria-hidden="true"></canvas>
     </div>
-    <button class="btn-show-answer" onclick="toggleAnswer('ex6answer', this)" data-i18n="showAnswer">Show Answer</button>
-    <div id="ex6answer" class="answer">
-        <div class="ex6-canvas-container">
-            <canvas id="ex6timelineCanvas" class="ex6-canvas" width="850" height="280" aria-hidden="true"></canvas>
-        </div>
-        <p class="ex6-text-timeline" data-i18n="ex6A">
-            Timeline:
-            1945: Yalta Conference
-            1947: Truman Doctrine
-            1948: Berlin Blockade begins
-            1949: NATO founded
-            1955: Warsaw Pact formed
-            1962: Cuban Missile Crisis
-        </p>
-    </div>
+    <p class="type6-timeline-fallback" data-i18n="ex6A">
+      Timeline: 1945: Yalta Conference …
+    </p>
+  </div>
 </div>
 				
 				<!-- Print button -->
@@ -776,30 +747,30 @@
 		
 		<!-- PRINT SELECTION MODAL -->
 		<div id="print-modal" class="print-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
-			<div class="print-modal-content">
-				<h3 class="print-modal-title" id="print-modal-title">Print Options</h3>
-				<p class="print-modal-subtitle">Choose how you want to print the exercise:</p>
-				<div class="print-modal-options">
-					<label class="print-option" id="option-questions-only">
-						<input type="radio" name="printOption" value="questions-only" checked>
-						<span class="print-option-label">📝 Questions Only</span>
-						<span class="print-option-desc">Print without answers</span>
-					</label>
-					<label class="print-option" id="option-with-answers">
-						<input type="radio" name="printOption" value="with-answers">
-						<span class="print-option-label">✅ Questions with Answers</span>
-						<span class="print-option-desc">Answers will be shown (requires sign‑in)</span>
-					</label>
-				</div>
-				<div id="auth-warning">
-					⚠️ You must be signed in to print with answers.
-				</div>
-				<div class="print-modal-actions">
-					<button class="print-modal-cancel" id="print-modal-cancel">Cancel</button>
-					<button class="print-modal-confirm" id="print-modal-confirm">🖨️ Print</button>
-				</div>
-			</div>
-		</div>
+  <div class="print-modal-content">
+    <h3 class="print-modal-title" id="print-modal-title" data-i18n="printModalTitle">Print Options</h3>
+    <p class="print-modal-subtitle" data-i18n="printModalSubtitle">Choose how you want to print the exercise:</p>
+    <div class="print-modal-options">
+      <label class="print-option" id="option-questions-only">
+        <input type="radio" name="printOption" value="questions-only" checked>
+        <span class="print-option-label" data-i18n="printOptionQuestionsOnly">📝 Questions Only</span>
+        <span class="print-option-desc" data-i18n="printOptionQuestionsOnlyDesc">Print without answers</span>
+      </label>
+      <label class="print-option" id="option-with-answers">
+        <input type="radio" name="printOption" value="with-answers">
+        <span class="print-option-label" data-i18n="printOptionWithAnswers">✅ Questions with Answers</span>
+        <span class="print-option-desc" data-i18n="printOptionWithAnswersDesc">Answers will be shown (requires sign‑in)</span>
+      </label>
+    </div>
+    <div id="auth-warning" data-i18n="authWarningPrint">
+      ⚠️ You must be signed in to print with answers.
+    </div>
+    <div class="print-modal-actions">
+      <button class="print-modal-cancel" id="print-modal-cancel" data-i18n="printModalCancel">Cancel</button>
+      <button class="print-modal-confirm" id="print-modal-confirm" data-i18n="printModalConfirm">🖨️ Print</button>
+    </div>
+  </div>
+</div>
 		
 		<footer id="footer-container"></footer>
 		
@@ -825,6 +796,15 @@
 					exercisePageTitle: "Exercise",
 					goToExercise: "Go to Exercise",
 					goToLesson: "Go to Lesson",
+"printModalTitle": "Print Options",
+"printModalSubtitle": "Choose how you want to print the exercise:",
+"printOptionQuestionsOnly": "📝 Questions Only",
+"printOptionQuestionsOnlyDesc": "Print without answers",
+"printOptionWithAnswers": "✅ Questions with Answers",
+"printOptionWithAnswersDesc": "Answers will be shown (requires sign‑in)",
+"authWarningPrint": "⚠️ You must be signed in to print with answers.",
+"printModalCancel": "Cancel",
+"printModalConfirm": "🖨️ Print",
 					welcomeMessage: "Welcome to History & Geography Hub",
 					onlineStatus: "Online",
 					offlineStatus: "Offline",
@@ -920,6 +900,15 @@
 					exercisePageTitle: "Exercice",
 					goToExercise: "Aller à l'exercice",
 					goToLesson: "Aller à la leçon",
+"printModalTitle": "Options d'impression",
+"printModalSubtitle": "Choisissez comment imprimer l'exercice :",
+"printOptionQuestionsOnly": "📝 Questions uniquement",
+"printOptionQuestionsOnlyDesc": "Imprimer sans les réponses",
+"printOptionWithAnswers": "✅ Questions avec réponses",
+"printOptionWithAnswersDesc": "Les réponses seront affichées (connexion requise)",
+"authWarningPrint": "⚠️ Vous devez être connecté pour imprimer avec les réponses.",
+"printModalCancel": "Annuler",
+"printModalConfirm": "🖨️ Imprimer",
 					welcomeMessage: "Bienvenue sur History & Geography Hub",
 					onlineStatus: "En ligne",
 					offlineStatus: "Hors ligne",
@@ -1012,6 +1001,15 @@
 					exercisePageTitle: "تمرين",
 					goToExercise: "الذهاب إلى التمرين",
 					goToLesson: "الذهاب إلى الدرس",
+"printModalTitle": "خيارات الطباعة",
+"printModalSubtitle": "اختر كيفية طباعة التمرين:",
+"printOptionQuestionsOnly": "📝 الأسئلة فقط",
+"printOptionQuestionsOnlyDesc": "طباعة بدون إجابات",
+"printOptionWithAnswers": "✅ الأسئلة مع الإجابات",
+"printOptionWithAnswersDesc": "ستظهر الإجابات (يتطلب تسجيل الدخول)",
+"authWarningPrint": "⚠️ يجب عليك تسجيل الدخول للطباعة مع الإجابات.",
+"printModalCancel": "إلغاء",
+"printModalConfirm": "🖨️ طباعة",
 					welcomeMessage: "مرحبًا بك في مركز التاريخ والجغرافيا",
 					onlineStatus: "متصل",
 					offlineStatus: "غير متصل",
@@ -1176,6 +1174,9 @@ ex1_def2_subtitle: "the ideological and physical division of Europe after WWII."
         ex6_event_warsaw_sub: "May 1955",
         ex6_event_cuba_label: "Cuban Missile Crisis",
         ex6_event_cuba_sub: "Oct 1962",
+		years: "years",
+scale: "Scale",
+yearsAbbr: "yrs",
         // general
         printButton: "🖨️ Print / Save as PDF",
         printHeaderTitle: "History & Geography Hub – Exercise",
@@ -1252,6 +1253,9 @@ ex1_def2_subtitle: "la division idéologique et physique de l'Europe après la S
         ex6_event_warsaw_sub: "Mai 1955",
         ex6_event_cuba_label: "Crise des missiles de Cuba",
         ex6_event_cuba_sub: "Oct. 1962",
+years: "ans",
+scale: "Échelle",
+yearsAbbr: "a",
         printButton: "🖨️ Imprimer / Enregistrer en PDF",
         printHeaderTitle: "History & Geography Hub – Exercice",
         printFooterText: "© History & Geography Hub",
@@ -1327,6 +1331,9 @@ ex1_def2_subtitle: "التقسيم الإيديولوجي والمادي لأو�
         ex6_event_warsaw_sub: "مايو 1955",
         ex6_event_cuba_label: "أزمة الصواريخ الكوبية",
         ex6_event_cuba_sub: "أكتوبر 1962",
+years: "سنوات",
+scale: "مقياس",
+yearsAbbr: "س",
         printButton: "🖨️ طباعة / حفظ بصيغة PDF",
         printHeaderTitle: "History & Geography Hub – تمرين",
         printFooterText: "© History & Geography Hub",
@@ -1460,165 +1467,198 @@ function buildHistogram(options) {
     container.appendChild(keyDiv);
   }
 }
-function drawTimeline() {
-    const canvas = document.getElementById('ex6timelineCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+/**
+ * Draw a modular timeline on a canvas.
+ *
+ * @param {Object} config
+ * @param {string} config.containerId   – ID of the canvas element
+ * @param {string} config.titleKey      – i18n key for the timeline title
+ * @param {Array}  config.events       – array of { year, labelKey, subKey }
+ * @param {number} config.startYear    – timeline start year
+ * @param {number} config.endYear      – timeline end year
+ * @param {Array}  config.scaleYears   – array of years to show on scale (e.g. [1945,1950,1955,1960])
+ */
+function drawTimelineType6(config) {
+  const canvas = document.getElementById(config.containerId);
+  if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) {
-        requestAnimationFrame(drawTimeline);
-        return;
-    }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
-    const displayWidth = rect.width;
-    const displayHeight = rect.height;
-    if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
-        canvas.width = displayWidth * dpr;
-        canvas.height = displayHeight * dpr;
-        ctx.scale(dpr, dpr);
-        canvas.style.width = displayWidth + 'px';
-        canvas.style.height = displayHeight + 'px';
-    }
+  const t = window.t || ((k) => k);
 
-    ctx.clearRect(0, 0, displayWidth, displayHeight);
+  // ---- Prepare canvas for high DPI ----
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) {
+    requestAnimationFrame(() => drawTimelineType6(config));
+    return;
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const displayWidth = rect.width;
+  const displayHeight = rect.height || 320;   // slightly taller for scale bar
+  if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
+    canvas.width = displayWidth * dpr;
+    canvas.height = displayHeight * dpr;
+    ctx.scale(dpr, dpr);
+    canvas.style.width = displayWidth + 'px';
+    canvas.style.height = displayHeight + 'px';
+  }
 
-    // ---- theme colours ----
-    const style = getComputedStyle(document.documentElement);
-    const textColor = style.getPropertyValue('--ED-General-color-text-primary').trim() || '#1e293b';
-    const secondaryColor = style.getPropertyValue('--ED-General-color-text-secondary').trim() || '#5a6c7d';
-    const accentColor = style.getPropertyValue('--ED-General-color-accent-default').trim() || '#4a7fd9';
-    const bgColor = style.getPropertyValue('--ED-General-color-surface').trim() || '#ffffff';
+  ctx.clearRect(0, 0, displayWidth, displayHeight);
 
-    // ---- i18n helper ----
-    const t = window.t || ((k) => k);
+  // ---- Theme colours ----
+  const style = getComputedStyle(document.documentElement);
+  const textColor = style.getPropertyValue('--ED-General-color-text-primary').trim() || '#1e293b';
+  const secondaryColor = style.getPropertyValue('--ED-General-color-text-secondary').trim() || '#5a6c7d';
+  const accentColor = style.getPropertyValue('--ED-General-color-accent-default').trim() || '#4a7fd9';
+  const bgColor = style.getPropertyValue('--ED-General-color-surface').trim() || '#ffffff';
 
-    // ---- layout constants ----
-    const margin = { top: 60, right: 50, bottom: 70, left: 50 };
-    const arrowY = margin.top + 30;          // vertical centre of the arrow shaft
-    const arrowThickness = 5;                // bold shaft
-    const arrowHeadLength = 24;
-    const arrowHeadHalfWidth = 14;
-    const tickSize = 14;
+  // ---- RTL detection ----
+  const isRTL = getComputedStyle(document.documentElement).direction === 'rtl';
 
-    const shaftStartX = margin.left;
-    const shaftEndX = displayWidth - margin.right - arrowHeadLength;
-    const totalShaftWidth = shaftEndX - shaftStartX;
+  // ---- Layout constants ----
+  const margin = { top: 60, right: 60, bottom: 90, left: 60 };   // increased bottom for scale bar
+  const arrowY = margin.top + 20;
+  const arrowThickness = 2;
+  const arrowHeadLength = 20;
+  const arrowHeadHalfWidth = 10;
+  const tickSize = 8;
 
-    // time span
-    const startYear = 1945;
-    const endYear = 1962;
-    const yearSpan = endYear - startYear;
+  let shaftStartX = margin.left;
+  let shaftEndX = displayWidth - margin.right - arrowHeadLength;
+  if (isRTL) {
+    shaftStartX = displayWidth - margin.right;
+    shaftEndX = margin.left + arrowHeadLength;
+  }
 
-    // ---- event data (with translation keys) ----
-    const events = [
-        { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
-        { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
-        { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
-        { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
-        { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
-        { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
-    ];
+  const totalShaftWidth = Math.abs(shaftEndX - shaftStartX);
+  const yearSpan = config.endYear - config.startYear;
 
-    // ---- background ----
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, displayWidth, displayHeight);
+  // ---- Background ----
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, displayWidth, displayHeight);
 
-    // ---- draw thick arrow shaft =======> ----
-    // upper and lower parallel lines to create a "double‑line" shaft
-    const shaftGap = 4; // distance between the two parallel lines
-    const shaftTopY = arrowY - shaftGap;
-    const shaftBottomY = arrowY + shaftGap;
+  // ---- Thin arrow shaft ----
+  ctx.beginPath();
+  ctx.moveTo(shaftStartX, arrowY);
+  ctx.lineTo(shaftEndX, arrowY);
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = arrowThickness;
+  ctx.stroke();
 
-    // upper line
+  // ---- Arrow head ----
+  const headTipX = isRTL ? shaftEndX - arrowHeadLength : shaftEndX + arrowHeadLength;
+  const headBaseX = shaftEndX;
+  ctx.beginPath();
+  ctx.moveTo(headTipX, arrowY);
+  ctx.lineTo(headBaseX, arrowY - arrowHeadHalfWidth);
+  ctx.lineTo(headBaseX, arrowY + arrowHeadHalfWidth);
+  ctx.closePath();
+  ctx.fillStyle = accentColor;
+  ctx.fill();
+
+  // ---- Event ticks & labels ----
+  const events = config.events;
+  events.forEach(ev => {
+    const ratio = (ev.year - config.startYear) / yearSpan;
+    const x = isRTL ? (shaftStartX - ratio * totalShaftWidth) : (shaftStartX + ratio * totalShaftWidth);
+
     ctx.beginPath();
-    ctx.moveTo(shaftStartX, shaftTopY);
-    ctx.lineTo(shaftEndX, shaftTopY);
+    ctx.moveTo(x, arrowY - tickSize);
+    ctx.lineTo(x, arrowY + tickSize);
     ctx.strokeStyle = accentColor;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // lower line
     ctx.beginPath();
-    ctx.moveTo(shaftStartX, shaftBottomY);
-    ctx.lineTo(shaftEndX, shaftBottomY);
-    ctx.stroke();
-
-    // fill the space between them to make a solid thick arrow
-    ctx.beginPath();
-    ctx.moveTo(shaftStartX, shaftTopY);
-    ctx.lineTo(shaftEndX, shaftTopY);
-    ctx.lineTo(shaftEndX, shaftBottomY);
-    ctx.lineTo(shaftStartX, shaftBottomY);
-    ctx.closePath();
-    ctx.fillStyle = accentColor;
-    ctx.globalAlpha = 0.15;   // subtle fill
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    // ---- arrow head (large triangle) ----
-    const headTipX = shaftEndX + arrowHeadLength;
-    const headBaseX = shaftEndX;
-    ctx.beginPath();
-    ctx.moveTo(headTipX, arrowY);                         // tip
-    ctx.lineTo(headBaseX, arrowY - arrowHeadHalfWidth);  // top wing
-    ctx.lineTo(headBaseX, arrowY + arrowHeadHalfWidth);  // bottom wing
-    ctx.closePath();
+    ctx.arc(x, arrowY, 5, 0, 2 * Math.PI);
     ctx.fillStyle = accentColor;
     ctx.fill();
 
-    // ---- tick marks and event labels ----
-    events.forEach(ev => {
-        const x = shaftStartX + ((ev.year - startYear) / yearSpan) * totalShaftWidth;
-
-        // tick mark (vertical through the arrow)
-        ctx.beginPath();
-        ctx.moveTo(x, arrowY - tickSize);
-        ctx.lineTo(x, arrowY + tickSize);
-        ctx.strokeStyle = accentColor;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // dot on the arrow centre
-        ctx.beginPath();
-        ctx.arc(x, arrowY, 6, 0, 2 * Math.PI);
-        ctx.fillStyle = accentColor;
-        ctx.fill();
-
-        // year label below tick
-        const fontSizeYear = Math.max(12, 13 * displayWidth / 850);
-        ctx.font = `bold ${fontSizeYear}px var(--ED-General-font-stack, sans-serif)`;
-        ctx.fillStyle = textColor;
-        ctx.textAlign = 'center';
-        ctx.fillText(ev.year, x, arrowY + tickSize + 18);
-
-        // event label (rotated slightly)
-        ctx.save();
-        ctx.translate(x, arrowY + tickSize + 30);
-        ctx.rotate(-0.35);
-        const fontSizeLabel = Math.max(10, 11 * displayWidth / 850);
-        ctx.font = `${fontSizeLabel}px var(--ED-General-font-stack, sans-serif)`;
-        ctx.fillStyle = secondaryColor;
-        ctx.textAlign = 'right';
-        ctx.fillText(t(ev.labelKey), 0, 0);
-        ctx.restore();
-
-        // sub‑date (no rotation, below)
-        const fontSizeSub = Math.max(9, 10 * displayWidth / 850);
-        ctx.font = `${fontSizeSub}px var(--ED-General-font-stack, sans-serif)`;
-        ctx.fillStyle = secondaryColor;
-        ctx.textAlign = 'center';
-        ctx.fillText(t(ev.subKey), x, arrowY + tickSize + 55);
-    });
-
-    // ---- title ----
-    const fontSizeTitle = Math.max(14, 16 * displayWidth / 850);
-    ctx.font = `bold ${fontSizeTitle}px var(--ED-General-font-stack, sans-serif)`;
+    const fontSizeYear = Math.max(11, 12 * displayWidth / 850);
+    ctx.font = `bold ${fontSizeYear}px var(--ED-General-font-stack, sans-serif)`;
     ctx.fillStyle = textColor;
     ctx.textAlign = 'center';
-    ctx.fillText(t('ex6_timeline_title'), displayWidth / 2, margin.top - 30);
+    ctx.fillText(ev.year, x, arrowY - tickSize - 6);
+
+    ctx.save();
+    ctx.translate(x, arrowY - tickSize - 18);
+    const angle = isRTL ? 0.35 : -0.35;
+    ctx.rotate(angle);
+    const fontSizeLabel = Math.max(9, 10 * displayWidth / 850);
+    ctx.font = `${fontSizeLabel}px var(--ED-General-font-stack, sans-serif)`;
+    ctx.fillStyle = secondaryColor;
+    ctx.textAlign = isRTL ? 'left' : 'right';
+    ctx.fillText(t(ev.labelKey), 0, 0);
+    ctx.restore();
+
+    const fontSizeSub = Math.max(8, 9 * displayWidth / 850);
+    ctx.font = `${fontSizeSub}px var(--ED-General-font-stack, sans-serif)`;
+    ctx.fillStyle = secondaryColor;
+    ctx.textAlign = 'center';
+    ctx.fillText(t(ev.subKey), x, arrowY + tickSize + 14);
+  });
+
+  // ---- SCALE BAR (n years / segment) ----
+  // Choose a nice round number of years that gives a bar length between 80-140px
+  let bestYears = 5;
+  for (const years of [1, 2, 5, 10, 20, 50]) {
+    const pix = (years / yearSpan) * totalShaftWidth;
+    if (pix >= 60 && pix <= 160) {
+      bestYears = years;
+      break;
+    }
+  }
+  const barWidth = (bestYears / yearSpan) * totalShaftWidth;
+  const scaleY = arrowY + 65;                          // vertical position of scale bar
+  const scaleBarHeight = 4;                            // thickness of the bar
+  const scaleTickHeight = 8;
+
+  // Draw a horizontal line from shaftStartX to shaftStartX + barWidth (adjust for RTL)
+  let scaleStartX = shaftStartX;
+  let scaleEndX = isRTL ? shaftStartX - barWidth : shaftStartX + barWidth;
+
+  // Draw the scale bar (filled rectangle)
+  ctx.fillStyle = secondaryColor;
+  ctx.fillRect(scaleStartX, scaleY - scaleBarHeight/2, barWidth, scaleBarHeight);
+
+  // Draw end ticks
+  ctx.beginPath();
+  ctx.moveTo(scaleStartX, scaleY - scaleTickHeight/2);
+  ctx.lineTo(scaleStartX, scaleY + scaleTickHeight/2);
+  ctx.strokeStyle = secondaryColor;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(scaleEndX, scaleY - scaleTickHeight/2);
+  ctx.lineTo(scaleEndX, scaleY + scaleTickHeight/2);
+  ctx.stroke();
+
+  // Label "0" at start
+  const fontSizeScale = Math.max(9, 10 * displayWidth / 850);
+  ctx.font = `${fontSizeScale}px var(--ED-General-font-stack, sans-serif)`;
+  ctx.fillStyle = secondaryColor;
+  ctx.textAlign = 'center';
+  ctx.fillText('0', scaleStartX, scaleY - 10);
+
+  // Label with the number of years at the end
+  ctx.fillText(bestYears + ' ' + t('years'), scaleEndX, scaleY - 10);
+
+  // Optional "Scale" label next to the bar
+  // We'll place it to the left of the scaleStartX (or right if RTL)
+  const scaleLabelX = isRTL ? scaleEndX - 40 : scaleStartX - 40;
+  ctx.font = `italic ${fontSizeScale}px var(--ED-General-font-stack, sans-serif)`;
+  ctx.fillStyle = secondaryColor;
+  ctx.textAlign = isRTL ? 'left' : 'right';
+  ctx.fillText(t('scale') + ':', scaleLabelX, scaleY + 4);
+
+  // ---- Title ----
+  const fontSizeTitle = Math.max(14, 16 * displayWidth / 850);
+  ctx.font = `bold ${fontSizeTitle}px var(--ED-General-font-stack, sans-serif)`;
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(t(config.titleKey), displayWidth / 2, margin.top - 30);
 }
 async function toggleAnswerForEx3(button) {
   const answerDiv = document.getElementById('ex3answer');
@@ -1659,6 +1699,41 @@ async function toggleAnswerForEx3(button) {
     });
   }
 }			
+function toggleTimelineAnswer(button) {
+  const answerDiv = document.getElementById('ex6answer');
+  if (!answerDiv) return;
+
+  if (answerDiv.classList.contains('visible')) {
+    answerDiv.classList.remove('visible');
+    return;
+  }
+
+  // Optional: authentication check here (commented as in previous types)
+  // const registered = await isUserRegistered();
+  // if (!registered) { … }
+
+  answerDiv.classList.add('visible');
+
+  // Draw timeline only once
+  if (!document.getElementById('ex6timelineCanvas').__timelineDrawn) {
+    drawTimelineType6({
+      containerId: 'ex6timelineCanvas',
+      titleKey: 'ex6_timeline_title',
+      events: [
+        { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
+        { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
+        { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
+        { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
+        { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
+        { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
+      ],
+      startYear: 1945,
+      endYear: 1962,
+      scaleYears: [1945, 1950, 1955, 1960]
+    });
+    document.getElementById('ex6timelineCanvas').__timelineDrawn = true;
+  }
+}
 			async function toggleAnswer(answerId, button) {
 				const answerDiv = document.getElementById(answerId);
 				if (!answerDiv) return;
@@ -1690,21 +1765,27 @@ async function toggleAnswerForEx3(button) {
 			const authWarning = document.getElementById('auth-warning');
 			
 			window.openPrintModal = async function() {
-				if (!modal) return;
-				const registered = await isUserRegistered();
-				radioQuestionsOnly.checked = true;
-				radioWithAnswers.checked = false;
-				if (registered) {
-					optionWithAnswersLabel.classList.remove('disabled-option');
-					authWarning.style.display = 'none';
-					} else {
-					optionWithAnswersLabel.classList.add('disabled-option');
-					authWarning.style.display = 'block';
-				}
-				modal.style.display = 'flex';
-				modal.setAttribute('aria-hidden', 'false');
-				setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
-			};
+  if (!modal) return;
+  const registered = await isUserRegistered();
+  radioQuestionsOnly.checked = true;
+  radioWithAnswers.checked = false;
+
+  const t = window.t || ((k) => k);   // translation function
+
+  if (registered) {
+    optionWithAnswersLabel.classList.remove('disabled-option');
+    authWarning.style.display = 'none';
+  } else {
+    optionWithAnswersLabel.classList.add('disabled-option');
+    authWarning.style.display = 'block';
+    // Ensure the warning text is translated (the element has data-i18n but may not have been updated)
+    authWarning.textContent = '⚠️ ' + t('authWarningPrint');
+  }
+
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+  setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
+};
 			
 			function closePrintModal() {
 				if (!modal) return;
