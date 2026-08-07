@@ -9,508 +9,430 @@
 		<link rel="stylesheet" href="ED-general-common.css">
 		<link rel="stylesheet" href="hgh-exercices.css">
 		<style>
-			:root {
-			--ED-General-color-bg: #f5f1eb;
-			--ED-General-color-bg-secondary: #ede7df;
-			--ED-General-color-surface: #ffffff;
-			--ED-General-color-surface-hover: #fafaf8;
-			--ED-General-color-text-primary: #1e293b;
-			--ED-General-color-text-secondary: #5a6c7d;
-			--ED-General-color-text-tertiary: #8b9aab;
-			--ED-General-color-border: #e2dcd4;
-			--ED-General-color-border-hover: #cbc3b8;
-			--ED-General-color-shadow-rgb: 60, 50, 40;
-			--ED-General-color-accent-default: #4a7fd9;
-			--ED-General-color-accent-light: #e8f1fb;
-			--ED-General-color-accent-soft: #f0f5fc;
-			--ED-General-color-header-gradient-start: #fefdfb;
-			--ED-General-color-header-gradient-mid1: #faf8f4;
-			--ED-General-color-header-gradient-mid2: #f6f3ee;
-			--ED-General-color-header-gradient-end: #f2efe8;
-			--ED-General-color-header-accent-gradient-stop: rgba(180,160,140,0.5);
-			--ED-General-color-accent-rgb: 74,127,217;
-			--ED-General-color-icon-sun: #e8a840;
-			--ED-General-color-icon-moon: #7b8cb0;
-			--ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
-			--ED-General-color-icon-moon-glow: rgba(122,143,176,0.35);
-			--ED-General-color-text-on-accent: #ffffff;
-			--ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
-			--ED-General-transition-speed: 0.3s;
-			}
-			[data-theme="dark"] {
-			--ED-General-color-bg: #171a20;
-			--ED-General-color-bg-secondary: #1e2129;
-			--ED-General-color-surface: #23262f;
-			--ED-General-color-surface-hover: #2a2e38;
-			--ED-General-color-text-primary: #e2e4ea;
-			--ED-General-color-text-secondary: #b0b5c2;
-			--ED-General-color-text-tertiary: #7d8494;
-			--ED-General-color-border: #32353e;
-			--ED-General-color-border-hover: #454952;
-			--ED-General-color-shadow-rgb: 0,0,0;
-			--ED-General-color-accent-default: #7aafff;
-			--ED-General-color-accent-light: #1e2d45;
-			--ED-General-color-accent-soft: #1a2535;
-			--ED-General-color-header-gradient-start: #1f222d;
-			--ED-General-color-header-gradient-mid1: #1c1f29;
-			--ED-General-color-header-gradient-mid2: #191c24;
-			--ED-General-color-header-gradient-end: #171a20;
-			--ED-General-color-header-accent-gradient-stop: rgba(160,175,200,0.4);
-			--ED-General-color-accent-rgb: 122,175,255;
-			--ED-General-color-icon-sun: #e8a840;
-			--ED-General-color-icon-moon: #c4d0f0;
-			--ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
-			--ED-General-color-icon-moon-glow: rgba(180,195,235,0.35);
-			--ED-General-color-text-on-accent: #12151c;
-			}
-			[dir="rtl"] {
-			direction: rtl;
-			text-align: right;
-			}
-			body {
-			margin: 0;
-			font-family: var(--ED-General-font-stack);
-			background-color: var(--ED-General-color-bg);
-			color: var(--ED-General-color-text-primary);
-			}
-			#welcome-bar {
-			font-size: 0.9rem;
-			}
-			#welcome-avatar-img {
-			max-width: 32px;
-			max-height: 32px;
-			}
-			.exercise-container {
-			font-family: "Times New Roman", Times, "Georgia", "Merriweather", serif;
-			max-width: 900px;
-			margin: 2rem auto;
-			padding: 2rem;
-			background: var(--ED-General-color-surface);
-			border-radius: 16px;
-			border: 1px solid var(--ED-General-color-border);
-			}
-			.exercise-section {
-			margin-bottom: 2rem;
-			padding: 1rem;
-			background: var(--ED-General-color-bg-secondary);
-			border-radius: 12px;
-			}
-			.question {
-			font-weight: bold;
-			margin-bottom: 0.5rem;
-			}
-			.question-number {
-			display: inline;
-			font-weight: 800;
-			margin-right: 0.25rem;
-			}
-			[dir="rtl"] .question-number {
-			margin-right: 0;
-			margin-left: 0.25rem;
-			}
-			.answer {
-			display: none;
-			margin-top: 0.5rem;
-			padding: 0.8rem;
-			background: var(--ED-General-color-surface);
-			border-radius: 8px;
-			border: 1px solid var(--ED-General-color-accent-light);
-			}
-			.answer.visible {
-			display: block;
-			}
-			.btn-show-answer, .print-button {
-			display: inline-block;
-			margin-top: 0.5rem;
-			padding: 0.4rem 0.8rem;
-			background: var(--ED-General-color-accent-default);
-			color: #fff;
-			border: none;
-			border-radius: 8px;
-			cursor: pointer;
-			font-weight: bold;
-			}
-			.print-button {
-			display: block;
-			width: fit-content;
-			margin: 2rem auto 0;
-			padding: 0.6rem 1.2rem;
-			}
-			
-			/* ── PRINT MODAL ──────────────────────────── */
-			.print-modal-overlay {
-			position: fixed;
-			top: 0; left: 0; right: 0; bottom: 0;
-			background: rgba(0,0,0,0.55);
-			backdrop-filter: blur(6px);
-			-webkit-backdrop-filter: blur(6px);
-			z-index: 99999;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			animation: pmFadeIn 0.25s ease-out;
-			padding: 1rem;
-			}
-			@keyframes pmFadeIn {
-			from { opacity: 0; } to { opacity: 1; }
-			}
-			.print-modal-content {
-			background: var(--ED-General-color-surface);
-			border-radius: 20px;
-			padding: 2rem 2.2rem;
-			max-width: 480px;
-			width: 100%;
-			box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-			border: 1px solid var(--ED-General-color-border);
-			animation: pmSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-			}
-			@keyframes pmSlideUp {
-			from { transform: translateY(30px); opacity: 0; }
-			to { transform: translateY(0); opacity: 1; }
-			}
-			.print-modal-title {
-			margin: 0 0 0.3rem 0;
-			font-size: 1.4rem;
-			font-weight: 750;
-			}
-			.print-modal-subtitle {
-			margin: 0 0 1.5rem 0;
-			font-size: 0.9rem;
-			color: var(--ED-General-color-text-tertiary);
-			}
-			.print-modal-options {
-			display: flex;
-			flex-direction: column;
-			gap: 0.75rem;
-			margin-bottom: 1.8rem;
-			}
-			.print-option {
-			display: flex;
-			align-items: center;
-			gap: 0.75rem;
-			padding: 0.9rem 1.1rem;
-			border-radius: 14px;
-			cursor: pointer;
-			border: 2px solid var(--ED-General-color-border);
-			background: var(--ED-General-color-bg-secondary);
-			transition: all 0.2s ease;
-			user-select: none;
-			}
-			.print-option.disabled-option {
-			opacity: 0.5;
-			pointer-events: none;
-			background: var(--ED-General-color-bg-secondary);
-			border-color: var(--ED-General-color-border);
-			}
-			.print-option:not(.disabled-option):hover {
-			border-color: var(--ED-General-color-accent-default);
-			background: var(--ED-General-color-accent-soft);
-			}
-			.print-option:has(input:checked) {
-			border-color: var(--ED-General-color-accent-default);
-			background: var(--ED-General-color-accent-soft);
-			box-shadow: 0 0 0 4px rgba(var(--ED-General-color-accent-rgb), 0.1);
-			}
-			.print-option input[type="radio"] {
-			appearance: none;
-			-webkit-appearance: none;
-			width: 22px; height: 22px;
-			border: 2px solid var(--ED-General-color-border-hover);
-			border-radius: 50%;
-			flex-shrink: 0;
-			cursor: pointer;
-			background: var(--ED-General-color-surface);
-			}
-			.print-option input[type="radio"]:checked {
-			background: var(--ED-General-color-accent-default);
-			border-color: var(--ED-General-color-accent-default);
-			}
-			.print-option input[type="radio"]:checked::after {
-			content: '';
-			position: absolute;
-			left: 6px; top: 6px;
-			width: 6px; height: 6px;
-			background: #fff;
-			border-radius: 50%;
-			}
-			.print-option-label {
-			font-weight: 700;
-			font-size: 1rem;
-			}
-			.print-option-desc {
-			font-size: 0.82rem;
-			color: var(--ED-General-color-text-tertiary);
-			margin-left: auto;
-			}
-			[dir="rtl"] .print-option-desc {
-			margin-left: 0; margin-right: auto;
-			}
-			.print-modal-actions {
-			display: flex;
-			gap: 0.8rem;
-			justify-content: flex-end;
-			}
-			.print-modal-cancel, .print-modal-confirm {
-			padding: 0.7rem 1.6rem;
-			border-radius: 25px;
-			font-weight: 650;
-			font-size: 0.95rem;
-			cursor: pointer;
-			}
-			.print-modal-cancel {
-			background: transparent;
-			border: 2px solid var(--ED-General-color-border);
-			color: var(--ED-General-color-text-secondary);
-			}
-			.print-modal-confirm {
-			background: linear-gradient(135deg, #4a7fd9, #3b6dc5);
-			color: #fff;
-			border: none;
-			box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
-			}
-			
-			/* ── PRINT‑ONLY HEADER / FOOTER (hidden on screen) ── */
-			.print-header-content, .print-footer-content {
-			display: none;
-			}
-			
-			/* ── NEW UTILITY CLASSES (replaces inline styles) ── */
-			/* Chart styles */
-			.ex3-chart {
-			margin: 1.2rem 0;
-			display: flex;
-			align-items: flex-end;
-			gap: 1.5rem;
-			padding-left: 0.5rem;
-			}
-			.ex3-y-axis {
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-			height: 200px;
-			min-width: 30px;
-			text-align: right;
-			font-size: 0.8rem;
-			color: var(--ED-General-color-text-secondary);
-			}
-			.ex3-col {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: flex-end;
-			height: 240px;
-			}
-			.ex3-col-value {
-			font-size: 0.85rem;
-			font-weight: 600;
-			}
-			.ex3-bar {
-			width: 45px;
-			border-radius: 6px 6px 0 0;
-			}
-			.ex3-bar-usa {
-			height: 200px;
-			background: #4a7fd9;
-			}
-			.ex3-bar-ussr {
-			height: 160px;
-			background: #e8734a;
-			}
-			.ex3-bar-uk {
-			height: 40px;
-			background: #5ba85a;
-			}
-			.ex3-bar-france {
-			height: 32px;
-			background: #f2c94c;
-			}
-			.ex3-col-name {
-			margin-top: 0.3rem;
-			font-size: 0.85rem;
-			font-weight: 600;
-			}
-			.ex3-source {
-			font-size: 0.85rem;
-			color: var(--ED-General-color-text-tertiary);
-			}
-			.ex3-scale {
-			font-size: 0.85rem;
-			}
-			.ex3-key {
-			margin-top: 0.8rem;
-			}
-			.ex3-swatch {
-			display: inline-block;
-			width: 12px;
-			height: 12px;
-			margin-left: 0.5rem;
-			border-radius: 2px;
-			}
-			.ex3-swatch-usa {
-			background: #4a7fd9;
-			}
-			.ex3-swatch-ussr {
-			background: #e8734a;
-			}
-			.ex3-swatch-uk {
-			background: #5ba85a;
-			}
-			.ex3-swatch-france {
-			background: #f2c94c;
-			}
-			.ex3-table {
-			border-collapse: collapse;
-			width: 100%;
-			margin-bottom: 0.25rem;
-			}
-			.ex3-table-source {
-			font-size: 0.8rem;
-			color: var(--ED-General-color-text-tertiary);
-			}
-			/* Image styles */
-			.ex2-img {
-			max-width: 100%;
-			border-radius: 8px;
-			}
-			.ex2-answer-img {
-			max-width: 100%;
-			border-radius: 8px;
-			margin-bottom: 0.5rem;
-			}
-			/* Link / layout */
-			.go-link-container {
-			text-align: center;
-			margin-top: 1.5rem;
-			}
-			.go-link {
-			text-decoration: none;
-			display: inline-block;
-			padding: 0.5rem 1rem;
-			background: var(--ED-General-color-bg-secondary);
-			border-radius: 8px;
-			}
-			/* Hidden elements */
-			.hidden-old-print {
-			display: none;
-			}
-			#auth-warning {
-			display: none;
-			color: var(--ED-General-color-text-secondary);
-			font-size: 0.85rem;
-			margin-bottom: 1rem;
-			}
-			/* Print modal default hidden via CSS (JS will override inline) */
-			#print-modal {
-			display: none;
-			}
-			
-			/* ══════════ PRINT STYLES (running elements) ══════════ */
-			@media print {
-			/* Define the page margins and running elements */
-			@page {
-			margin-top: 80px;
-			margin-bottom: 60px;
-			@top-center {
-			content: element(printHeader);
-			}
-			@bottom-center {
-			content: element(printFooter);
-			}
-			}
-			
-			/* Make the header and footer containers visible and assign them to running positions */
-			.print-header-content {
-			display: block !important;
-			position: running(printHeader);
-			text-align: left;
-			border-bottom: 2px solid #000;
-			padding: 0.6rem 1.5rem;
-			background: #fff;
-			font-size: 1.1rem;
-			font-weight: 700;
-			width: 100%;
-			box-sizing: border-box;
-			}
-			.print-header-content .print-header-inner {
-			display: flex;
-			align-items: center;
-			gap: 0.6rem;
-			}
-			.print-header-content img {
-			width: 28px;
-			height: 28px;
-			}
-			
-  /* Keep bar chart backgrounds visible */
-  .ex3-bar,
-  .ex3-bar-usa,
-  .ex3-bar-ussr,
-  .ex3-bar-uk,
-  .ex3-bar-france {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    color-adjust: exact;            /* older Firefox */
+  :root {
+    --ED-General-color-bg: #f5f1eb;
+    --ED-General-color-bg-secondary: #ede7df;
+    --ED-General-color-surface: #ffffff;
+    --ED-General-color-surface-hover: #fafaf8;
+    --ED-General-color-text-primary: #1e293b;
+    --ED-General-color-text-secondary: #5a6c7d;
+    --ED-General-color-text-tertiary: #8b9aab;
+    --ED-General-color-border: #e2dcd4;
+    --ED-General-color-border-hover: #cbc3b8;
+    --ED-General-color-shadow-rgb: 60, 50, 40;
+    --ED-General-color-accent-default: #4a7fd9;
+    --ED-General-color-accent-light: #e8f1fb;
+    --ED-General-color-accent-soft: #f0f5fc;
+    --ED-General-color-header-gradient-start: #fefdfb;
+    --ED-General-color-header-gradient-mid1: #faf8f4;
+    --ED-General-color-header-gradient-mid2: #f6f3ee;
+    --ED-General-color-header-gradient-end: #f2efe8;
+    --ED-General-color-header-accent-gradient-stop: rgba(180,160,140,0.5);
+    --ED-General-color-accent-rgb: 74,127,217;
+    --ED-General-color-icon-sun: #e8a840;
+    --ED-General-color-icon-moon: #7b8cb0;
+    --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
+    --ED-General-color-icon-moon-glow: rgba(122,143,176,0.35);
+    --ED-General-color-text-on-accent: #ffffff;
+    --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+    --ED-General-transition-speed: 0.3s;
+  }
+  [data-theme="dark"] {
+    --ED-General-color-bg: #171a20;
+    --ED-General-color-bg-secondary: #1e2129;
+    --ED-General-color-surface: #23262f;
+    --ED-General-color-surface-hover: #2a2e38;
+    --ED-General-color-text-primary: #e2e4ea;
+    --ED-General-color-text-secondary: #b0b5c2;
+    --ED-General-color-text-tertiary: #7d8494;
+    --ED-General-color-border: #32353e;
+    --ED-General-color-border-hover: #454952;
+    --ED-General-color-shadow-rgb: 0,0,0;
+    --ED-General-color-accent-default: #7aafff;
+    --ED-General-color-accent-light: #1e2d45;
+    --ED-General-color-accent-soft: #1a2535;
+    --ED-General-color-header-gradient-start: #1f222d;
+    --ED-General-color-header-gradient-mid1: #1c1f29;
+    --ED-General-color-header-gradient-mid2: #191c24;
+    --ED-General-color-header-gradient-end: #171a20;
+    --ED-General-color-header-accent-gradient-stop: rgba(160,175,200,0.4);
+    --ED-General-color-accent-rgb: 122,175,255;
+    --ED-General-color-icon-sun: #e8a840;
+    --ED-General-color-icon-moon: #c4d0f0;
+    --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);
+    --ED-General-color-icon-moon-glow: rgba(180,195,235,0.35);
+    --ED-General-color-text-on-accent: #12151c;
+  }
+  [dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+  body {
+    margin: 0;
+    font-family: var(--ED-General-font-stack);
+    background-color: var(--ED-General-color-bg);
+    color: var(--ED-General-color-text-primary);
+  }
+  #welcome-bar {
+    font-size: 0.9rem;
+  }
+  #welcome-avatar-img {
+    max-width: 32px;
+    max-height: 32px;
   }
 
-  /* Optional: add a border so bars are still visible on pure B&W printers */
-  .ex3-bar {
-    border: 1px solid var(--ED-General-color-text-primary, #000);
+  /* Main container – still in use */
+  .exercise-container {
+    font-family: "Times New Roman", Times, "Georgia", "Merriweather", serif;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--ED-General-color-surface);
+    border-radius: 16px;
+    border: 1px solid var(--ED-General-color-border);
+  }
+
+  /* Print button */
+  .print-button {
+    display: block;
+    width: fit-content;
+    margin: 2rem auto 0;
+    padding: 0.6rem 1.2rem;
+    background: var(--ED-General-color-accent-default);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Go to Lesson link */
+  .go-link-container {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  .go-link {
+    text-decoration: none;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--ED-General-color-bg-secondary);
+    border-radius: 8px;
+  }
+
+  /* Hidden old print containers */
+  .hidden-old-print {
+    display: none;
+  }
+
+  /* Auth warning in print modal */
+  #auth-warning {
+    display: none;
+    color: var(--ED-General-color-text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Print modal (initial state hidden) */
+  #print-modal {
+    display: none;
+  }
+
+  /* ══════ PRINT MODAL STYLES ══════ */
+  .print-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pmFadeIn 0.25s ease-out;
+    padding: 1rem;
+  }
+  @keyframes pmFadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .print-modal-content {
+    background: var(--ED-General-color-surface);
+    border-radius: 20px;
+    padding: 2rem 2.2rem;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border: 1px solid var(--ED-General-color-border);
+    animation: pmSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes pmSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .print-modal-title {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.4rem;
+    font-weight: 750;
+  }
+  .print-modal-subtitle {
+    margin: 0 0 1.5rem 0;
+    font-size: 0.9rem;
+    color: var(--ED-General-color-text-tertiary);
+  }
+  .print-modal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.8rem;
+  }
+  .print-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    border: 2px solid var(--ED-General-color-border);
+    background: var(--ED-General-color-bg-secondary);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .print-option.disabled-option {
+    opacity: 0.5;
+    pointer-events: none;
+    background: var(--ED-General-color-bg-secondary);
+    border-color: var(--ED-General-color-border);
+  }
+  .print-option:not(.disabled-option):hover {
+    border-color: var(--ED-General-color-accent-default);
+    background: var(--ED-General-color-accent-soft);
+  }
+  .print-option:has(input:checked) {
+    border-color: var(--ED-General-color-accent-default);
+    background: var(--ED-General-color-accent-soft);
+    box-shadow: 0 0 0 4px rgba(var(--ED-General-color-accent-rgb), 0.1);
+  }
+  .print-option input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border: 2px solid var(--ED-General-color-border-hover);
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+    background: var(--ED-General-color-surface);
+  }
+  .print-option input[type="radio"]:checked {
+    background: var(--ED-General-color-accent-default);
+    border-color: var(--ED-General-color-accent-default);
+  }
+  .print-option input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px; top: 6px;
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .print-option-label {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .print-option-desc {
+    font-size: 0.82rem;
+    color: var(--ED-General-color-text-tertiary);
+    margin-left: auto;
+  }
+  [dir="rtl"] .print-option-desc {
+    margin-left: 0; margin-right: auto;
+  }
+  .print-modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+  }
+  .print-modal-cancel, .print-modal-confirm {
+    padding: 0.7rem 1.6rem;
+    border-radius: 25px;
+    font-weight: 650;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-modal-cancel {
+    background: transparent;
+    border: 2px solid var(--ED-General-color-border);
+    color: var(--ED-General-color-text-secondary);
+  }
+  .print-modal-confirm {
+    background: linear-gradient(135deg, #4a7fd9, #3b6dc5);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
+  }
+
+  /* ══════ PRINT‑ONLY HEADER / FOOTER (hidden on screen) ══════ */
+  .print-header-content, .print-footer-content {
+    display: none;
+  }
+
+  /* ══════════ PRINT STYLES (running elements) ══════════ */
+ @media print {
+  /* ── Reset ALL CSS variables to light/print-safe values ── */
+  :root, [data-theme="dark"] {
+    --ED-General-color-bg: #ffffff;
+    --ED-General-color-bg-secondary: #f5f5f5;
+    --ED-General-color-surface: #ffffff;
+    --ED-General-color-surface-hover: #fafafa;
+    --ED-General-color-text-primary: #000000;
+    --ED-General-color-text-secondary: #333333;
+    --ED-General-color-text-tertiary: #666666;
+    --ED-General-color-border: #cccccc;
+    --ED-General-color-border-hover: #999999;
+    --ED-General-color-accent-default: #1a1a1a;
+    --ED-General-color-accent-light: #e8e8e8;
+    --ED-General-color-accent-soft: #f0f0f0;
+    --ED-General-color-accent-rgb: 26, 26, 26;
+    --ED-General-color-text-on-accent: #ffffff;
+    --ED-General-color-shadow-rgb: 0, 0, 0;
+  }
+
+  @page {
+    margin-top: 80px;
+    margin-bottom: 60px;
+    @top-center {
+      content: element(printHeader);
+    }
+    @bottom-center {
+      content: element(printFooter);
+    }
+  }
+
+  .print-header-content {
+    display: block !important;
+    position: running(printHeader);
+    text-align: left;
+    border-bottom: 2px solid #000;
+    padding: 0.6rem 1.5rem;
+    background: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 100%;
     box-sizing: border-box;
   }
-			.print-footer-content {
-			display: block !important;
-			position: running(printFooter);
-			text-align: center;
-			border-top: 1px solid #000;
-			padding: 0.4rem 1.5rem;
-			background: #fff;
-			font-size: 0.85rem;
-			color: #333;
-			width: 100%;
-			box-sizing: border-box;
-			}
-			
-			/* Hide the old fixed‑position header/footer */
-			#print-header, #print-footer {
-			display: none !important;
-			}
-			
-			body {
-			background: #fff;
-			color: #000;
-			font-size: 11pt;
-			margin: 0;
-			}
-			.exercise-container {
-			box-shadow: none;
-			border: 1px solid #ccc;
-			margin: 0;
-			padding: 1.5rem;
-			border-radius: 0;
-			max-width: 100%;
-			}
-			.print-button, .btn-show-answer, .go-link,
-			header, footer, #header-container, #footer-container,
-			.ED-General-header, .ED-General-footer,
-			.ED-General-offline-banner, .ED-General-update-banner,
-			#enableNotifications, #enablePeriodicSync, #installBtn,
-			#themeToggle, #langSelect, #welcome-bar, #connection-status,
-			#gallery-zoom-modal, .gzm-controls,
-			#print-modal, .print-modal-overlay {
-			display: none !important;
-			}
-			.answer.visible {
-			display: block;
-			}
-			.answer {
-			display: none;
-			}
-			a {
-			color: #000;
-			text-decoration: underline;
-			}
-			}
-		</style>
+  .print-header-content .print-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .print-header-content img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .print-footer-content {
+    display: block !important;
+    position: running(printFooter);
+    text-align: center;
+    border-top: 1px solid #000;
+    padding: 0.4rem 1.5rem;
+    background: #fff;
+    font-size: 0.85rem;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #print-header, #print-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    margin: 0;
+  }
+  .exercise-container {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 0;
+    max-width: 100%;
+    background: #fff;
+  }
+
+  /* ── Hide ALL interactive elements comprehensively ── */
+  .print-button,
+  .go-link,
+  .go-link-container,
+  .hgh-exercices-type1-button,
+  .hgh-exercices-type2-button,
+  .type3-tabToHistogram-button,
+  .type4-analyseParagraph-button,
+  .type5-articleWriting-button,
+  .type6-timeline-button,
+  header, footer, #header-container, #footer-container,
+  .ED-General-header, .ED-General-footer,
+  .ED-General-offline-banner, .ED-General-update-banner,
+  #enableNotifications, #enablePeriodicSync, #installBtn,
+  #themeToggle, #langSelect, #welcome-bar, #connection-status,
+  #gallery-zoom-modal, .gzm-controls,
+  #print-modal, .print-modal-overlay,
+  .print-modal-content, .print-modal-actions,
+  .print-modal-cancel, .print-modal-confirm,
+  .hidden-old-print {
+    display: none !important;
+  }
+
+  /* ── Preserve bar chart colours ── */
+  .type3-tabToHistogram-bar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+    border: 1px solid #000;
+    box-sizing: border-box;
+  }
+
+  /* ── Force canvas to white background ── */
+  .type6-timeline-canvas {
+    background: #ffffff !important;
+    border: 1px solid #ccc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .type6-timeline-canvas-container {
+    background: #ffffff;
+  }
+  .type6-timeline-answer {
+    background: #f5f5f5;
+  }
+
+  /* Show answers when they have the .visible class */
+  .hgh-exercices-type1-answer.visible,
+  .hgh-exercices-type2-answer.visible,
+  .type3-tabToHistogram-answer.visible,
+  .type4-analyseParagraph-answer.visible,
+  .type5-articleWriting-answer.visible,
+  .type6-timeline-answer.visible {
+    display: block;
+  }
+
+  /* Default: hide answers (overridden by .visible above) */
+  .hgh-exercices-type1-answer,
+  .hgh-exercices-type2-answer,
+  .type3-tabToHistogram-answer,
+  .type4-analyseParagraph-answer,
+  .type5-articleWriting-answer,
+  .type6-timeline-answer {
+    display: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
+</style>
 	</head>
 	<body>
 		<!-- These elements become the running header/footer in print -->
@@ -1511,7 +1433,7 @@ function drawTimelineType6(config) {
   const textColor = style.getPropertyValue('--ED-General-color-text-primary').trim() || '#1e293b';
   const secondaryColor = style.getPropertyValue('--ED-General-color-text-secondary').trim() || '#5a6c7d';
   const accentColor = style.getPropertyValue('--ED-General-color-accent-default').trim() || '#4a7fd9';
-  const bgColor = style.getPropertyValue('--ED-General-color-surface').trim() || '#ffffff';
+  const bgColor = '#ffffff';  // Always use white for print compatibility
 
   // ---- RTL detection ----
   const isRTL = getComputedStyle(document.documentElement).direction === 'rtl';
@@ -1786,7 +1708,76 @@ function toggleTimelineAnswer(button) {
   modal.setAttribute('aria-hidden', 'false');
   setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
 };
-			
+// ── Fix timeline canvas for printing ──
+(function() {
+  // Override the draw function to always use white background
+  const originalDrawTimelineType6 = drawTimelineType6;
+  window.drawTimelineType6 = function(config) {
+    // Temporarily force white background for the canvas fill
+    const canvas = document.getElementById(config.containerId);
+    if (canvas) {
+      // Reset the drawn flag so it redraws
+      canvas.__timelineDrawn = false;
+    }
+    return originalDrawTimelineType6(config);
+  };
+
+  // Listen for print events to redraw the timeline
+  if (window.matchMedia) {
+    const printMediaQuery = window.matchMedia('print');
+    printMediaQuery.addEventListener('change', function(e) {
+      if (e.matches) {
+        // Before printing: force timeline redraw
+        const canvas = document.getElementById('ex6timelineCanvas');
+        if (canvas && canvas.__timelineDrawn) {
+          canvas.__timelineDrawn = false;
+          // Reset canvas dimensions to trigger full redraw
+          canvas.width = 0;
+          canvas.height = 0;
+          canvas.style.width = '';
+          canvas.style.height = '';
+          drawTimelineType6({
+            containerId: 'ex6timelineCanvas',
+            titleKey: 'ex6_timeline_title',
+            events: [
+              { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
+              { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
+              { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
+              { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
+              { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
+              { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
+            ],
+            startYear: 1945,
+            endYear: 1962,
+            scaleYears: [1945, 1950, 1955, 1960]
+          });
+        }
+      }
+    });
+  }
+
+  // Also hook into beforeprint (older browsers)
+  window.addEventListener('beforeprint', function() {
+    const canvas = document.getElementById('ex6timelineCanvas');
+    if (canvas) {
+      canvas.__timelineDrawn = false;
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.width = '';
+      canvas.style.height = '';
+    }
+  });
+  window.addEventListener('afterprint', function() {
+    const canvas = document.getElementById('ex6timelineCanvas');
+    if (canvas) {
+      canvas.__timelineDrawn = false;
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.width = '';
+      canvas.style.height = '';
+    }
+  });
+})();			
 			function closePrintModal() {
 				if (!modal) return;
 				modal.style.display = 'none';
