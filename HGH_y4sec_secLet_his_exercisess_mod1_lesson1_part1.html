@@ -1443,9 +1443,9 @@ function drawTimelineType6(config) {
   // ---- Layout constants ----
   const margin = { top: 60, right: 60, bottom: 90, left: 60 };   // increased bottom for scale bar
   const arrowY = margin.top + 20;
-  const arrowThickness = 2;
-  const arrowHeadLength = 20;
-  const arrowHeadHalfWidth = 10;
+  const arrowThickness = 1;
+  const arrowHeadLength = 14;
+const arrowHeadHalfWidth = 6;
   const tickSize = 8;
 
   let shaftStartX = margin.left;
@@ -1594,15 +1594,13 @@ async function toggleAnswerForEx3(button) {
     return;
   }
 
-  // ---- Authentication check (commented out) ----
   const registered = await isUserRegistered();
-  // if (!registered) {
-  //   const t = window.t || ((k) => k);
-  //   alert(t('alertNotSigned') || 'You must sign in to view answers.');
-  //   return;
-  // }
+  if (!registered) {                          // ← THIS BLOCK UNCOMMENTED
+    const t = window.t || ((k) => k);
+    alert(t('alertNotSigned') || 'You must sign in to view answers.');
+    return;
+  }
 
-  // Show the answer
   answerDiv.classList.add('visible');
 
   // Build the histogram only once
@@ -1623,9 +1621,9 @@ async function toggleAnswerForEx3(button) {
       keyLabel: 'ex3A_key_label'
     });
   }
-}			
+}		
 
-function toggleTimelineAnswer(button) {
+async function toggleTimelineAnswer(button) {
   const answerDiv = document.getElementById('ex6answer');
   if (!answerDiv) return;
 
@@ -1634,9 +1632,12 @@ function toggleTimelineAnswer(button) {
     return;
   }
 
-  // Optional: authentication check here (commented as in previous types)
-  // const registered = await isUserRegistered();
-  // if (!registered) { … }
+  const registered = await isUserRegistered();
+  if (!registered) {
+    const t = window.t || ((k) => k);
+    alert(t('alertNotSigned') || 'You must sign in to view answers.');
+    return;
+  }
 
   answerDiv.classList.add('visible');
 
@@ -1669,11 +1670,11 @@ async function toggleAnswer(answerId, button) {
     return;
   }
   const registered = await isUserRegistered();
-  // if (!registered) {
-  //   const t = window.t || ((k) => k);
-  //   alert(t('alertNotSigned') || 'You must sign in to view answers.');
-  //   return;
-  // }
+  if (!registered) {                          // ← THIS BLOCK UNCOMMENTED
+    const t = window.t || ((k) => k);
+    alert(t('alertNotSigned') || 'You must sign in to view answers.');
+    return;
+  }
   answerDiv.classList.add('visible');
   // Draw canvas timeline when exercise 6 answer becomes visible
   if (answerId === 'ex6answer') {
