@@ -1433,7 +1433,9 @@ function drawTimelineType6(config) {
   const textColor = style.getPropertyValue('--ED-General-color-text-primary').trim() || '#1e293b';
   const secondaryColor = style.getPropertyValue('--ED-General-color-text-secondary').trim() || '#5a6c7d';
   const accentColor = style.getPropertyValue('--ED-General-color-accent-default').trim() || '#4a7fd9';
-  const bgColor = '#ffffff';  // Always use white for print compatibility
+  // Allow caller to override background (e.g., for print)
+  const bgColor = config.forceWhiteBg ? '#ffffff' 
+      : (style.getPropertyValue('--ED-General-color-surface').trim() || '#ffffff');
 
   // ---- RTL detection ----
   const isRTL = getComputedStyle(document.documentElement).direction === 'rtl';
@@ -1582,6 +1584,7 @@ function drawTimelineType6(config) {
   ctx.textAlign = 'center';
   ctx.fillText(t(config.titleKey), displayWidth / 2, margin.top - 30);
 }
+
 async function toggleAnswerForEx3(button) {
   const answerDiv = document.getElementById('ex3answer');
   if (!answerDiv) return;
@@ -1621,6 +1624,7 @@ async function toggleAnswerForEx3(button) {
     });
   }
 }			
+
 function toggleTimelineAnswer(button) {
   const answerDiv = document.getElementById('ex6answer');
   if (!answerDiv) return;
@@ -1656,37 +1660,38 @@ function toggleTimelineAnswer(button) {
     document.getElementById('ex6timelineCanvas').__timelineDrawn = true;
   }
 }
-			async function toggleAnswer(answerId, button) {
-				const answerDiv = document.getElementById(answerId);
-				if (!answerDiv) return;
-				if (answerDiv.classList.contains('visible')) {
-					answerDiv.classList.remove('visible');
-					return;
-				}
-				const registered = await isUserRegistered();
-				// if (!registered) {
-				// 	const t = window.t || ((k) => k);
-				// 	alert(t('alertNotSigned') || 'You must sign in to view answers.');
-				// 	return;
-				// }
-				answerDiv.classList.add('visible');
-    // Draw canvas timeline when exercise 6 answer becomes visible
-    if (answerId === 'ex6answer') {
-        requestAnimationFrame(() => {
-            drawTimeline();
-        });
-    }
-			}
-			
-			const modal = document.getElementById('print-modal');
-			const cancelBtn = document.getElementById('print-modal-cancel');
-			const confirmBtn = document.getElementById('print-modal-confirm');
-			const radioQuestionsOnly = document.querySelector('input[value="questions-only"]');
-			const radioWithAnswers = document.querySelector('input[value="with-answers"]');
-			const optionWithAnswersLabel = document.getElementById('option-with-answers');
-			const authWarning = document.getElementById('auth-warning');
-			
-			window.openPrintModal = async function() {
+
+async function toggleAnswer(answerId, button) {
+  const answerDiv = document.getElementById(answerId);
+  if (!answerDiv) return;
+  if (answerDiv.classList.contains('visible')) {
+    answerDiv.classList.remove('visible');
+    return;
+  }
+  const registered = await isUserRegistered();
+  // if (!registered) {
+  //   const t = window.t || ((k) => k);
+  //   alert(t('alertNotSigned') || 'You must sign in to view answers.');
+  //   return;
+  // }
+  answerDiv.classList.add('visible');
+  // Draw canvas timeline when exercise 6 answer becomes visible
+  if (answerId === 'ex6answer') {
+    requestAnimationFrame(() => {
+      drawTimeline();
+    });
+  }
+}
+
+const modal = document.getElementById('print-modal');
+const cancelBtn = document.getElementById('print-modal-cancel');
+const confirmBtn = document.getElementById('print-modal-confirm');
+const radioQuestionsOnly = document.querySelector('input[value="questions-only"]');
+const radioWithAnswers = document.querySelector('input[value="with-answers"]');
+const optionWithAnswersLabel = document.getElementById('option-with-answers');
+const authWarning = document.getElementById('auth-warning');
+
+window.openPrintModal = async function() {
   if (!modal) return;
   const registered = await isUserRegistered();
   radioQuestionsOnly.checked = true;
@@ -1708,14 +1713,14 @@ function toggleTimelineAnswer(button) {
   modal.setAttribute('aria-hidden', 'false');
   setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
 };
-			
-			function closePrintModal() {
-				if (!modal) return;
-				modal.style.display = 'none';
-				modal.setAttribute('aria-hidden', 'true');
-			}
-			
-			async function handlePrintWithOptions() {
+
+function closePrintModal() {
+  if (!modal) return;
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+async function handlePrintWithOptions() {
   const printWithAnswers = radioWithAnswers.checked;
   const registered = await isUserRegistered();
   if (printWithAnswers && !registered) {
@@ -1730,6 +1735,16 @@ function toggleTimelineAnswer(button) {
   allAnswers.forEach(a => {
     if (a.classList.contains('visible')) previouslyVisible.add(a.id);
   });
+
+  // ----- Predefine timeline events to reuse -----
+  const timelineEvents = [
+    { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
+    { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
+    { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
+    { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
+    { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
+    { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
+  ];
 
   if (printWithAnswers) {
     // Show all answers
@@ -1755,30 +1770,20 @@ function toggleTimelineAnswer(button) {
       });
     }
 
-    // Draw timeline if not already drawn, and force a white background for print
+    // Draw timeline with white background for print, then restore after printing
     const timelineCanvas = document.getElementById('ex6timelineCanvas');
     if (timelineCanvas) {
-      // Force a fresh draw with white background
-      timelineCanvas.__timelineDrawn = false;
-      timelineCanvas.width = 0;
-      timelineCanvas.height = 0;
-      timelineCanvas.style.width = '';
-      timelineCanvas.style.height = '';
       drawTimelineType6({
         containerId: 'ex6timelineCanvas',
         titleKey: 'ex6_timeline_title',
-        events: [
-          { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
-          { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
-          { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
-          { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
-          { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
-          { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
-        ],
+        events: timelineEvents,               // correct array now
         startYear: 1945,
         endYear: 1962,
-        scaleYears: [1945, 1950, 1955, 1960]
+        scaleYears: [1945, 1950, 1955, 1960],
+        forceWhiteBg: true                     // ← white background for PDF
       });
+      // After printing, redraw with normal theme (will be triggered in restoreState)
+      timelineCanvas.__needsRedrawAfterPrint = true;
     }
   } else {
     // Hide all answers
@@ -1800,6 +1805,22 @@ function toggleTimelineAnswer(button) {
           a.classList.remove('visible');
         }
       });
+      
+      // Redraw timeline with screen theme if it was drawn for print
+      const canvas = document.getElementById('ex6timelineCanvas');
+      if (canvas && canvas.__needsRedrawAfterPrint) {
+        drawTimelineType6({
+          containerId: 'ex6timelineCanvas',
+          titleKey: 'ex6_timeline_title',
+          events: timelineEvents,              // same correct array
+          startYear: 1945,
+          endYear: 1962,
+          scaleYears: [1945, 1950, 1955, 1960],
+          forceWhiteBg: false                  // restore screen colours
+        });
+        canvas.__needsRedrawAfterPrint = false;
+      }
+      
       window.removeEventListener('afterprint', restoreState);
     }
     window.addEventListener('afterprint', restoreState);
@@ -1813,22 +1834,36 @@ function toggleTimelineAnswer(button) {
           a.classList.remove('visible');
         }
       });
+      // Also restore the timeline in the fallback
+      const canvas = document.getElementById('ex6timelineCanvas');
+      if (canvas && canvas.__needsRedrawAfterPrint) {
+        drawTimelineType6({
+          containerId: 'ex6timelineCanvas',
+          titleKey: 'ex6_timeline_title',
+          events: timelineEvents,
+          startYear: 1945,
+          endYear: 1962,
+          scaleYears: [1945, 1950, 1955, 1960],
+          forceWhiteBg: false
+        });
+        canvas.__needsRedrawAfterPrint = false;
+      }
     }, 2000);
   }, 200);
 }
-			
-			if (confirmBtn) confirmBtn.addEventListener('click', handlePrintWithOptions);
-			if (cancelBtn) cancelBtn.addEventListener('click', closePrintModal);
-			if (modal) {
-				modal.addEventListener('click', function(e) {
-					if (e.target === modal) closePrintModal();
-				});
-			}
-			document.addEventListener('keydown', function(e) {
-				if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-					closePrintModal();
-				}
-			});
+
+if (confirmBtn) confirmBtn.addEventListener('click', handlePrintWithOptions);
+if (cancelBtn) cancelBtn.addEventListener('click', closePrintModal);
+if (modal) {
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closePrintModal();
+  });
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+    closePrintModal();
+  }
+});
 		</script>
 	</body>
 </html>	
