@@ -80,7 +80,6 @@
     max-width: 32px;
     max-height: 32px;
   }
-
   /* Main container – still in use */
   .exercise-container {
     font-family: "Times New Roman", Times, "Georgia", "Merriweather", serif;
@@ -91,7 +90,6 @@
     border-radius: 16px;
     border: 1px solid var(--ED-General-color-border);
   }
-
   /* Print button */
   .print-button {
     display: block;
@@ -105,7 +103,6 @@
     cursor: pointer;
     font-weight: bold;
   }
-
   /* Go to Lesson link */
   .go-link-container {
     text-align: center;
@@ -118,12 +115,10 @@
     background: var(--ED-General-color-bg-secondary);
     border-radius: 8px;
   }
-
   /* Hidden old print containers */
   .hidden-old-print {
     display: none;
   }
-
   /* Auth warning in print modal */
   #auth-warning {
     display: none;
@@ -131,12 +126,10 @@
     font-size: 0.85rem;
     margin-bottom: 1rem;
   }
-
   /* Print modal (initial state hidden) */
   #print-modal {
     display: none;
   }
-
   /* ══════ PRINT MODAL STYLES ══════ */
   .print-modal-overlay {
     position: fixed;
@@ -268,12 +261,10 @@
     border: none;
     box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
   }
-
   /* ══════ PRINT‑ONLY HEADER / FOOTER (hidden on screen) ══════ */
   .print-header-content, .print-footer-content {
     display: none;
   }
-
   /* ══════════ PRINT STYLES (running elements) ══════════ */
  @media print {
   /* ── Reset ALL CSS variables to light/print-safe values ── */
@@ -294,7 +285,6 @@
     --ED-General-color-text-on-accent: #ffffff;
     --ED-General-color-shadow-rgb: 0, 0, 0;
   }
-
   @page {
     margin-top: 80px;
     margin-bottom: 60px;
@@ -305,7 +295,6 @@
       content: element(printFooter);
     }
   }
-
   .print-header-content {
     display: block !important;
     position: running(printHeader);
@@ -327,7 +316,6 @@
     width: 28px;
     height: 28px;
   }
-
   .print-footer-content {
     display: block !important;
     position: running(printFooter);
@@ -340,11 +328,9 @@
     width: 100%;
     box-sizing: border-box;
   }
-
   #print-header, #print-footer {
     display: none !important;
   }
-
   body {
     background: #fff;
     color: #000;
@@ -360,17 +346,16 @@
     max-width: 100%;
     background: #fff;
   }
-
   /* ── Hide ALL interactive elements comprehensively ── */
   .print-button,
   .go-link,
   .go-link-container,
   .hgh-exercices-type1-button,
   .hgh-exercices-type2-button,
-  .type3-tabToHistogram-button,
-  .type4-analyseParagraph-button,
-  .type5-articleWriting-button,
-  .type6-timeline-button,
+  .hgh-exercices-type3-tabToHistogram-button,
+  .hgh-exercices-type4-analyseParagraph-button,
+  .hgh-exercices-type5-articleWriting-button,
+  .hgh-exercices-type6-timeline-button,
   header, footer, #header-container, #footer-container,
   .ED-General-header, .ED-General-footer,
   .ED-General-offline-banner, .ED-General-update-banner,
@@ -383,50 +368,45 @@
   .hidden-old-print {
     display: none !important;
   }
-
   /* ── Preserve bar chart colours ── */
-  .type3-tabToHistogram-bar {
+  .hgh-exercices-type3-tabToHistogram-bar {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     color-adjust: exact;
     border: 1px solid #000;
     box-sizing: border-box;
   }
-
   /* ── Force canvas to white background ── */
-  .type6-timeline-canvas {
+  .hgh-exercices-type6-timeline-canvas {
     background: #ffffff !important;
     border: 1px solid #ccc;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .type6-timeline-canvas-container {
+  .hgh-exercices-type6-timeline-canvas-container {
     background: #ffffff;
   }
-  .type6-timeline-answer {
+  .hgh-exercices-type6-timeline-answer {
     background: #f5f5f5;
   }
-
   /* Show answers when they have the .visible class */
   .hgh-exercices-type1-answer.visible,
   .hgh-exercices-type2-answer.visible,
-  .type3-tabToHistogram-answer.visible,
-  .type4-analyseParagraph-answer.visible,
-  .type5-articleWriting-answer.visible,
-  .type6-timeline-answer.visible {
+  .hgh-exercices-type3-tabToHistogram-answer.visible,
+  .hgh-exercices-type4-analyseParagraph-answer.visible,
+  .hgh-exercices-type5-articleWriting-answer.visible,
+  .hgh-exercices-type6-timeline-answer.visible {
     display: block;
   }
-
   /* Default: hide answers (overridden by .visible above) */
   .hgh-exercices-type1-answer,
   .hgh-exercices-type2-answer,
-  .type3-tabToHistogram-answer,
-  .type4-analyseParagraph-answer,
-  .type5-articleWriting-answer,
-  .type6-timeline-answer {
+  .hgh-exercices-type3-tabToHistogram-answer,
+  .hgh-exercices-type4-analyseParagraph-answer,
+  .hgh-exercices-type5-articleWriting-answer,
+  .hgh-exercices-type6-timeline-answer {
     display: none;
   }
-
   a {
     color: #000;
     text-decoration: underline;
@@ -445,18 +425,14 @@
 		<div class="print-footer-content">
 			<span data-i18n="printFooterText">© History & Geography Hub</span>
 		</div>
-		
 		<!-- Old print header/footer (hidden completely by print CSS) -->
 		<div id="print-header" aria-hidden="true" class="hidden-old-print">
 			<!-- no longer used -->
 		</div>
-		
 		<header id="header-container"></header>
-		
 		<main>
 			<div class="exercise-container">
 				<h1 data-i18n="exerciseTitle">Exercises – The Cold War: Origins and Crises</h1>
-				
 				<!-- 1. Definitions -->
 				<!-- Exercise 1 – Type 1: Definitions -->
 <!-- Exercise 1 – Type 1: Definitions -->
@@ -466,7 +442,7 @@
     <span data-i18n="ex1Q">Define the following terms: Cold War, Iron Curtain.</span>
   </div>
   <button class="hgh-exercices-type1-button"
-          onclick="toggleAnswer('ex1answer', this)"
+          onclick="hghExercicesToggleAnswer('ex1answer', this)"
           data-i18n="showAnswer">
     💡 Show Answer
   </button>
@@ -474,13 +450,11 @@
     <dl class="hgh-exercices-type1-definitions">
       <dt data-i18n="ex1_def1_title">Cold War:</dt>
       <dd data-i18n="ex1_def1_subtitle">state of political hostility between the USA and USSR without direct military conflict.</dd>
-      
       <dt data-i18n="ex1_def2_title">Iron Curtain:</dt>
       <dd data-i18n="ex1_def2_subtitle">the ideological and physical division of Europe after WWII.</dd>
     </dl>
   </div>
 </div>
-				
 				<!-- 2. Represent a document (image) -->
 				<!-- Exercise 2 – Type 2: Map / Document -->
 <div class="hgh-exercices-type2-section">
@@ -488,17 +462,14 @@
     <span class="question-number">2.</span>
     <span data-i18n="ex2Q">Look at the map below and represent the division of Europe after 1945.</span>
   </div>
-
   <img src="https://placehold.co/300x200?text=Postwar+Europe+Map"
        alt="Postwar Europe Map"
        class="hgh-exercices-type2-doc" />
-
   <button class="hgh-exercices-type2-button"
-          onclick="toggleAnswer('ex2answer', this)"
+          onclick="hghExercicesToggleAnswer('ex2answer', this)"
           data-i18n="showAnswer">
     🗺️ Show Answer
   </button>
-
   <div id="ex2answer" class="hgh-exercices-type2-answer">
     <img src="https://placehold.co/300x200?text=Divided+Europe+Answer+Map"
          alt="Divided Europe answer map"
@@ -508,17 +479,15 @@
     </p>
   </div>
 </div>
-				
 				<!-- 3. Convert table data to a diagram -->
 				<!-- 3. Convert table data to a diagram -->
 				<!-- Exercise 3 – Type 3: Table → Histogram -->
-<div class="type3-tabToHistogram-section">
-  <div class="type3-tabToHistogram-question">
+<div class="hgh-exercices-type3-tabToHistogram-section">
+  <div class="hgh-exercices-type3-tabToHistogram-question">
     <span class="question-number">3.</span>
     <span data-i18n="ex3Q">Convert the following data into a bar chart: Military Spending (billion $): USA 50, USSR 40, UK 10, France 8.</span>
   </div>
-
-  <table class="type3-tabToHistogram-table">
+  <table class="hgh-exercices-type3-tabToHistogram-table">
     <tr>
       <th data-i18n="ex3Q_table_country">Country</th>
       <th data-i18n="ex3Q_table_spending">Spending (bn $)</th>
@@ -528,136 +497,114 @@
     <tr><td data-i18n="ex3Q_uk">UK</td><td>10</td></tr>
     <tr><td data-i18n="ex3Q_france">France</td><td>8</td></tr>
   </table>
-  <p class="type3-tabToHistogram-table-source" data-i18n="ex3Q_source">Source: Cold War historical data</p>
-
- <!--  <button class="type3-tabToHistogram-button" onclick="toggleAnswerForEx3(this)">
+  <p class="hgh-exercices-type3-tabToHistogram-table-source" data-i18n="ex3Q_source">Source: Cold War historical data</p>
+ <!--  <button class="hgh-exercices-type3-tabToHistogram-button" onclick="toggleAnswerForEx3(this)">
   📊 <span data-i18n="showAnswer">Show Answer</span>
 </button> -->
-    <button class="type3-tabToHistogram-button" onclick="toggleAnswerForEx3(this)" data-i18n="showAnswer"> 📊 Show Answer</button>
-
-  <div id="ex3answer" class="type3-tabToHistogram-answer">
+    <button class="hgh-exercices-type3-tabToHistogram-button" onclick="hghExercicesType3ToggleAnswer(this)" data-i18n="showAnswer"> 📊 Show Answer</button>
+  <div id="ex3answer" class="hgh-exercices-type3-tabToHistogram-answer">
     <!-- histogram will be injected here -->
     <div id="ex3chartContainer"></div>
   </div>
 </div>
-				
 				<!-- 4. Analyse / write a paragraph -->
 				<!-- 4. Analyse / write a paragraph -->
 <!-- 4. Analyse / write a paragraph -->
 <!-- Exercise 4 – Type 4: Analyse & Write Paragraph -->
 <!-- Exercise 4 – Type 4: Analyse & Write Paragraph -->
-<div class="type4-analyseParagraph-section">
-  <div class="type4-analyseParagraph-question">
+<div class="hgh-exercices-type4-analyseParagraph-section">
+  <div class="hgh-exercices-type4-analyseParagraph-question">
     <span class="question-number">4.</span>
     <span data-i18n="ex4Q">Analyse the causes of the Berlin Blockade (1948-1949) in one paragraph.</span>
   </div>
-
-  <button class="type4-analyseParagraph-button"
-          onclick="toggleAnswer('ex4answer', this)">
+  <button class="hgh-exercices-type4-analyseParagraph-button"
+          onclick="hghExercicesToggleAnswer('ex4answer', this)">
     📝 <span data-i18n="showAnswer">Show Answer</span>
   </button>
-
-  <div id="ex4answer" class="type4-analyseParagraph-answer">
-    <span class="type4-analyseParagraph-label" data-i18n="ex4A_analyse_label">Analyse:</span>
-    <div class="type4-analyseParagraph-content" data-i18n="ex4A_analyse">
+  <div id="ex4answer" class="hgh-exercices-type4-analyseParagraph-answer">
+    <span class="hgh-exercices-type4-analyseParagraph-label" data-i18n="ex4A_analyse_label">Analyse:</span>
+    <div class="hgh-exercices-type4-analyseParagraph-content" data-i18n="ex4A_analyse">
       Causes of the Berlin Blockade:
       - Introduction of a new currency in West Germany.
       - Western Allies' refusal to allow the Soviets to control all of Berlin.
       - The USSR aimed to force the Western powers out of Berlin.
       - The Western Allies responded with the Berlin Airlift, demonstrating resolve.
     </div>
-
-    <span class="type4-analyseParagraph-label" data-i18n="ex4A_paragraph_label">Paragraph:</span>
-    <div class="type4-analyseParagraph-content" data-i18n="ex4A_paragraph">
+    <span class="hgh-exercices-type4-analyseParagraph-label" data-i18n="ex4A_paragraph_label">Paragraph:</span>
+    <div class="hgh-exercices-type4-analyseParagraph-content" data-i18n="ex4A_paragraph">
       The Berlin Blockade was triggered by the introduction of a new currency in West Germany and the Western Allies’ refusal to allow the Soviets to control all of Berlin. The USSR hoped to force the West out, but the Western Allies responded with the Berlin Airlift, a successful display of resolve.
     </div>
   </div>
 </div>
-				
 				<!-- 5. Write an article -->
 <!-- Exercise 5 – Type 5: Write an Article -->
-<div class="type5-articleWriting-section">
-  <div class="type5-articleWriting-question">
+<div class="hgh-exercices-type5-articleWriting-section">
+  <div class="hgh-exercices-type5-articleWriting-question">
     <span class="question-number">5.</span>
     <span data-i18n="ex5Q">Write a short article (150 words) on the impact of the Cuban Missile Crisis on US-Soviet relations.</span>
   </div>
-
-  <button class="type5-articleWriting-button"
-          onclick="toggleAnswer('ex5answer', this)">
+  <button class="hgh-exercices-type5-articleWriting-button"
+          onclick="hghExercicesToggleAnswer('ex5answer', this)">
     ✍️ <span data-i18n="showAnswer">Show Answer</span>
   </button>
-
-  <div id="ex5answer" class="type5-articleWriting-answer">
+  <div id="ex5answer" class="hgh-exercices-type5-articleWriting-answer">
     <!-- Part: Analyse -->
-    <span class="type5-articleWriting-label" data-i18n="ex5A_analyse_label">Analyse:</span>
-    <div class="type5-articleWriting-content" data-i18n="ex5A_analyse">
+    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex5A_analyse_label">Analyse:</span>
+    <div class="hgh-exercices-type5-articleWriting-content" data-i18n="ex5A_analyse">
       The Cuban Missile Crisis brought the US and USSR to the brink of nuclear war. To understand its impact, analyse the immediate crisis management measures (hotline, test ban) and the long-term shift toward détente and arms control.
     </div>
-
     <!-- Part: Plan -->
-    <span class="type5-articleWriting-label" data-i18n="ex5A_plan_label">Plan:</span>
-    <div class="type5-articleWriting-content">
+    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex5A_plan_label">Plan:</span>
+    <div class="hgh-exercices-type5-articleWriting-content">
       <ul data-i18n="ex5A_plan_li1|ex5A_plan_li2|ex5A_plan_li3">
         <li data-i18n="ex5A_plan_li1">Introduction: Present the crisis as the Cold War’s most dangerous moment.</li>
         <li data-i18n="ex5A_plan_li2">Development: I. Crisis Management (Hotline, Test Ban Treaty); II. Towards Détente (Nuclear taboo, arms control legacy).</li>
         <li data-i18n="ex5A_plan_li3">Conclusion: From brinkmanship to guarded cooperation.</li>
       </ul>
     </div>
-
     <!-- Part: Production -->
-    <span class="type5-articleWriting-label" data-i18n="ex5A_production_label">Production:</span>
-    <div class="type5-articleWriting-content">
-      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_intro">Introduction</h3>
+    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex5A_production_label">Production:</span>
+    <div class="hgh-exercices-type5-articleWriting-content">
+      <h3 class="hgh-exercices-type5-articleWriting-title" data-i18n="ex5A_production_h3_intro">Introduction</h3>
       <p data-i18n="ex5A_production_p_intro">The Cuban Missile Crisis of October 1962 was the Cold War’s most perilous moment, bringing the United States and the Soviet Union to the edge of nuclear war. Its shock fundamentally transformed their adversarial relationship.</p>
-
-      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_dev">Development</h3>
-
-      <h4 class="type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_crisis">I. Crisis Management</h4>
-      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_hotline">I.1. Hotline</h5>
+      <h3 class="hgh-exercices-type5-articleWriting-title" data-i18n="ex5A_production_h3_dev">Development</h3>
+      <h4 class="hgh-exercices-type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_crisis">I. Crisis Management</h4>
+      <h5 class="hgh-exercices-type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_hotline">I.1. Hotline</h5>
       <p data-i18n="ex5A_production_p_hotline">In 1963, the Washington-Moscow hotline was established, providing a direct teletype link to prevent misunderstandings during emergencies.</p>
-
-      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_testban">I.2. Test Ban Treaty</h5>
+      <h5 class="hgh-exercices-type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_testban">I.2. Test Ban Treaty</h5>
       <p data-i18n="ex5A_production_p_testban">The same year, the Limited Test Ban Treaty prohibited nuclear tests in the atmosphere, outer space, and underwater, signalling a new willingness to limit the arms race.</p>
-
-      <h4 class="type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_detente">II. Towards Détente</h4>
-      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_taboo">II.1. Nuclear Taboo</h5>
+      <h4 class="hgh-exercices-type5-articleWriting-subtitle" data-i18n="ex5A_production_h4_detente">II. Towards Détente</h4>
+      <h5 class="hgh-exercices-type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_taboo">II.1. Nuclear Taboo</h5>
       <p data-i18n="ex5A_production_p_taboo">The brush with annihilation cemented mutual acceptance of mutually assured destruction, making deliberate nuclear confrontation taboo.</p>
-
-      <h5 class="type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_arms">II.2. Arms Control Legacy</h5>
+      <h5 class="hgh-exercices-type5-articleWriting-subsubtitle" data-i18n="ex5A_production_h5_arms">II.2. Arms Control Legacy</h5>
       <p data-i18n="ex5A_production_p_arms">This recognition later fostered the 1972 SALT I agreements and a permanent culture of superpower summitry.</p>
-
-      <h3 class="type5-articleWriting-title" data-i18n="ex5A_production_h3_concl">Conclusion</h3>
+      <h3 class="hgh-exercices-type5-articleWriting-title" data-i18n="ex5A_production_h3_concl">Conclusion</h3>
       <p data-i18n="ex5A_production_p_concl">Ultimately, the crisis replaced reckless brinkmanship with a framework of guarded cooperation, embedding arms control and crisis communication into the superpower rivalry for decades to come.</p>
     </div>
   </div>
 </div>
-				
 				<!-- 6. Create a timeline -->
 				<!-- Exercise 6 – Type 6: Timeline -->
-<div class="type6-timeline-section">
-  <div class="type6-timeline-question">
+<div class="hgh-exercices-type6-timeline-section">
+  <div class="hgh-exercices-type6-timeline-question">
     <span class="question-number">6.</span>
     <span data-i18n="ex6Q">Create a timeline of the following events: Yalta Conference (Feb 1945), Truman Doctrine (Mar 1947), Berlin Blockade (Jun 1948), NATO founded (Apr 1949), Warsaw Pact (May 1955), Cuban Missile Crisis (Oct 1962).</span>
   </div>
-
-  <button class="type6-timeline-button"
-          onclick="toggleTimelineAnswer(this)">
+  <button class="hgh-exercices-type6-timeline-button"
+          onclick="hghExercicesType6ToggleAnswer(this)">
     🕰️ <span data-i18n="showAnswer">Show Answer</span>
   </button>
-
-  <div id="ex6answer" class="type6-timeline-answer">
-    <div class="type6-timeline-canvas-container">
-      <canvas id="ex6timelineCanvas" class="type6-timeline-canvas" width="850" height="280" aria-hidden="true"></canvas>
+  <div id="ex6answer" class="hgh-exercices-type6-timeline-answer">
+    <div class="hgh-exercices-type6-timeline-canvas-container">
+      <canvas id="ex6timelineCanvas" class="hgh-exercices-type6-timeline-canvas" width="850" height="280" aria-hidden="true"></canvas>
     </div>
-    <p class="type6-timeline-fallback" data-i18n="ex6A">
+    <p class="hgh-exercices-type6-timeline-fallback" data-i18n="ex6A">
       Timeline: 1945: Yalta Conference …
     </p>
   </div>
 </div>
-				
 				<!-- Print button -->
-				<button class="print-button" onclick="openPrintModal()" data-i18n="printButton">🖨️ Print / Save as PDF</button>
-				
+				<button class="print-button" onclick="hghExercicesOpenPrintModal()" data-i18n="printButton">🖨️ Print / Save as PDF</button>
 				<!-- Link to Lesson -->
 				<div class="go-link-container">
 					<a href="HGH_y4sec_secLet_his_lessons_mod1_lesson1_part1.html" class="go-link">
@@ -666,7 +613,6 @@
 				</div>
 			</div>
 		</main>
-		
 		<!-- PRINT SELECTION MODAL -->
 		<div id="print-modal" class="print-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
   <div class="print-modal-content">
@@ -693,13 +639,10 @@
     </div>
   </div>
 </div>
-		
 		<footer id="footer-container"></footer>
-		
 		<div id="print-footer" aria-hidden="true" class="hidden-old-print">
 			<!-- no longer used -->
 		</div>
-		
 		<!-- ══════════ SCRIPTS ══════════ -->
 		<script src="ED-general-translations-data.js"></script>
 		<script src="ED-general-translation.js"></script>
@@ -1020,7 +963,6 @@
 				}
 			};
 		</script>
-		
 		<!-- 2. Exercise-specific translations -->
 		<script>
 			const HGH_UI_TEXT_EXERCISE = {
@@ -1268,7 +1210,6 @@ yearsAbbr: "س",
 				fr: Object.assign({}, HGH_UI_TEXT_SHARED.fr, HGH_UI_TEXT_EXERCISE.fr),
 				ar: Object.assign({}, HGH_UI_TEXT_SHARED.ar, HGH_UI_TEXT_EXERCISE.ar)
 			};
-			
 			async function isUserRegistered() {
 				if (!window.__profileSupabase) return false;
 				try {
@@ -1291,95 +1232,80 @@ yearsAbbr: "س",
  * @param {string} options.scale         – scale description (i18n key or text)
  * @param {string} options.keyLabel      – "Key:" label (i18n key or text)
  */
-function buildHistogram(options) {
+function hghExercicesType3BuildHistogram(options) {
   const container = document.getElementById(options.containerId);
   if (!container) return;
-
   const t = window.t || (k => k);   // translation function
-
   // Clear container
   container.innerHTML = '';
-
   // ---- Title ----
   const titleEl = document.createElement('h4');
-  titleEl.className = 'type3-tabToHistogram-chart-title';
+  titleEl.className = 'hgh-exercices-type3-tabToHistogram-chart-title';
   titleEl.textContent = t(options.title);
   container.appendChild(titleEl);
-
   // ---- Chart ----
   const chartDiv = document.createElement('div');
-  chartDiv.className = 'type3-tabToHistogram-chart';
-
+  chartDiv.className = 'hgh-exercices-type3-tabToHistogram-chart';
   // Y-axis scale
   const yAxis = document.createElement('div');
-  yAxis.className = 'type3-tabToHistogram-y-axis';
+  yAxis.className = 'hgh-exercices-type3-tabToHistogram-y-axis';
   options.ySteps.forEach(val => {
     const span = document.createElement('span');
     span.textContent = val;
     yAxis.appendChild(span);
   });
   chartDiv.appendChild(yAxis);
-
   // Bars
   const maxBarHeight = 200; // px
   options.data.forEach((item, index) => {
     const col = document.createElement('div');
-    col.className = 'type3-tabToHistogram-col';
-
+    col.className = 'hgh-exercices-type3-tabToHistogram-col';
     // Value above bar
     const valSpan = document.createElement('span');
-    valSpan.className = 'type3-tabToHistogram-col-value';
+    valSpan.className = 'hgh-exercices-type3-tabToHistogram-col-value';
     valSpan.textContent = item.valueFormatted !== undefined ? item.valueFormatted : item.value;
     col.appendChild(valSpan);
-
     // Bar
     const bar = document.createElement('div');
     const heightPx = Math.round((item.value / options.maxValue) * maxBarHeight);
-    bar.className = 'type3-tabToHistogram-bar';
-    bar.classList.add('type3-tabToHistogram-bar--data' + (index + 1));
+    bar.className = 'hgh-exercices-type3-tabToHistogram-bar';
+    bar.classList.add('hgh-exercices-type3-tabToHistogram-bar--data' + (index + 1));
     bar.style.height = heightPx + 'px';
     col.appendChild(bar);
-
     // Label
     const labelSpan = document.createElement('span');
-    labelSpan.className = 'type3-tabToHistogram-col-name';
+    labelSpan.className = 'hgh-exercices-type3-tabToHistogram-col-name';
     labelSpan.textContent = item.labelKey ? t(item.labelKey) : item.label;
     col.appendChild(labelSpan);
-
     chartDiv.appendChild(col);
   });
-
   container.appendChild(chartDiv);
-
   // ---- Source ----
   if (options.source) {
     const src = document.createElement('p');
-    src.className = 'type3-tabToHistogram-source';
+    src.className = 'hgh-exercices-type3-tabToHistogram-source';
     src.textContent = t(options.source);
     container.appendChild(src);
   }
-
   // ---- Scale ----
   if (options.scale) {
     const scale = document.createElement('p');
-    scale.className = 'type3-tabToHistogram-scale';
+    scale.className = 'hgh-exercices-type3-tabToHistogram-scale';
     scale.textContent = t(options.scale);
     container.appendChild(scale);
   }
-
   // ---- Legend ----
   if (options.keyLabel) {
     const keyDiv = document.createElement('div');
-    keyDiv.className = 'type3-tabToHistogram-key';
+    keyDiv.className = 'hgh-exercices-type3-tabToHistogram-key';
     const keyLabelSpan = document.createElement('span');
-    keyLabelSpan.className = 'type3-tabToHistogram-key-label';
+    keyLabelSpan.className = 'hgh-exercices-type3-tabToHistogram-key-label';
     keyLabelSpan.textContent = t(options.keyLabel);
     keyDiv.appendChild(keyLabelSpan);
-
     options.data.forEach((item, index) => {
       const wrapper = document.createElement('span');
       const swatch = document.createElement('span');
-      swatch.className = 'type3-tabToHistogram-swatch type3-tabToHistogram-swatch--data' + (index + 1);
+      swatch.className = 'hgh-exercices-type3-tabToHistogram-swatch hgh-exercices-type3-tabToHistogram-swatch--data' + (index + 1);
       wrapper.appendChild(swatch);
       const textSpan = document.createElement('span');
       textSpan.textContent = item.labelKey ? t(item.labelKey) : item.label;
@@ -1400,19 +1326,16 @@ function buildHistogram(options) {
  * @param {number} config.endYear      – timeline end year
  * @param {Array}  config.scaleYears   – array of years to show on scale (e.g. [1945,1950,1955,1960])
  */
-function drawTimelineType6(config) {
+function hghExercicesType6DrawTimeline(config) {
   const canvas = document.getElementById(config.containerId);
   if (!canvas) return;
-
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
   const t = window.t || ((k) => k);
-
   // ---- Prepare canvas for high DPI ----
   const rect = canvas.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) {
-    requestAnimationFrame(() => drawTimelineType6(config));
+    requestAnimationFrame(() => hghExercicesType6DrawTimeline(config));
     return;
   }
   const dpr = window.devicePixelRatio || 1;
@@ -1425,9 +1348,7 @@ function drawTimelineType6(config) {
     canvas.style.width = displayWidth + 'px';
     canvas.style.height = displayHeight + 'px';
   }
-
   ctx.clearRect(0, 0, displayWidth, displayHeight);
-
   // ---- Theme colours ----
   const style = getComputedStyle(document.documentElement);
   const textColor = style.getPropertyValue('--ED-General-color-text-primary').trim() || '#1e293b';
@@ -1436,32 +1357,26 @@ function drawTimelineType6(config) {
   // Allow caller to override background (e.g., for print)
   const bgColor = config.forceWhiteBg ? '#ffffff' 
       : (style.getPropertyValue('--ED-General-color-surface').trim() || '#ffffff');
-
   // ---- RTL detection ----
   const isRTL = getComputedStyle(document.documentElement).direction === 'rtl';
-
   // ---- Layout constants ----
   const margin = { top: 60, right: 60, bottom: 90, left: 60 };   // increased bottom for scale bar
   const arrowY = margin.top + 20;
-  const arrowThickness = 1;
-  const arrowHeadLength = 14;
-const arrowHeadHalfWidth = 6;
+  const arrowThickness = 30;
+  const arrowHeadLength = 30;
+const arrowHeadHalfWidth = 30;
   const tickSize = 8;
-
   let shaftStartX = margin.left;
   let shaftEndX = displayWidth - margin.right - arrowHeadLength;
   if (isRTL) {
     shaftStartX = displayWidth - margin.right;
     shaftEndX = margin.left + arrowHeadLength;
   }
-
   const totalShaftWidth = Math.abs(shaftEndX - shaftStartX);
   const yearSpan = config.endYear - config.startYear;
-
   // ---- Background ----
   ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, displayWidth, displayHeight);
-
   // ---- Thin arrow shaft ----
   ctx.beginPath();
   ctx.moveTo(shaftStartX, arrowY);
@@ -1469,7 +1384,6 @@ const arrowHeadHalfWidth = 6;
   ctx.strokeStyle = accentColor;
   ctx.lineWidth = arrowThickness;
   ctx.stroke();
-
   // ---- Arrow head ----
   const headTipX = isRTL ? shaftEndX - arrowHeadLength : shaftEndX + arrowHeadLength;
   const headBaseX = shaftEndX;
@@ -1480,31 +1394,26 @@ const arrowHeadHalfWidth = 6;
   ctx.closePath();
   ctx.fillStyle = accentColor;
   ctx.fill();
-
   // ---- Event ticks & labels ----
   const events = config.events;
   events.forEach(ev => {
     const ratio = (ev.year - config.startYear) / yearSpan;
     const x = isRTL ? (shaftStartX - ratio * totalShaftWidth) : (shaftStartX + ratio * totalShaftWidth);
-
     ctx.beginPath();
     ctx.moveTo(x, arrowY - tickSize);
     ctx.lineTo(x, arrowY + tickSize);
     ctx.strokeStyle = accentColor;
     ctx.lineWidth = 2;
     ctx.stroke();
-
     ctx.beginPath();
     ctx.arc(x, arrowY, 5, 0, 2 * Math.PI);
     ctx.fillStyle = accentColor;
     ctx.fill();
-
     const fontSizeYear = Math.max(11, 12 * displayWidth / 850);
     ctx.font = `bold ${fontSizeYear}px var(--ED-General-font-stack, sans-serif)`;
     ctx.fillStyle = textColor;
     ctx.textAlign = 'center';
     ctx.fillText(ev.year, x, arrowY - tickSize - 6);
-
     ctx.save();
     ctx.translate(x, arrowY - tickSize - 18);
     const angle = isRTL ? 0.35 : -0.35;
@@ -1515,14 +1424,12 @@ const arrowHeadHalfWidth = 6;
     ctx.textAlign = isRTL ? 'left' : 'right';
     ctx.fillText(t(ev.labelKey), 0, 0);
     ctx.restore();
-
     const fontSizeSub = Math.max(8, 9 * displayWidth / 850);
     ctx.font = `${fontSizeSub}px var(--ED-General-font-stack, sans-serif)`;
     ctx.fillStyle = secondaryColor;
     ctx.textAlign = 'center';
     ctx.fillText(t(ev.subKey), x, arrowY + tickSize + 14);
   });
-
   // ---- SCALE BAR (n years / segment) ----
   // Choose a nice round number of years that gives a bar length between 80-140px
   let bestYears = 5;
@@ -1537,15 +1444,12 @@ const arrowHeadHalfWidth = 6;
   const scaleY = arrowY + 65;                          // vertical position of scale bar
   const scaleBarHeight = 4;                            // thickness of the bar
   const scaleTickHeight = 8;
-
   // Draw a horizontal line from shaftStartX to shaftStartX + barWidth (adjust for RTL)
   let scaleStartX = shaftStartX;
   let scaleEndX = isRTL ? shaftStartX - barWidth : shaftStartX + barWidth;
-
   // Draw the scale bar (filled rectangle)
   ctx.fillStyle = secondaryColor;
   ctx.fillRect(scaleStartX, scaleY - scaleBarHeight/2, barWidth, scaleBarHeight);
-
   // Draw end ticks
   ctx.beginPath();
   ctx.moveTo(scaleStartX, scaleY - scaleTickHeight/2);
@@ -1553,22 +1457,18 @@ const arrowHeadHalfWidth = 6;
   ctx.strokeStyle = secondaryColor;
   ctx.lineWidth = 1.5;
   ctx.stroke();
-
   ctx.beginPath();
   ctx.moveTo(scaleEndX, scaleY - scaleTickHeight/2);
   ctx.lineTo(scaleEndX, scaleY + scaleTickHeight/2);
   ctx.stroke();
-
   // Label "0" at start
   const fontSizeScale = Math.max(9, 10 * displayWidth / 850);
   ctx.font = `${fontSizeScale}px var(--ED-General-font-stack, sans-serif)`;
   ctx.fillStyle = secondaryColor;
   ctx.textAlign = 'center';
   ctx.fillText('0', scaleStartX, scaleY - 10);
-
   // Label with the number of years at the end
   ctx.fillText(bestYears + ' ' + t('years'), scaleEndX, scaleY - 10);
-
   // Optional "Scale" label next to the bar
   // We'll place it to the left of the scaleStartX (or right if RTL)
   const scaleLabelX = isRTL ? scaleEndX - 40 : scaleStartX - 40;
@@ -1576,7 +1476,6 @@ const arrowHeadHalfWidth = 6;
   ctx.fillStyle = secondaryColor;
   ctx.textAlign = isRTL ? 'left' : 'right';
   ctx.fillText(t('scale') + ':', scaleLabelX, scaleY + 4);
-
   // ---- Title ----
   const fontSizeTitle = Math.max(14, 16 * displayWidth / 850);
   ctx.font = `bold ${fontSizeTitle}px var(--ED-General-font-stack, sans-serif)`;
@@ -1584,28 +1483,23 @@ const arrowHeadHalfWidth = 6;
   ctx.textAlign = 'center';
   ctx.fillText(t(config.titleKey), displayWidth / 2, margin.top - 30);
 }
-
-async function toggleAnswerForEx3(button) {
+async function hghExercicesType3ToggleAnswer(button) {
   const answerDiv = document.getElementById('ex3answer');
   if (!answerDiv) return;
-
   if (answerDiv.classList.contains('visible')) {
     answerDiv.classList.remove('visible');
     return;
   }
-
   const registered = await isUserRegistered();
   if (!registered) {                          // ← THIS BLOCK UNCOMMENTED
     const t = window.t || ((k) => k);
     alert(t('alertNotSigned') || 'You must sign in to view answers.');
     return;
   }
-
   answerDiv.classList.add('visible');
-
   // Build the histogram only once
   if (!document.getElementById('ex3chartContainer').hasChildNodes()) {
-    buildHistogram({
+    hghExercicesType3BuildHistogram({
       containerId: 'ex3chartContainer',
       title: 'ex3A_title',
       data: [
@@ -1622,28 +1516,23 @@ async function toggleAnswerForEx3(button) {
     });
   }
 }		
-
-async function toggleTimelineAnswer(button) {
+async function hghExercicesType6ToggleAnswer(button) {
   const answerDiv = document.getElementById('ex6answer');
   if (!answerDiv) return;
-
   if (answerDiv.classList.contains('visible')) {
     answerDiv.classList.remove('visible');
     return;
   }
-
   const registered = await isUserRegistered();
   if (!registered) {
     const t = window.t || ((k) => k);
     alert(t('alertNotSigned') || 'You must sign in to view answers.');
     return;
-  }
-
+}
   answerDiv.classList.add('visible');
-
   // Draw timeline only once
   if (!document.getElementById('ex6timelineCanvas').__timelineDrawn) {
-    drawTimelineType6({
+    hghExercicesType6DrawTimeline({
       containerId: 'ex6timelineCanvas',
       titleKey: 'ex6_timeline_title',
       events: [
@@ -1661,8 +1550,7 @@ async function toggleTimelineAnswer(button) {
     document.getElementById('ex6timelineCanvas').__timelineDrawn = true;
   }
 }
-
-async function toggleAnswer(answerId, button) {
+async function hghExercicesToggleAnswer(answerId, button) {
   const answerDiv = document.getElementById(answerId);
   if (!answerDiv) return;
   if (answerDiv.classList.contains('visible')) {
@@ -1678,12 +1566,27 @@ async function toggleAnswer(answerId, button) {
   answerDiv.classList.add('visible');
   // Draw canvas timeline when exercise 6 answer becomes visible
   if (answerId === 'ex6answer') {
-    requestAnimationFrame(() => {
-      drawTimeline();
-    });
-  }
+    const canvas = document.getElementById('ex6timelineCanvas');
+    if (canvas && !canvas.__timelineDrawn) {
+        hghExercicesType6DrawTimeline({
+            containerId: 'ex6timelineCanvas',
+            titleKey: 'ex6_timeline_title',
+            events: [
+                { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
+                { year: 1947, labelKey: 'ex6_event_truman_label', subKey: 'ex6_event_truman_sub' },
+                { year: 1948, labelKey: 'ex6_event_blockade_label', subKey: 'ex6_event_blockade_sub' },
+                { year: 1949, labelKey: 'ex6_event_nato_label', subKey: 'ex6_event_nato_sub' },
+                { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
+                { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
+            ],
+            startYear: 1945,
+            endYear: 1962,
+            scaleYears: [1945, 1950, 1955, 1960]
+        });
+        canvas.__timelineDrawn = true;
+    }
 }
-
+}
 const modal = document.getElementById('print-modal');
 const cancelBtn = document.getElementById('print-modal-cancel');
 const confirmBtn = document.getElementById('print-modal-confirm');
@@ -1691,15 +1594,12 @@ const radioQuestionsOnly = document.querySelector('input[value="questions-only"]
 const radioWithAnswers = document.querySelector('input[value="with-answers"]');
 const optionWithAnswersLabel = document.getElementById('option-with-answers');
 const authWarning = document.getElementById('auth-warning');
-
-window.openPrintModal = async function() {
+window.hghExercicesOpenPrintModal = async function() {
   if (!modal) return;
   const registered = await isUserRegistered();
   radioQuestionsOnly.checked = true;
   radioWithAnswers.checked = false;
-
   const t = window.t || ((k) => k);   // translation function
-
   if (registered) {
     optionWithAnswersLabel.classList.remove('disabled-option');
     authWarning.style.display = 'none';
@@ -1709,19 +1609,16 @@ window.openPrintModal = async function() {
     // Ensure the warning text is translated (the element has data-i18n but may not have been updated)
     authWarning.textContent = '⚠️ ' + t('authWarningPrint');
   }
-
   modal.style.display = 'flex';
   modal.setAttribute('aria-hidden', 'false');
   setTimeout(() => { if (confirmBtn) confirmBtn.focus(); }, 100);
 };
-
-function closePrintModal() {
+function hghExercicesClosePrintModal() {
   if (!modal) return;
   modal.style.display = 'none';
   modal.setAttribute('aria-hidden', 'true');
 }
-
-async function handlePrintWithOptions() {
+async function hghExercicesHandlePrintWithOptions() {
   const printWithAnswers = radioWithAnswers.checked;
   const registered = await isUserRegistered();
   if (printWithAnswers && !registered) {
@@ -1729,14 +1626,12 @@ async function handlePrintWithOptions() {
     alert(t('alertNotSigned') || 'You must sign in to print with answers.');
     return;
   }
-
   // ----- Save current visibility of all answers -----
   const allAnswers = document.querySelectorAll('[id$="answer"]');
   const previouslyVisible = new Set();
   allAnswers.forEach(a => {
     if (a.classList.contains('visible')) previouslyVisible.add(a.id);
   });
-
   // ----- Predefine timeline events to reuse -----
   const timelineEvents = [
     { year: 1945, labelKey: 'ex6_event_yalta_label', subKey: 'ex6_event_yalta_sub' },
@@ -1746,15 +1641,13 @@ async function handlePrintWithOptions() {
     { year: 1955, labelKey: 'ex6_event_warsaw_label', subKey: 'ex6_event_warsaw_sub' },
     { year: 1962, labelKey: 'ex6_event_cuba_label', subKey: 'ex6_event_cuba_sub' }
   ];
-
   if (printWithAnswers) {
     // Show all answers
     allAnswers.forEach(a => a.classList.add('visible'));
-
     // Build histogram if its container is still empty
     if (document.getElementById('ex3chartContainer') && 
         !document.getElementById('ex3chartContainer').hasChildNodes()) {
-      buildHistogram({
+      hghExercicesType3BuildHistogram({
         containerId: 'ex3chartContainer',
         title: 'ex3A_title',
         data: [
@@ -1770,11 +1663,10 @@ async function handlePrintWithOptions() {
         keyLabel: 'ex3A_key_label'
       });
     }
-
     // Draw timeline with white background for print, then restore after printing
     const timelineCanvas = document.getElementById('ex6timelineCanvas');
     if (timelineCanvas) {
-      drawTimelineType6({
+      hghExercicesType6DrawTimeline({
         containerId: 'ex6timelineCanvas',
         titleKey: 'ex6_timeline_title',
         events: timelineEvents,               // correct array now
@@ -1790,13 +1682,10 @@ async function handlePrintWithOptions() {
     // Hide all answers
     allAnswers.forEach(a => a.classList.remove('visible'));
   }
-
-  closePrintModal();
-
+  hghExercicesClosePrintModal();
   // Print after a short delay to let the DOM settle
   setTimeout(() => {
     window.print();
-
     // Restore original answer visibility after print
     function restoreState() {
       allAnswers.forEach(a => {
@@ -1806,11 +1695,10 @@ async function handlePrintWithOptions() {
           a.classList.remove('visible');
         }
       });
-      
       // Redraw timeline with screen theme if it was drawn for print
       const canvas = document.getElementById('ex6timelineCanvas');
       if (canvas && canvas.__needsRedrawAfterPrint) {
-        drawTimelineType6({
+        hghExercicesType6DrawTimeline({
           containerId: 'ex6timelineCanvas',
           titleKey: 'ex6_timeline_title',
           events: timelineEvents,              // same correct array
@@ -1821,11 +1709,9 @@ async function handlePrintWithOptions() {
         });
         canvas.__needsRedrawAfterPrint = false;
       }
-      
       window.removeEventListener('afterprint', restoreState);
     }
     window.addEventListener('afterprint', restoreState);
-
     // Fallback timeout in case 'afterprint' doesn't fire
     setTimeout(() => {
       allAnswers.forEach(a => {
@@ -1838,7 +1724,7 @@ async function handlePrintWithOptions() {
       // Also restore the timeline in the fallback
       const canvas = document.getElementById('ex6timelineCanvas');
       if (canvas && canvas.__needsRedrawAfterPrint) {
-        drawTimelineType6({
+        hghExercicesType6DrawTimeline({
           containerId: 'ex6timelineCanvas',
           titleKey: 'ex6_timeline_title',
           events: timelineEvents,
@@ -1852,19 +1738,18 @@ async function handlePrintWithOptions() {
     }, 2000);
   }, 200);
 }
-
-if (confirmBtn) confirmBtn.addEventListener('click', handlePrintWithOptions);
-if (cancelBtn) cancelBtn.addEventListener('click', closePrintModal);
+if (confirmBtn) confirmBtn.addEventListener('click', hghExercicesHandlePrintWithOptions);
+if (cancelBtn) cancelBtn.addEventListener('click', hghExercicesClosePrintModal);
 if (modal) {
   modal.addEventListener('click', function(e) {
-    if (e.target === modal) closePrintModal();
+    if (e.target === modal) hghExercicesClosePrintModal();
   });
 }
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-    closePrintModal();
+    hghExercicesClosePrintModal();
   }
 });
 		</script>
 	</body>
-</html>	
+</html>

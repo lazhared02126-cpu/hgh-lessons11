@@ -15,7 +15,6 @@
   border-color: var(--ED-General-color-border-hover);
   box-shadow: 0 12px 40px rgba(var(--ED-General-color-shadow-rgb), 0.08);
 }
-
 /* Question text */
 .hgh-exercices-type1-question {
   font-family: var(--ED-General-font-stack);
@@ -41,7 +40,6 @@
   border-radius: 8px;
   flex-shrink: 0;
 }
-
 /* Show‑answer button */
 .hgh-exercices-type1-button {
   display: inline-flex;
@@ -70,7 +68,6 @@
 .hgh-exercices-type1-button:active {
   transform: translateY(0);
 }
-
 /* Answer container */
 .hgh-exercices-type1-answer {
   display: none;
@@ -92,7 +89,6 @@
   padding: 0;
   list-style: none;
 }
-
 .hgh-exercices-type1-definitions dt {
   font-weight: 700;
   font-size: 1.05rem;
@@ -101,11 +97,9 @@
   position: relative;
   padding-left: 0.2rem;
 }
-
 .hgh-exercices-type1-definitions dt:first-child {
   margin-top: 0;
 }
-
 .hgh-exercices-type1-definitions dd {
   margin: 0 0 0.8rem 1.4rem;
   font-size: 1rem;
@@ -114,7 +108,6 @@
   border-left: 3px solid var(--ED-General-color-accent-light);
   padding-left: 1rem;
 }
-
 /* subtle bullet alternative (optional) */
 .hgh-exercices-type1-definitions dd::before {
   content: "";
@@ -126,7 +119,6 @@
   border-radius: 50%;
   top: 0.5rem;
 }
-
 @keyframes hghExType1FadeIn {
   from {
     opacity: 0;
@@ -163,7 +155,6 @@
   box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
   border-color: var(--ED-General-color-border-hover);
 }
-
 /* Question */
 .hgh-exercices-type2-question {
   font-weight: 650;
@@ -187,7 +178,6 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
-
 /* Image to analyse */
 .hgh-exercices-type2-doc {
   display: block;
@@ -202,7 +192,6 @@
   transform: scale(1.01);
   box-shadow: 0 10px 30px rgba(var(--ED-General-color-shadow-rgb), 0.1);
 }
-
 /* Show‑answer button */
 .hgh-exercices-type2-button {
   display: inline-flex;
@@ -222,7 +211,6 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
 }
-
 /* Answer block */
 .hgh-exercices-type2-answer {
   display: none;
@@ -240,7 +228,6 @@
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 /* Answer illustration image */
 .hgh-exercices-type2-answer-img {
   max-width: 100%;
@@ -249,7 +236,6 @@
   box-shadow: 0 4px 14px rgba(var(--ED-General-color-shadow-rgb), 0.06);
   margin-bottom: 1rem;
 }
-
 /* Answer text */
 .hgh-exercices-type2-answer-text {
   font-size: 1rem;
@@ -266,7 +252,7 @@
    HGH EXERCISES – TYPE 3: Table → Histogram
    (generic, reusable)
    ────────────────────────────────────────── */
-.type3-tabToHistogram-section {
+.hgh-exercices-type3-tabToHistogram-section {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--ED-General-color-surface);
@@ -275,13 +261,12 @@
   box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
   transition: box-shadow 0.3s, border-color 0.3s;
 }
-.type3-tabToHistogram-section:hover {
+.hgh-exercices-type3-tabToHistogram-section:hover {
   box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
   border-color: var(--ED-General-color-border-hover);
 }
-
 /* Question */
-.type3-tabToHistogram-question {
+.hgh-exercices-type3-tabToHistogram-question {
   font-weight: 650;
   font-size: 1.15rem;
   margin-bottom: 1rem;
@@ -290,7 +275,7 @@
   align-items: baseline;
   gap: 0.5rem;
 }
-.type3-tabToHistogram-question .question-number {
+.hgh-exercices-type3-tabToHistogram-question .question-number {
   background: var(--ED-General-color-accent-default);
   color: var(--ED-General-color-text-on-accent);
   font-weight: 800;
@@ -303,9 +288,8 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
-
 /* Source table */
-.type3-tabToHistogram-table {
+.hgh-exercices-type3-tabToHistogram-table {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0 1.5rem;
@@ -314,33 +298,31 @@
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(var(--ED-General-color-shadow-rgb), 0.05);
 }
-.type3-tabToHistogram-table th {
+.hgh-exercices-type3-tabToHistogram-table th {
   background: var(--ED-General-color-accent-default);
   color: var(--ED-General-color-text-on-accent);
   font-weight: 700;
   padding: 0.75rem 1rem;
   text-align: left;
 }
-.type3-tabToHistogram-table td {
+.hgh-exercices-type3-tabToHistogram-table td {
   padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--ED-General-color-border);
   background: var(--ED-General-color-bg-secondary);
 }
-.type3-tabToHistogram-table tr:last-child td {
+.hgh-exercices-type3-tabToHistogram-table tr:last-child td {
   border-bottom: none;
 }
-.type3-tabToHistogram-table tr:hover td {
+.hgh-exercices-type3-tabToHistogram-table tr:hover td {
   background: var(--ED-General-color-surface-hover);
 }
-
-.type3-tabToHistogram-table-source {
+.hgh-exercices-type3-tabToHistogram-table-source {
   font-size: 0.82rem;
   color: var(--ED-General-color-text-tertiary);
   margin: -0.8rem 0 1.2rem;
 }
-
 /* Show‑answer button */
-.type3-tabToHistogram-button {
+.hgh-exercices-type3-tabToHistogram-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -354,48 +336,44 @@
   box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
   transition: all 0.2s;
 }
-.type3-tabToHistogram-button:hover {
+.hgh-exercices-type3-tabToHistogram-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
 }
-
 /* Answer block */
-.type3-tabToHistogram-answer {
+.hgh-exercices-type3-tabToHistogram-answer {
   display: none;
   margin-top: 1.4rem;
   padding: 1.5rem;
   background: var(--ED-General-color-bg-secondary);
   border-radius: 18px;
   border-left: 5px solid var(--ED-General-color-accent-default);
-  animation: type3FadeIn 0.3s ease-out;
+  animation: hgh-exercices-type3-fade-in 0.3s ease-out;
 }
-.type3-tabToHistogram-answer.visible {
+.hgh-exercices-type3-tabToHistogram-answer.visible {
   display: block;
 }
-@keyframes type3FadeIn {
+@keyframes hgh-exercices-type3-fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 /* Chart title */
-.type3-tabToHistogram-chart-title {
+.hgh-exercices-type3-tabToHistogram-chart-title {
   font-weight: 700;
   font-size: 1.2rem;
   margin: 0 0 1rem;
   color: var(--ED-General-color-text-primary);
 }
-
 /* Chart container (bars) */
-.type3-tabToHistogram-chart {
+.hgh-exercices-type3-tabToHistogram-chart {
   margin: 1.2rem 0;
   display: flex;
   align-items: flex-end;
   gap: 1.5rem;
   padding-left: 0.5rem;
 }
-
 /* Y-axis scale */
-.type3-tabToHistogram-y-axis {
+.hgh-exercices-type3-tabToHistogram-y-axis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -405,66 +383,60 @@
   font-size: 0.8rem;
   color: var(--ED-General-color-text-secondary);
 }
-
 /* Column wrapper */
-.type3-tabToHistogram-col {
+.hgh-exercices-type3-tabToHistogram-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
   height: 240px;
 }
-.type3-tabToHistogram-col-value {
+.hgh-exercices-type3-tabToHistogram-col-value {
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 0.2rem;
 }
-
 /* Bars – generic colour variants */
-.type3-tabToHistogram-bar {
+.hgh-exercices-type3-tabToHistogram-bar {
   width: 50px;
   border-radius: 8px 8px 0 0;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   transition: height 0.3s ease;
 }
-
 /* Colour palette for data1 … data8 (add more if needed) */
-.type3-tabToHistogram-bar--data1  { background: #4a7fd9; }
-.type3-tabToHistogram-bar--data2  { background: #e8734a; }
-.type3-tabToHistogram-bar--data3  { background: #5ba85a; }
-.type3-tabToHistogram-bar--data4  { background: #f2c94c; }
-.type3-tabToHistogram-bar--data5  { background: #9b51e0; }
-.type3-tabToHistogram-bar--data6  { background: #f2994a; }
-.type3-tabToHistogram-bar--data7  { background: #219653; }
-.type3-tabToHistogram-bar--data8  { background: #eb5757; }
-
+.hgh-exercices-type3-tabToHistogram-bar--data1  { background: #4a7fd9; }
+.hgh-exercices-type3-tabToHistogram-bar--data2  { background: #e8734a; }
+.hgh-exercices-type3-tabToHistogram-bar--data3  { background: #5ba85a; }
+.hgh-exercices-type3-tabToHistogram-bar--data4  { background: #f2c94c; }
+.hgh-exercices-type3-tabToHistogram-bar--data5  { background: #9b51e0; }
+.hgh-exercices-type3-tabToHistogram-bar--data6  { background: #f2994a; }
+.hgh-exercices-type3-tabToHistogram-bar--data7  { background: #219653; }
+.hgh-exercices-type3-tabToHistogram-bar--data8  { background: #eb5757; }
 /* Column label */
-.type3-tabToHistogram-col-name {
+.hgh-exercices-type3-tabToHistogram-col-name {
   margin-top: 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
 }
-
 /* Source and scale */
-.type3-tabToHistogram-source,
-.type3-tabToHistogram-scale {
+.hgh-exercices-type3-tabToHistogram-source,
+.hgh-exercices-type3-tabToHistogram-scale {
   font-size: 0.85rem;
   color: var(--ED-General-color-text-tertiary);
   margin: 0.4rem 0 0.2rem;
 }
-
 /* Legend */
-.type3-tabToHistogram-key {
+.hgh-exercices-type3-tabToHistogram-key {
   margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
-.type3-tabToHistogram-key-label {
+.hgh-exercices-type3-tabToHistogram-key-label {
   font-weight: 600;
   margin-right: 0.5rem;
 }
-.type3-tabToHistogram-swatch {
+.hgh-exercices-type3-tabToHistogram-swatch {
   display: inline-block;
   width: 14px;
   height: 14px;
@@ -474,17 +446,17 @@
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 /* Swatch colours must match bar palette */
-.type3-tabToHistogram-swatch--data1  { background: #4a7fd9; }
-.type3-tabToHistogram-swatch--data2  { background: #e8734a; }
-.type3-tabToHistogram-swatch--data3  { background: #5ba85a; }
-.type3-tabToHistogram-swatch--data4  { background: #f2c94c; }
-.type3-tabToHistogram-swatch--data5  { background: #9b51e0; }
-.type3-tabToHistogram-swatch--data6  { background: #f2994a; }
-.type3-tabToHistogram-swatch--data7  { background: #219653; }
-.type3-tabToHistogram-swatch--data8  { background: #eb5757; }
+.hgh-exercices-type3-tabToHistogram-swatch--data1  { background: #4a7fd9; }
+.hgh-exercices-type3-tabToHistogram-swatch--data2  { background: #e8734a; }
+.hgh-exercices-type3-tabToHistogram-swatch--data3  { background: #5ba85a; }
+.hgh-exercices-type3-tabToHistogram-swatch--data4  { background: #f2c94c; }
+.hgh-exercices-type3-tabToHistogram-swatch--data5  { background: #9b51e0; }
+.hgh-exercices-type3-tabToHistogram-swatch--data6  { background: #f2994a; }
+.hgh-exercices-type3-tabToHistogram-swatch--data7  { background: #219653; }
+.hgh-exercices-type3-tabToHistogram-swatch--data8  { background: #eb5757; }
 /* Print preservation */
 @media print {
-  .type3-tabToHistogram-bar {
+  .hgh-exercices-type3-tabToHistogram-bar {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     border: 1px solid #000;
@@ -494,7 +466,7 @@
 /* ───────────────────────────────────────────────
    HGH EXERCISES – TYPE 4: Analyse & Write Paragraph
    ─────────────────────────────────────────────── */
-.type4-analyseParagraph-section {
+.hgh-exercices-type4-analyseParagraph-section {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--ED-General-color-surface);
@@ -503,13 +475,12 @@
   box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
   transition: box-shadow 0.3s, border-color 0.3s;
 }
-.type4-analyseParagraph-section:hover {
+.hgh-exercices-type4-analyseParagraph-section:hover {
   box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
   border-color: var(--ED-General-color-border-hover);
 }
-
 /* Question */
-.type4-analyseParagraph-question {
+.hgh-exercices-type4-analyseParagraph-question {
   font-weight: 650;
   font-size: 1.15rem;
   margin-bottom: 1rem;
@@ -518,7 +489,7 @@
   align-items: baseline;
   gap: 0.5rem;
 }
-.type4-analyseParagraph-question .question-number {
+.hgh-exercices-type4-analyseParagraph-question .question-number {
   background: var(--ED-General-color-accent-default);
   color: var(--ED-General-color-text-on-accent);
   font-weight: 800;
@@ -531,9 +502,8 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
-
 /* Show‑answer button */
-.type4-analyseParagraph-button {
+.hgh-exercices-type4-analyseParagraph-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -547,31 +517,29 @@
   box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
   transition: all 0.2s;
 }
-.type4-analyseParagraph-button:hover {
+.hgh-exercices-type4-analyseParagraph-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
 }
-
 /* Answer block */
-.type4-analyseParagraph-answer {
+.hgh-exercices-type4-analyseParagraph-answer {
   display: none;
   margin-top: 1.4rem;
   padding: 1.5rem;
   background: var(--ED-General-color-bg-secondary);
   border-radius: 18px;
   border-left: 5px solid var(--ED-General-color-accent-default);
-  animation: type4FadeIn 0.3s ease-out;
+  animation: hgh-exercices-type4-fade-in 0.3s ease-out;
 }
-.type4-analyseParagraph-answer.visible {
+.hgh-exercices-type4-analyseParagraph-answer.visible {
   display: block;
 }
-@keyframes type4FadeIn {
+@keyframes hgh-exercices-type4-fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 /* Part labels (e.g. "Analyse:", "Paragraph:") */
-.type4-analyseParagraph-label {
+.hgh-exercices-type4-analyseParagraph-label {
   display: inline-block;
   font-weight: 700;
   font-size: 1rem;
@@ -581,12 +549,11 @@
   border-radius: 20px;
   margin: 1.3rem 0 0.6rem;
 }
-.type4-analyseParagraph-label:first-child {
+.hgh-exercices-type4-analyseParagraph-label:first-child {
   margin-top: 0;
 }
-
 /* Content block for bullet points or paragraph */
-.type4-analyseParagraph-content {
+.hgh-exercices-type4-analyseParagraph-content {
   margin: 0 0 1.2rem 0;
   font-size: 1rem;
   line-height: 1.7;
@@ -597,19 +564,18 @@
   border: 1px solid var(--ED-General-color-border);
   white-space: pre-line;
 }
-
 /* For bullet list styling inside content */
-.type4-analyseParagraph-content ul,
-.type4-analyseParagraph-content ol {
+.hgh-exercices-type4-analyseParagraph-content ul,
+.hgh-exercices-type4-analyseParagraph-content ol {
   margin: 0.5rem 0 0.5rem 1.2rem;
   padding: 0;
 }
-.type4-analyseParagraph-content li {
+.hgh-exercices-type4-analyseParagraph-content li {
   margin-bottom: 0.3rem;
 }
 /* Responsive */
 @media (max-width: 600px) {
-  .type4-analyseParagraph-section {
+  .hgh-exercices-type4-analyseParagraph-section {
     padding: 1.2rem;
     border-radius: 16px;
   }
@@ -617,7 +583,7 @@
 /* ───────────────────────────────────────────────
    HGH EXERCISES – TYPE 5: Write an Article
    ─────────────────────────────────────────────── */
-.type5-articleWriting-section {
+.hgh-exercices-type5-articleWriting-section {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--ED-General-color-surface);
@@ -626,13 +592,12 @@
   box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
   transition: box-shadow 0.3s, border-color 0.3s;
 }
-.type5-articleWriting-section:hover {
+.hgh-exercices-type5-articleWriting-section:hover {
   box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
   border-color: var(--ED-General-color-border-hover);
 }
-
 /* Question */
-.type5-articleWriting-question {
+.hgh-exercices-type5-articleWriting-question {
   font-weight: 650;
   font-size: 1.15rem;
   margin-bottom: 1rem;
@@ -641,7 +606,7 @@
   align-items: baseline;
   gap: 0.5rem;
 }
-.type5-articleWriting-question .question-number {
+.hgh-exercices-type5-articleWriting-question .question-number {
   background: var(--ED-General-color-accent-default);
   color: var(--ED-General-color-text-on-accent);
   font-weight: 800;
@@ -654,9 +619,8 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
-
 /* Show‑answer button */
-.type5-articleWriting-button {
+.hgh-exercices-type5-articleWriting-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -670,32 +634,30 @@
   box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
   transition: all 0.2s;
 }
-.type5-articleWriting-button:hover {
+.hgh-exercices-type5-articleWriting-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
 }
-
 /* Answer block */
-.type5-articleWriting-answer {
+.hgh-exercices-type5-articleWriting-answer {
   display: none;
   margin-top: 1.4rem;
   padding: 1.5rem;
   background: var(--ED-General-color-bg-secondary);
   border-radius: 18px;
   border-left: 5px solid var(--ED-General-color-accent-default);
-  animation: type5FadeIn 0.3s ease-out;
+  animation: hgh-exercices-type5-fade-in 0.3s ease-out;
   line-height: 1.5;                /* ⬅ tighter lines */
 }
-.type5-articleWriting-answer.visible {
+.hgh-exercices-type5-articleWriting-answer.visible {
   display: block;
 }
-@keyframes type5FadeIn {
+@keyframes hgh-exercices-type5-fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 /* Part labels (Analyse, Plan, Production) */
-.type5-articleWriting-label {
+.hgh-exercices-type5-articleWriting-label {
   display: inline-block;
   font-weight: 700;
   font-size: 0.95rem;
@@ -705,12 +667,11 @@
   border-radius: 20px;
   margin: 1rem 0 0.5rem;
 }
-.type5-articleWriting-label:first-child {
+.hgh-exercices-type5-articleWriting-label:first-child {
   margin-top: 0;
 }
-
 /* Content block (for Analyse text, Plan list, Production text) */
-.type5-articleWriting-content {
+.hgh-exercices-type5-articleWriting-content {
   margin: 0 0 0.8rem 0;
   font-size: 1rem;
   line-height: 1.5;                /* tighter */
@@ -720,41 +681,38 @@
   border-radius: 12px;
   border: 1px solid var(--ED-General-color-border);
 }
-
 /* For lists inside content (Plan) */
-.type5-articleWriting-content ul,
-.type5-articleWriting-content ol {
+.hgh-exercices-type5-articleWriting-content ul,
+.hgh-exercices-type5-articleWriting-content ol {
   margin: 0.3rem 0 0.3rem 1.2rem;
   padding: 0;
 }
-.type5-articleWriting-content li {
+.hgh-exercices-type5-articleWriting-content li {
   margin-bottom: 0.2rem;
 }
-
 /* Article structure headings */
-.type5-articleWriting-title {
+.hgh-exercices-type5-articleWriting-title {
   margin: 0.8rem 0 0.3rem;
   font-weight: 750;
   font-size: 1.15rem;
 }
-.type5-articleWriting-subtitle {
+.hgh-exercices-type5-articleWriting-subtitle {
   margin: 0.6rem 0 0.2rem;
   font-weight: 700;
   font-size: 1.05rem;
 }
-.type5-articleWriting-subsubtitle {
+.hgh-exercices-type5-articleWriting-subsubtitle {
   margin: 0.4rem 0 0.1rem;
   font-weight: 700;
   font-size: 1rem;
 }
-
 /* Override tight margins inside Production container */
-.type5-articleWriting-content .type5-articleWriting-title:first-child {
+.hgh-exercices-type5-articleWriting-content .hgh-exercices-type5-articleWriting-title:first-child {
   margin-top: 0;
 }
 /* Responsive */
 @media (max-width: 600px) {
-  .type5-articleWriting-section {
+  .hgh-exercices-type5-articleWriting-section {
     padding: 1.2rem;
     border-radius: 16px;
   }
@@ -762,7 +720,7 @@
 /* ───────────────────────────────────────────────
    HGH EXERCISES – TYPE 6: Timeline (canvas)
    ─────────────────────────────────────────────── */
-.type6-timeline-section {
+.hgh-exercices-type6-timeline-section {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--ED-General-color-surface);
@@ -771,13 +729,12 @@
   box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
   transition: box-shadow 0.3s, border-color 0.3s;
 }
-.type6-timeline-section:hover {
+.hgh-exercices-type6-timeline-section:hover {
   box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07);
   border-color: var(--ED-General-color-border-hover);
 }
-
 /* Question */
-.type6-timeline-question {
+.hgh-exercices-type6-timeline-question {
   font-weight: 650;
   font-size: 1.15rem;
   margin-bottom: 1rem;
@@ -786,7 +743,7 @@
   align-items: baseline;
   gap: 0.5rem;
 }
-.type6-timeline-question .question-number {
+.hgh-exercices-type6-timeline-question .question-number {
   background: var(--ED-General-color-accent-default);
   color: var(--ED-General-color-text-on-accent);
   font-weight: 800;
@@ -799,9 +756,8 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
-
 /* Show‑answer button */
-.type6-timeline-button {
+.hgh-exercices-type6-timeline-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -815,36 +771,34 @@
   box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3);
   transition: all 0.2s;
 }
-.type6-timeline-button:hover {
+.hgh-exercices-type6-timeline-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4);
 }
-
 /* Answer block */
-.type6-timeline-answer {
+.hgh-exercices-type6-timeline-answer {
   display: none;
   margin-top: 1.4rem;
   padding: 1.5rem;
   background: var(--ED-General-color-bg-secondary);
   border-radius: 18px;
   border-left: 5px solid var(--ED-General-color-accent-default);
-  animation: type6FadeIn 0.3s ease-out;
+  animation: hgh-exercices-type6-fade-in 0.3s ease-out;
 }
-.type6-timeline-answer.visible {
+.hgh-exercices-type6-timeline-answer.visible {
   display: block;
 }
-@keyframes type6FadeIn {
+@keyframes hgh-exercices-type6-fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 /* Canvas container */
-.type6-timeline-canvas-container {
+.hgh-exercices-type6-timeline-canvas-container {
   width: 100%;
   max-width: 850px;
   margin: 0 auto;
 }
-.type6-timeline-canvas {
+.hgh-exercices-type6-timeline-canvas {
   display: block;
   width: 100%;
   height: auto;
@@ -852,14 +806,12 @@
   background: var(--ED-General-color-surface);
   border: 1px solid var(--ED-General-color-border);
 }
-
 /* Fallback text (hidden) */
-.type6-timeline-fallback {
+.hgh-exercices-type6-timeline-fallback {
   display: none;
 }
-
 @media print {
-  .type6-timeline-canvas {
+  .hgh-exercices-type6-timeline-canvas {
     background: #fff;
   }
 }
