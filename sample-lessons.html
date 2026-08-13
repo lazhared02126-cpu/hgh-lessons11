@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title data-i18n="lessonPageTitle">Lesson – History & Geography Hub</title>
+		<link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+		<link rel="manifest" href="/manifest.json">
+		<link rel="stylesheet" href="ED-general-common.css">
+		<link rel="stylesheet" href="hgh-lessons.css">
+		<style>
+			:root {
+            --ED-General-color-bg: #f5f1eb;
+            --ED-General-color-bg-secondary: #ede7df;
+            --ED-General-color-surface: #ffffff;
+            --ED-General-color-surface-hover: #fafaf8;
+            --ED-General-color-text-primary: #1e293b;
+            --ED-General-color-text-secondary: #5a6c7d;
+            --ED-General-color-text-tertiary: #8b9aab;
+            --ED-General-color-border: #e2dcd4;
+            --ED-General-color-border-hover: #cbc3b8;
+            --ED-General-color-shadow-rgb: 60, 50, 40;
+            --ED-General-color-accent-default: #4a7fd9;
+            --ED-General-color-accent-light: #e8f1fb;
+            --ED-General-color-accent-soft: #f0f5fc;
+            --ED-General-color-header-gradient-start: #fefdfb;
+            --ED-General-color-header-gradient-mid1: #faf8f4;
+            --ED-General-color-header-gradient-mid2: #f6f3ee;
+            --ED-General-color-header-gradient-end: #f2efe8;
+            --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+            --ED-General-color-accent-rgb: 74, 127, 217;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #7b8cb0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+            --ED-General-color-text-on-accent: #ffffff;
+            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+            --ED-General-transition-speed: 0.3s;
+            --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+            --lesson-card-radius: 18px;
+            --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+            --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+			}
+			[data-theme="dark"] {
+            --ED-General-color-bg: #171a20;
+            --ED-General-color-bg-secondary: #1e2129;
+            --ED-General-color-surface: #23262f;
+            --ED-General-color-surface-hover: #2a2e38;
+            --ED-General-color-text-primary: #e2e4ea;
+            --ED-General-color-text-secondary: #b0b5c2;
+            --ED-General-color-text-tertiary: #7d8494;
+            --ED-General-color-border: #32353e;
+            --ED-General-color-border-hover: #454952;
+            --ED-General-color-shadow-rgb: 0, 0, 0;
+            --ED-General-color-accent-default: #7aafff;
+            --ED-General-color-accent-light: #1e2d45;
+            --ED-General-color-accent-soft: #1a2535;
+            --ED-General-color-header-gradient-start: #1f222d;
+            --ED-General-color-header-gradient-mid1: #1c1f29;
+            --ED-General-color-header-gradient-mid2: #191c24;
+            --ED-General-color-header-gradient-end: #171a20;
+            --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+            --ED-General-color-accent-rgb: 122, 175, 255;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #c4d0f0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+            --ED-General-color-text-on-accent: #12151c;
+            --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+            --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+			}
+		</style>
+	</head>
+	<body>
+		<!-- PRINT HEADER (visible only when printing) -->
+		<div id="print-header" aria-hidden="true">
+			<div class="print-header-inner">
+				<img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">
+				<span class="print-title" data-i18n="printHeaderTitle">History & Geography Hub – Lesson</span>
+			</div>
+		</div>
+		<header id="header-container"></header>
+		<main>
+			<div class="lesson-container">
+				<div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">History / Module 1: The Cold War</div>
+				<h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">The Cold War: Origins and Crises (1947-1962)</h1>
+				<!-- Introduction -->
+				<div class="lesson-intro" id="intro" data-print-section="lesson">
+					<h2 class="section-title" data-i18n="sectionIntro">Introduction</h2>
+					<p data-i18n="introText">After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.</p>
+				</div>
+				<!-- Part I – Refactored with sub‑headings -->
+				<div class="lesson-part" id="part1" data-print-section="lesson">
+					<h2 class="section-title">
+						<span class="roman-number">I</span> <span data-i18n="sectionPart1">The Formation of Blocs</span>
+					</h2>
+
+					<!-- 1. -->
+					<h3 class="sub-numeric-title">
+						<span class="ordinal-number">1</span>
+						<span data-i18n="part1Sub1Title">The American Strategy of Containment</span>
+					</h3>
+
+					<!-- a. -->
+					<h4 class="sub-alpha-title">
+						<span class="alpha-number">a</span>
+						<span data-i18n="part1Sub1aTitle">Truman Doctrine & Marshall Plan</span>
+					</h4>
+					<p data-i18n="part1Sub1aText">In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment.</p>
+
+					<!-- b. -->
+					<h4 class="sub-alpha-title">
+						<span class="alpha-number">b</span>
+						<span data-i18n="part1Sub1bTitle">Soviet Response & Bloc Division</span>
+					</h4>
+					<p data-i18n="part1Sub1bText">The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.</p>
+
+					<!-- 2. -->
+					<h3 class="sub-numeric-title">
+						<span class="ordinal-number">2</span>
+						<span data-i18n="part1Sub2Title">The Truman Doctrine’s Support</span>
+					</h3>
+
+					<!-- a. -->
+					<h4 class="sub-alpha-title">
+						<span class="alpha-number">a</span>
+						<span data-i18n="part1Sub2aTitle">Military Aid</span>
+					</h4>
+					<p data-i18n="part1Sub2aText">The Truman Doctrine offered military aid to countries threatened by communism.</p>
+
+					<!-- b. -->
+					<h4 class="sub-alpha-title">
+						<span class="alpha-number">b</span>
+						<span data-i18n="part1Sub2bTitle">Economic Aid</span>
+					</h4>
+					<p data-i18n="part1Sub2bText">It also provided economic assistance to help those nations resist communist influence.</p>
+				</div>
+
+				<!-- Part II -->
+				<div class="lesson-part" id="part2" data-print-section="lesson">
+					<h2 class="section-title">
+						<span class="roman-number">II</span> <span data-i18n="sectionPart2">Major Crises of the Cold War</span>
+					</h2>
+					<p data-i18n="part2Text">The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.</p>
+				</div>
+				<!-- Conclusion -->
+				<div class="lesson-conclusion" id="conclusion" data-print-section="lesson">
+					<h2 class="section-title" data-i18n="sectionConclusion">Conclusion</h2>
+					<p data-i18n="conclusionText">The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.</p>
+				</div>
+				<!-- Definitions -->
+				<div class="lesson-section" id="definitions" data-print-section="definitions">
+					<h2 class="section-title" data-i18n="sectionDefinitions">Definitions</h2>
+					<div class="definition-category key-locations">
+						<h3 data-i18n="defLocations">📍 Locations</h3>
+						<ul>
+							<li><strong class="key-location" data-i18n="defBerlin">Berlin</strong>: <span data-i18n="defBerlinDesc">Symbol of the East‑West division; site of the blockade and the wall.</span></li>
+							<li><strong class="key-location" data-i18n="defCuba">Cuba</strong>: <span data-i18n="defCubaDesc">Island where the 1962 missile crisis occurred.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-persons">
+						<h3 data-i18n="defPersons">👤 Persons</h3>
+						<ul>
+							<li><strong class="key-person" data-i18n="defTruman">Harry S. Truman</strong>: <span data-i18n="defTrumanDesc">US President who implemented the Truman Doctrine.</span></li>
+							<li><strong class="key-person" data-i18n="defStalin">Joseph Stalin</strong>: <span data-i18n="defStalinDesc">Soviet leader during the early Cold War.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-organizations">
+						<h3 data-i18n="defOrganizations">🏛️ Organizations</h3>
+						<ul>
+							<li><strong class="key-organization" data-i18n="defNATO">NATO</strong>: <span data-i18n="defNATODesc">North Atlantic Treaty Organization, founded 1949.</span></li>
+							<li><strong class="key-organization" data-i18n="defWarsawPact">Warsaw Pact</strong>: <span data-i18n="defWarsawPactDesc">Military alliance of Soviet bloc, founded 1955.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-treaties">
+						<h3 data-i18n="defTreaty">📜 Treaty</h3>
+						<ul>
+							<li><strong class="key-treaty" data-i18n="defPotsdam">Potsdam Conference (1945)</strong>: <span data-i18n="defPotsdamDesc">Meeting of Allied leaders that heightened tensions over Germany.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-events">
+						<h3 data-i18n="defEvents">⚡ Events</h3>
+						<ul>
+							<li><strong class="key-event" data-i18n="defCubanMissile">Cuban Missile Crisis (1962)</strong>: <span data-i18n="defCubanMissileDesc">13‑day confrontation between US and USSR over Soviet missiles in Cuba.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-years">
+						<h3 data-i18n="defYears">📅 Years & Periods</h3>
+						<ul>
+							<li><strong class="key-year">1947</strong>: <span data-i18n="defYear1947">Truman Doctrine and Marshall Plan launched.</span></li>
+							<li><strong class="key-year">1948–1949</strong>: <span data-i18n="defYearBerlinBlockade">Berlin Blockade – first major Cold War crisis.</span></li>
+							<li><strong class="key-year">1962</strong>: <span data-i18n="defYearCubanMissile">Cuban Missile Crisis – peak of nuclear tension.</span></li>
+						</ul>
+					</div>
+					<div class="definition-category key-others">
+						<h3 data-i18n="defOthers">🔖 Others</h3>
+						<ul>
+							<li><strong class="key-other" data-i18n="defIronCurtain">Iron Curtain</strong>: <span data-i18n="defIronCurtainDesc">Term describing the division of Europe.</span></li>
+						</ul>
+					</div>
+				</div>
+				<div class="summary-box" data-print-section="lesson" data-i18n="summaryText">Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.</div>
+				<div class="lesson-section" id="gallery" data-print-section="gallery">
+					<h2 class="section-title" data-i18n="sectionGallery">🖼️ Gallery</h2>
+					<div class="gallery">
+						<img src="https://placehold.co/200x150?text=Cold+War+Map" alt="Cold War Map" data-i18n-alt="galleryAlt1" loading="lazy">
+						<img src="https://placehold.co/200x150?text=Berlin+Airlift" alt="Berlin Airlift" data-i18n-alt="galleryAlt2" loading="lazy">
+						<video controls width="200" data-i18n-title="galleryVideoTitle" preload="metadata">
+							<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+						</video>
+						<p><a href="https://en.wikipedia.org/wiki/Cold_War" target="_blank" rel="noopener" data-i18n="galleryLinkPreview">🌐 Wikipedia: Cold War overview</a></p>
+					</div>
+				</div>
+				<div style="text-align:center; margin-top:2rem;">
+					<button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ Print / Save as PDF</button>
+				</div>
+				<div style="text-align:center;">
+					<a href="HGH_y4sec_secLet_his_exercisess_mod1_lesson1_part1.html" class="go-link">
+						📝 <span data-i18n="goToExercise">Go to Exercise</span>
+					</a>
+				</div>
+			</div>
+		</main>
+		<!-- PRINT SECTION SELECTION MODAL -->
+		<div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+			<div class="print-modal-content">
+				<h3 class="print-modal-title" id="print-modal-title">Select Sections to Print</h3>
+				<p class="print-modal-subtitle">Choose one or more sections to include:</p>
+				<div class="print-modal-options">
+					<label class="print-option">
+						<input type="checkbox" id="print-lesson" checked>
+						<span class="print-option-label">📖 Lesson</span>
+						<span class="print-option-desc">Introduction, parts, conclusion &amp; summary</span>
+					</label>
+					<label class="print-option">
+						<input type="checkbox" id="print-definitions" checked>
+						<span class="print-option-label">📚 Definitions</span>
+						<span class="print-option-desc">Key terms, people, locations &amp; more</span>
+					</label>
+					<label class="print-option">
+						<input type="checkbox" id="print-gallery" checked>
+						<span class="print-option-label">🖼️ Gallery</span>
+						<span class="print-option-desc">Images, videos &amp; links</span>
+					</label>
+				</div>
+				<div class="print-modal-actions">
+					<button class="print-modal-cancel" id="print-modal-cancel">Cancel</button>
+					<button class="print-modal-confirm" id="print-modal-confirm">🖨️ Print Selected</button>
+				</div>
+			</div>
+		</div>
+		<footer id="footer-container"></footer>
+		<div id="print-footer" aria-hidden="true">
+			<span data-i18n="printFooterText">© History & Geography Hub</span>
+		</div>
+		<script src="ED-general-translations-data.js"></script>
+		<script src="ED-general-translation.js"></script>
+		<script src="ED-general-auth.js"></script>
+		<script src="ED-general-profile.js"></script>
+		<script src="ED-general-encrypted-backup.js"></script>
+		<script src="hgh-pwa.js"></script>
+		<script src="hgh-analytics.js"></script>
+		<script src="hgh-init.js"></script>
+		<script src="lesson-gallery-modal.js"></script>
+		<script>
+			const HGH_UI_TEXT_LESSON = {
+				en: {
+					moduleName: "History / Module 1: The Cold War",
+					lessonTitleSample: "The Cold War: Origins and Crises (1947-1962)",
+					sectionIntro: "Introduction",
+					sectionPart1: "The Formation of Blocs",
+					part1Sub1Title: "The American Strategy of Containment",
+					part1Sub1aTitle: "Truman Doctrine & Marshall Plan",
+					part1Sub1aText: "In 1947, the Truman Doctrine and the Marshall Plan marked the beginning of the American strategy of containment.",
+					part1Sub1bTitle: "Soviet Response & Bloc Division",
+					part1Sub1bText: "The Soviet Union responded by creating the Cominform and later the Warsaw Pact (1955). Europe was divided between a Western bloc led by the USA and an Eastern bloc dominated by the USSR.",
+					part1Sub2Title: "The Truman Doctrine’s Support",
+					part1Sub2aTitle: "Military Aid",
+					part1Sub2aText: "The Truman Doctrine offered military aid to countries threatened by communism.",
+					part1Sub2bTitle: "Economic Aid",
+					part1Sub2bText: "It also provided economic assistance to help those nations resist communist influence.",
+					sectionPart2: "Major Crises of the Cold War",
+					sectionConclusion: "Conclusion",
+					sectionDefinitions: "Definitions",
+					sectionGallery: "Gallery",
+					introText: "After World War II, the alliance between the United States and the Soviet Union quickly dissolved, giving way to a prolonged period of tension known as the Cold War. This ideological, political, and military rivalry reshaped global politics and led to several acute crises.",
+					part2Text: "The Berlin Blockade (1948-1949), the Korean War (1950-1953), and the Cuban Missile Crisis (1962) are emblematic of the direct, though localized, confrontations between the superpowers. Each crisis brought the world close to a nuclear conflict, but ultimately diplomacy and deterrence prevailed.",
+					conclusionText: "The Cold War, despite its name, involved intense proxy wars, espionage, and an arms race. It fundamentally shaped international relations for nearly half a century, until the collapse of the USSR in 1991.",
+					summaryText: "Key takeaway: The Cold War was a multi‑faceted conflict fought through ideology, economics, and proxy wars, shaping the world order until 1991.",
+					defLocations: "Locations",
+					defPersons: "Persons",
+					defOrganizations: "Organizations",
+					defTreaty: "Treaty",
+					defEvents: "Events",
+					defYears: "Years & Periods",
+					defOthers: "Others",
+					defBerlin: "Berlin",
+					defBerlinDesc: "Symbol of the East‑West division; site of the blockade and the wall.",
+					defCuba: "Cuba",
+					defCubaDesc: "Island where the 1962 missile crisis occurred.",
+					defTruman: "Harry S. Truman",
+					defTrumanDesc: "US President who implemented the Truman Doctrine.",
+					defStalin: "Joseph Stalin",
+					defStalinDesc: "Soviet leader during the early Cold War.",
+					defNATO: "NATO",
+					defNATODesc: "North Atlantic Treaty Organization, founded 1949.",
+					defWarsawPact: "Warsaw Pact",
+					defWarsawPactDesc: "Military alliance of Soviet bloc, founded 1955.",
+					defPotsdam: "Potsdam Conference (1945)",
+					defPotsdamDesc: "Meeting of Allied leaders that heightened tensions over Germany.",
+					defCubanMissile: "Cuban Missile Crisis (1962)",
+					defCubanMissileDesc: "13‑day confrontation between US and USSR over Soviet missiles in Cuba.",
+					defIronCurtain: "Iron Curtain",
+					defIronCurtainDesc: "Term describing the division of Europe.",
+					defYear1947: "Truman Doctrine and Marshall Plan launched.",
+					defYearBerlinBlockade: "Berlin Blockade – first major Cold War crisis.",
+					defYearCubanMissile: "Cuban Missile Crisis – peak of nuclear tension.",
+					defUnitedStates: "United States",
+					defSovietUnion: "Soviet Union",
+					defUSA: "USA",
+					defUSSR: "USSR",
+					defTrumanDoctrine: "Truman Doctrine",
+					defMarshallPlan: "Marshall Plan",
+					defCominform: "Cominform",
+					defBerlinBlockade: "Berlin Blockade",
+					defKoreanWar: "Korean War",
+					defColdWar: "Cold War",
+					defEasternBloc: "Eastern bloc",
+					defWesternBloc: "Western bloc",
+					printButton: "🖨️ Print / Save as PDF",
+					printHeaderTitle: "History & Geography Hub – Lesson",
+					printFooterText: "© History & Geography Hub",
+					galleryAlt1: "Cold War Map",
+					galleryAlt2: "Berlin Airlift",
+					galleryVideoTitle: "Short video about the Cold War",
+					galleryLinkPreview: "Wikipedia: Cold War overview"
+				},
+				fr: {
+					moduleName: "Histoire / Module 1 : La Guerre Froide",
+					lessonTitleSample: "La Guerre Froide : Origines et Crises (1947-1962)",
+					sectionIntro: "Introduction",
+					sectionPart1: "La Formation des Blocs",
+					part1Sub1Title: "La stratégie américaine d’endiguement",
+					part1Sub1aTitle: "Doctrine Truman et Plan Marshall",
+					part1Sub1aText: "En 1947, la doctrine Truman et le plan Marshall marquèrent le début de la stratégie américaine d’endiguement.",
+					part1Sub1bTitle: "Réponse soviétique et division des blocs",
+					part1Sub1bText: "L’Union soviétique répliqua en créant le Kominform puis le Pacte de Varsovie (1955). L’Europe fut divisée entre un bloc occidental mené par les États‑Unis et un bloc oriental dominé par l’URSS.",
+					part1Sub2Title: "Le soutien de la doctrine Truman",
+					part1Sub2aTitle: "Aide militaire",
+					part1Sub2aText: "La doctrine Truman offrait une aide militaire aux pays menacés par le communisme.",
+					part1Sub2bTitle: "Aide économique",
+					part1Sub2bText: "Elle fournissait également une assistance économique pour aider ces nations à résister à l’influence communiste.",
+					sectionPart2: "Les Grandes Crises de la Guerre Froide",
+					sectionConclusion: "Conclusion",
+					sectionDefinitions: "Définitions",
+					sectionGallery: "Galerie",
+					introText: "Après la Seconde Guerre mondiale, l'alliance entre les États‑Unis et l'Union soviétique se désagrégea rapidement, laissant place à une longue période de tension appelée Guerre froide. Cette rivalité idéologique, politique et militaire remodela la politique mondiale et entraîna plusieurs crises aiguës.",
+					part2Text: "Le blocus de Berlin (1948‑1949), la guerre de Corée (1950‑1953) et la crise des missiles de Cuba (1962) sont emblématiques des affrontements directs, bien que localisés, entre les deux superpuissances. Chaque crise faillit déboucher sur un conflit nucléaire, mais la diplomatie et la dissuasion finirent par l'emporter.",
+					conclusionText: "La Guerre froide, malgré son nom, fut marquée par des guerres par procuration, l'espionnage et une course aux armements. Elle façonna les relations internationales pendant près d'un demi‑siècle, jusqu'à l'effondrement de l'URSS en 1991.",
+					summaryText: "Point clé : La Guerre froide fut un conflit multidimensionnel mené par l'idéologie, l'économie et des guerres par procuration, façonnant l'ordre mondial jusqu'en 1991.",
+					defLocations: "Lieux",
+					defPersons: "Personnes",
+					defOrganizations: "Organisations",
+					defTreaty: "Traité",
+					defEvents: "Événements",
+					defYears: "Années & Périodes",
+					defOthers: "Autres",
+					defBerlin: "Berlin",
+					defBerlinDesc: "Symbole de la division Est‑Ouest ; lieu du blocus et du mur.",
+					defCuba: "Cuba",
+					defCubaDesc: "Île où eut lieu la crise des missiles de 1962.",
+					defTruman: "Harry S. Truman",
+					defTrumanDesc: "Président américain qui mit en œuvre la doctrine Truman.",
+					defStalin: "Joseph Staline",
+					defStalinDesc: "Dirigeant soviétique pendant les débuts de la Guerre froide.",
+					defNATO: "OTAN",
+					defNATODesc: "Organisation du Traité de l'Atlantique Nord, fondée en 1949.",
+					defWarsawPact: "Pacte de Varsovie",
+					defWarsawPactDesc: "Alliance militaire du bloc soviétique, fondée en 1955.",
+					defPotsdam: "Conférence de Potsdam (1945)",
+					defPotsdamDesc: "Réunion des dirigeants alliés qui accentua les tensions sur l'Allemagne.",
+					defCubanMissile: "Crise des missiles de Cuba (1962)",
+					defCubanMissileDesc: "Affrontement de 13 jours entre les USA et l'URSS au sujet des missiles soviétiques à Cuba.",
+					defIronCurtain: "Rideau de fer",
+					defIronCurtainDesc: "Terme désignant la division de l'Europe.",
+					defYear1947: "Lancement de la doctrine Truman et du plan Marshall.",
+					defYearBerlinBlockade: "Blocus de Berlin – première grande crise de la Guerre froide.",
+					defYearCubanMissile: "Crise des missiles de Cuba – pic de tension nucléaire.",
+					defUnitedStates: "États-Unis",
+					defSovietUnion: "Union soviétique",
+					defUSA: "USA",
+					defUSSR: "URSS",
+					defTrumanDoctrine: "doctrine Truman",
+					defMarshallPlan: "plan Marshall",
+					defCominform: "Kominform",
+					defBerlinBlockade: "blocus de Berlin",
+					defKoreanWar: "guerre de Corée",
+					defColdWar: "Guerre froide",
+					defEasternBloc: "bloc oriental",
+					defWesternBloc: "bloc occidental",
+					printButton: "🖨️ Imprimer / Enregistrer en PDF",
+					printHeaderTitle: "History & Geography Hub – Leçon",
+					printFooterText: "© History & Geography Hub",
+					galleryAlt1: "Carte de la Guerre froide",
+					galleryAlt2: "Pont aérien de Berlin",
+					galleryVideoTitle: "Courte vidéo sur la Guerre froide",
+					galleryLinkPreview: "Wikipédia : aperçu de la Guerre froide"
+				},
+				ar: {
+					moduleName: "التاريخ / الوحدة 1: الحرب الباردة",
+					lessonTitleSample: "الحرب الباردة: الأصول والأزمات (1947-1962)",
+					sectionIntro: "مقدمة",
+					sectionPart1: "تشكل الكتل",
+					part1Sub1Title: "استراتيجية الاحتواء الأمريكية",
+					part1Sub1aTitle: "مبدأ ترومان وخطة مارشال",
+					part1Sub1aText: "في عام 1947، كانت مبادئ ترومان وخطة مارشال بداية لاستراتيجية الاحتواء الأمريكية.",
+					part1Sub1bTitle: "الرد السوفياتي وانقسام الكتل",
+					part1Sub1bText: "رد الاتحاد السوفياتي بإنشاء الكومنفورم ثم حلف وارسو (1955). انقسمت أوروبا بين كتلة غربية بقيادة الولايات المتحدة وكتلة شرقية بقيادة الاتحاد السوفياتي.",
+					part1Sub2Title: "دعم مبدأ ترومان",
+					part1Sub2aTitle: "المساعدات العسكرية",
+					part1Sub2aText: "قدمت مبادئ ترومان مساعدات عسكرية للدول المهددة بالشيوعية.",
+					part1Sub2bTitle: "المساعدات الاقتصادية",
+					part1Sub2bText: "كما قدمت مساعدات اقتصادية لمساعدة تلك الدول على مقاومة النفوذ الشيوعي.",
+					sectionPart2: "الأزمات الكبرى للحرب الباردة",
+					sectionConclusion: "خاتمة",
+					sectionDefinitions: "تعريفات",
+					sectionGallery: "معرض",
+					introText: "بعد الحرب العالمية الثانية، تفكك التحالف بين الولايات المتحدة والاتحاد السوفياتي بسرعة، مما أدى إلى فترة طويلة من التوتر عُرفت بالحرب الباردة. هذه المنافسة الإيديولوجية والسياسية والعسكرية أعادت تشكيل السياسة العالمية وأدت إلى عدة أزمات حادة.",
+					part2Text: "حصار برلين (1948-1949)، الحرب الكورية (1950-1953) وأزمة الصواريخ الكوبية (1962) أمثلة على المواجهات المباشرة رغم محدوديتها بين القوتين العظميين. كل أزمة كادت تؤدي إلى صراع نووي، لكن الدبلوماسية والردع انتصرا في النهاية.",
+					conclusionText: "الحرب الباردة، رغم اسمها، تضمنت حروبًا بالوكالة، تجسسًا وسباق تسلح. شكلت العلاقات الدولية لنحو نصف قرن، حتى انهيار الاتحاد السوفياتي عام 1991.",
+					summaryText: "الخلاصة: كانت الحرب الباردة صراعًا متعدد الأوجه خيض عبر الإيديولوجيا والاقتصاد والحروب بالوكالة، وشكلت النظام العالمي حتى عام 1991.",
+					defLocations: "أماكن",
+					defPersons: "أشخاص",
+					defOrganizations: "منظمات",
+					defTreaty: "معاهدة",
+					defEvents: "أحداث",
+					defYears: "سنوات وفترات",
+					defOthers: "أخرى",
+					defBerlin: "برلين",
+					defBerlinDesc: "رمز الانقسام بين الشرق والغرب؛ موقع الحصار والجدار.",
+					defCuba: "كوبا",
+					defCubaDesc: "الجزيرة التي حدثت فيها أزمة الصواريخ عام 1962.",
+					defTruman: "هاري ترومان",
+					defTrumanDesc: "الرئيس الأمريكي الذي طبق مبدأ ترومان.",
+					defStalin: "جوزيف ستالين",
+					defStalinDesc: "الزعيم السوفياتي خلال بداية الحرب الباردة.",
+					defNATO: "الناتو",
+					defNATODesc: "منظمة حلف شمال الأطلسي، تأسست عام 1949.",
+					defWarsawPact: "حلف وارسو",
+					defWarsawPactDesc: "تحالف عسكري للكتلة السوفياتية، تأسس عام 1955.",
+					defPotsdam: "مؤتمر بوتسدام (1945)",
+					defPotsdamDesc: "اجتماع قادة الحلفاء الذي زاد من التوترات بشأن ألمانيا.",
+					defCubanMissile: "أزمة الصواريخ الكوبية (1962)",
+					defCubanMissileDesc: "مواجهة استمرت 13 يومًا بين الولايات المتحدة والاتحاد السوفياتي بشأن الصواريخ السوفياتية في كوبا.",
+					defIronCurtain: "الستار الحديدي",
+					defIronCurtainDesc: "مصطلح يصف تقسيم أوروبا.",
+					defYear1947: "إطلاق مبادئ ترومان وخطة مارشال.",
+					defYearBerlinBlockade: "حصار برلين – أول أزمة كبرى في الحرب الباردة.",
+					defYearCubanMissile: "أزمة الصواريخ الكوبية – ذروة التوتر النووي.",
+					defUnitedStates: "الولايات المتحدة",
+					defSovietUnion: "الاتحاد السوفياتي",
+					defUSA: "الولايات المتحدة الأمريكية",
+					defUSSR: "الاتحاد السوفياتي",
+					defTrumanDoctrine: "مبدأ ترومان",
+					defMarshallPlan: "خطة مارشال",
+					defCominform: "الكومنفورم",
+					defBerlinBlockade: "حصار برلين",
+					defKoreanWar: "الحرب الكورية",
+					defColdWar: "الحرب الباردة",
+					defEasternBloc: "الكتلة الشرقية",
+					defWesternBloc: "الكتلة الغربية",
+					printButton: "🖨️ طباعة / حفظ بصيغة PDF",
+					printHeaderTitle: "History & Geography Hub – درس",
+					printFooterText: "© History & Geography Hub",
+					galleryAlt1: "خريطة الحرب الباردة",
+					galleryAlt2: "جسر برلين الجوي",
+					galleryVideoTitle: "فيديو قصير عن الحرب الباردة",
+					galleryLinkPreview: "ويكيبيديا: نظرة عامة عن الحرب الباردة"
+				}
+			};
+		</script>
+		<script>
+			const keywordMap = {
+				en: [
+					{ text: "United States", class: "key-location", i18n: "defUnitedStates" },
+					{ text: "Soviet Union", class: "key-location", i18n: "defSovietUnion" },
+					{ text: "USA", class: "key-location", i18n: "defUSA" },
+					{ text: "USSR", class: "key-location", i18n: "defUSSR" },
+					{ text: "Berlin", class: "key-location", i18n: "defBerlin" },
+					{ text: "Cuba", class: "key-location", i18n: "defCuba" },
+					{ text: "Harry S. Truman", class: "key-person", i18n: "defTruman" },
+					{ text: "Joseph Stalin", class: "key-person", i18n: "defStalin" },
+					{ text: "NATO", class: "key-organization", i18n: "defNATO" },
+					{ text: "Warsaw Pact", class: "key-organization", i18n: "defWarsawPact" },
+					{ text: "Potsdam Conference (1945)", class: "key-treaty", i18n: "defPotsdam" },
+					{ text: "Truman Doctrine", class: "key-treaty", i18n: "defTrumanDoctrine" },
+					{ text: "Marshall Plan", class: "key-treaty", i18n: "defMarshallPlan" },
+					{ text: "Cominform", class: "key-organization", i18n: "defCominform" },
+					{ text: "Cuban Missile Crisis (1962)", class: "key-event", i18n: "defCubanMissile" },
+					{ text: "Berlin Blockade", class: "key-event", i18n: "defBerlinBlockade" },
+					{ text: "Korean War", class: "key-event", i18n: "defKoreanWar" },
+					{ text: "Iron Curtain", class: "key-other", i18n: "defIronCurtain" },
+					{ text: "Cold War", class: "key-other", i18n: "defColdWar" },
+					{ text: "Eastern bloc", class: "key-other", i18n: "defEasternBloc" },
+					{ text: "Western bloc", class: "key-other", i18n: "defWesternBloc" },
+					{ text: "1947", class: "key-year", i18n: null },
+					{ text: "1948-1949", class: "key-year", i18n: null },
+					{ text: "1950-1953", class: "key-year", i18n: null },
+					{ text: "1955", class: "key-year", i18n: null },
+					{ text: "1962", class: "key-year", i18n: null },
+					{ text: "1991", class: "key-year", i18n: null },
+					{ text: "1945", class: "key-year", i18n: null },
+					{ text: "1949", class: "key-year", i18n: null }
+				],
+				fr: [
+					{ text: "États‑Unis", class: "key-location", i18n: "defUnitedStates" },
+					{ text: "États-Unis", class: "key-location", i18n: "defUnitedStates" },
+					{ text: "Union soviétique", class: "key-location", i18n: "defSovietUnion" },
+					{ text: "USA", class: "key-location", i18n: "defUSA" },
+					{ text: "URSS", class: "key-location", i18n: "defUSSR" },
+					{ text: "Berlin", class: "key-location", i18n: "defBerlin" },
+					{ text: "Cuba", class: "key-location", i18n: "defCuba" },
+					{ text: "Harry S. Truman", class: "key-person", i18n: "defTruman" },
+					{ text: "Joseph Staline", class: "key-person", i18n: "defStalin" },
+					{ text: "OTAN", class: "key-organization", i18n: "defNATO" },
+					{ text: "Pacte de Varsovie", class: "key-organization", i18n: "defWarsawPact" },
+					{ text: "Conférence de Potsdam (1945)", class: "key-treaty", i18n: "defPotsdam" },
+					{ text: "doctrine Truman", class: "key-treaty", i18n: "defTrumanDoctrine" },
+					{ text: "plan Marshall", class: "key-treaty", i18n: "defMarshallPlan" },
+					{ text: "Kominform", class: "key-organization", i18n: "defCominform" },
+					{ text: "Crise des missiles de Cuba (1962)", class: "key-event", i18n: "defCubanMissile" },
+					{ text: "blocus de Berlin", class: "key-event", i18n: "defBerlinBlockade" },
+					{ text: "guerre de Corée", class: "key-event", i18n: "defKoreanWar" },
+					{ text: "Rideau de fer", class: "key-other", i18n: "defIronCurtain" },
+					{ text: "Guerre froide", class: "key-other", i18n: "defColdWar" },
+					{ text: "bloc oriental", class: "key-other", i18n: "defEasternBloc" },
+					{ text: "bloc occidental", class: "key-other", i18n: "defWesternBloc" },
+					{ text: "1947", class: "key-year", i18n: null },
+					{ text: "1948-1949", class: "key-year", i18n: null },
+					{ text: "1950-1953", class: "key-year", i18n: null },
+					{ text: "1955", class: "key-year", i18n: null },
+					{ text: "1962", class: "key-year", i18n: null },
+					{ text: "1991", class: "key-year", i18n: null },
+					{ text: "1945", class: "key-year", i18n: null },
+					{ text: "1949", class: "key-year", i18n: null }
+				],
+				ar: [
+					{ text: "الولايات المتحدة", class: "key-location", i18n: "defUnitedStates" },
+					{ text: "الاتحاد السوفياتي", class: "key-location", i18n: "defSovietUnion" },
+					{ text: "USA", class: "key-location", i18n: "defUSA" },
+					{ text: "USSR", class: "key-location", i18n: "defUSSR" },
+					{ text: "برلين", class: "key-location", i18n: "defBerlin" },
+					{ text: "كوبا", class: "key-location", i18n: "defCuba" },
+					{ text: "هاري ترومان", class: "key-person", i18n: "defTruman" },
+					{ text: "جوزيف ستالين", class: "key-person", i18n: "defStalin" },
+					{ text: "الناتو", class: "key-organization", i18n: "defNATO" },
+					{ text: "حلف وارسو", class: "key-organization", i18n: "defWarsawPact" },
+					{ text: "مؤتمر بوتسدام (1945)", class: "key-treaty", i18n: "defPotsdam" },
+					{ text: "مبادئ ترومان", class: "key-treaty", i18n: "defTrumanDoctrine" },
+					{ text: "خطة مارشال", class: "key-treaty", i18n: "defMarshallPlan" },
+					{ text: "الكومنفورم", class: "key-organization", i18n: "defCominform" },
+					{ text: "أزمة الصواريخ الكوبية (1962)", class: "key-event", i18n: "defCubanMissile" },
+					{ text: "حصار برلين", class: "key-event", i18n: "defBerlinBlockade" },
+					{ text: "الحرب الكورية", class: "key-event", i18n: "defKoreanWar" },
+					{ text: "الستار الحديدي", class: "key-other", i18n: "defIronCurtain" },
+					{ text: "الحرب الباردة", class: "key-other", i18n: "defColdWar" },
+					{ text: "الكتلة الشرقية", class: "key-other", i18n: "defEasternBloc" },
+					{ text: "الكتلة الغربية", class: "key-other", i18n: "defWesternBloc" },
+					{ text: "1947", class: "key-year", i18n: null },
+					{ text: "1948-1949", class: "key-year", i18n: null },
+					{ text: "1950-1953", class: "key-year", i18n: null },
+					{ text: "1955", class: "key-year", i18n: null },
+					{ text: "1962", class: "key-year", i18n: null },
+					{ text: "1991", class: "key-year", i18n: null },
+					{ text: "1945", class: "key-year", i18n: null },
+					{ text: "1949", class: "key-year", i18n: null }
+				]
+			};
+		</script>
+		<script src="lessons-core.js"></script>
+	</body>
+</html>
